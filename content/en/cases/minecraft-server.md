@@ -60,7 +60,9 @@ A single Debian VPS runs Paper as a native systemd service, with AuthMeReloaded 
 
 ## Results
 
+- Backups run every 6 hours (00, 06, 12, 18). 30 daily and 6 monthly snapshots are kept.
 - The full pipeline, provision, deploy, backup, and verify, runs end to end without manual steps.
+- The project has been running since September 2026 (155 commits as of 21 November 2026).
 - A real restore was tested and confirmed to preserve player accounts and the whitelist.
 - Failures reach a person directly instead of failing silently.
 - Deploys cannot proceed on a failed backup, removing a class of data-loss risk.
