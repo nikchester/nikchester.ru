@@ -22,7 +22,7 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
 
   await expect(page.getByRole('heading', { name: 'Nikita Chaturov' })).toBeVisible();
   await expect(page.getByText('DevOps Engineer').first()).toBeVisible();
-  await expect(page.locator('#proof strong').filter({ hasText: /^Recovery$/ })).toBeVisible();
+  await expect(page.locator('#proof strong').filter({ hasText: /^Scale$/ })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^Monitoring$/ })).toBeVisible();
   await expect(page.locator('#work .titlebar').getByText('~/cases', { exact: true })).toBeVisible();
   await expect(page.getByText('Bot Protection for a Paid API')).toBeVisible();
