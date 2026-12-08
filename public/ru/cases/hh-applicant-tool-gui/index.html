@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой." />
+    <meta name="theme-color" content="#050807" />
+    <link rel="canonical" href="https://nikchester.ru/ru/cases/hh-applicant-tool-gui/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Автоотклики HH, Windows-приложение для откликов" />
+    <meta property="og:description" content="Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой." />
+    <meta property="og:url" content="https://nikchester.ru/ru/cases/hh-applicant-tool-gui/" />
+    <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
+    <title>Автоотклики HH, Windows-приложение для откликов - Nikita Chaturov</title>
+    <style>
+      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
+      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
+      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
+      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
+      .prompt, pre, code { font-family: var(--mono); }
+      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
+      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
+      .body { padding: clamp(18px, 4vw, 34px); }
+      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
+      p, li { line-height: 1.55; }
+      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      .mermaid-tools { margin-top: 18px; }
+      .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
+      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
+      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
+      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
+      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog[open] { display: flex; flex-direction: column; }
+      .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
+      .mermaid-dialog-bar { border-width: 0 0 1px; }
+      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      html:has(.mermaid-dialog[open]) { overflow: hidden; }
+      a { color: #6ea8fe; font-weight: 700; }
+      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
+      figure { margin: 18px 0 22px; }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/#work">&lt; Назад к портфолио</a>
+      <article>
+        <header>
+          <div class="prompt">RU case :: hh-applicant-tool-gui</div>
+          <h1>Автоотклики HH, Windows-приложение для откликов</h1>
+          <p class="summary">Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой.</p>
+          <div class="stack">stack: Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-совместимый API, ChatMock, Windows</div>
+        </header>
+        <div class="body"><pre><code class="language-text">поиск на hh.ru
+  -&gt; AI пишет письмо
+  -&gt; человек читает: отправить, пропустить, переписать или поправить
+  -&gt; отклик отправлен
+  -&gt; капчу вводит человек
+</code></pre>
+<h2>Проблема</h2>
+<p>Откликаться на hh.ru вручную долго. Полностью автоматические отклики рискованны: HH может заблокировать аккаунт за автоматизацию, а непрочитанное письмо от AI может уйти работодателю.</p>
+<h2>Оригинал и форк</h2>
+<p>Проект начат 17.10.2026 как форк консольного <a href="https://github.com/s3rgeym/hh-applicant-tool">s3rgeym/hh-applicant-tool</a>. Поиск вакансий, работа с API HH и отправка откликов уже были в оригинале и остаются заслугой его автора, поэтому приложение не писалось с нуля. Форк добавляет интерфейс, установщик, автообновление и правила безопасности: капчу вводит человек, а в чёрный список HH ничего не записывается.</p>
+<h2>Что сделал</h2>
+<ul>
+<li>Собрал окно для Windows «Автоотклики HH»: настройка, резюме и поиск, отклики.</li>
+<li>Каждое письмо показывается с вакансией и моделью, которая его написала. Человек отправляет, пропускает, просит AI переписать или правит сам.</li>
+<li>Автоотклики без проверки вынесены в отдельный свёрнутый режим: лимит успешных откликов, пауза и отдельное подтверждение предупреждения.</li>
+<li>Капчу вводит человек в отдельном окне. Приложение её не распознаёт и не обходит.</li>
+<li>Мастер первого запуска из трёх шагов: вход в HH, AI-провайдер, резюме и поиск.</li>
+<li>AI-провайдеры: ChatGPT через локальный шлюз, любой OpenAI-совместимый API или локальная модель. С ключами бесплатных API приложение само выбирает и меняет модели.</li>
+<li>Ключи хранятся в диспетчере учётных данных Windows, не в файлах и не в журнале.</li>
+<li>Один установщик с Python внутри. Релиз по тегу версии собирает CI, с разделом CHANGELOG. Автообновление проверяет подпись релиза.</li>
+<li>Бета-версии выходят как pre-release через канал обновлений, который включается вручную.</li>
+</ul>
+<h2>Результат</h2>
+<ul>
+<li>Выпущено Windows-приложение: последняя стабильная версия 0.6.1, бета 0.7.0 в тестировании.</li>
+<li>Процесс: задачи в GitHub issues, ветка от <code>dev</code>, pull request и ревью другим агентом.</li>
+<li>CI на GitHub Actions (<code>windows-latest</code>) запускает офлайн-тесты. Живой поиск и отклики на реальном профиле HH проверяются вручную.</li>
+</ul>
+<h2>Как это выглядит</h2>
+<p>Скриншоты сняты на одноразовом профиле с вымышленными вакансией и резюме.</p>
+<figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/main.webp" width="1475" height="1025" loading="lazy" alt="Главное окно: блок «Резюме и поиск», блок «Отклики», подсказки для старта">
+  <figcaption>Главное окно: слева резюме и поиск, ниже отклики, начинать с предпросмотра.</figcaption>
+</figure><figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/review.webp" width="1475" height="1025" loading="lazy" alt="Проверка письма: вакансия, письмо от AI, кнопки «Отправить письмо», «Пропустить», «Переписать»">
+  <figcaption>Проверка письма: вакансия, письмо и модель. Отправить, пропустить, переписать или поправить.</figcaption>
+</figure><figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/wizard.webp" width="1475" height="1025" loading="lazy" alt="Мастер первого запуска, шаг 2 из 3: AI-провайдер">
+  <figcaption>Мастер первого запуска, шаг «AI-провайдер».</figcaption>
+</figure><h2>Подробнее</h2>
+<ul>
+<li><a href="https://github.com/nikchester/hh-applicant-tool-gui">Репозиторий на GitHub: nikchester/hh-applicant-tool-gui</a></li>
+<li><a href="https://github.com/nikchester/hh-applicant-tool-gui/releases/latest">Последний релиз</a></li>
+<li><a href="https://github.com/s3rgeym/hh-applicant-tool">Оригинал: s3rgeym/hh-applicant-tool</a></li>
+</ul></div>
+      </article>
+      <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        const labels = {"diagram":"Схема","close":"Закрыть"};
+        const diagrams = [...document.querySelectorAll('pre.mermaid')];
+        // Natural size (14px text) instead of shrinking to the column; compact spacing keeps the width down.
+        mermaid.initialize({
+          startOnLoad: false,
+          flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 15, rankSpacing: 25, wrappingWidth: 120, padding: 8 },
+          theme: 'base',
+          themeVariables: {
+            fontFamily: '"JetBrains Mono", Consolas, monospace',
+            fontSize: '14px',
+            background: '#05070b',
+            primaryColor: '#131720',
+            primaryTextColor: '#e6edf3',
+            primaryBorderColor: '#2a3342',
+            lineColor: '#4ade80',
+            secondaryColor: '#131720',
+            tertiaryColor: '#131720',
+            clusterBkg: '#0b0e13',
+            clusterBorder: '#2a3342',
+            edgeLabelBackground: '#05070b',
+          },
+        });
+        if (diagrams.length > 0) {
+          await mermaid.run({ nodes: diagrams });
+
+          // Fullscreen view: the rendered svg moves into a modal dialog and back on close.
+          const dialog = document.createElement('dialog');
+          const bar = document.createElement('div');
+          const title = document.createElement('span');
+          const closeButton = document.createElement('button');
+          const body = document.createElement('div');
+          dialog.className = 'mermaid-dialog';
+          dialog.setAttribute('aria-label', labels.diagram);
+          bar.className = 'mermaid-dialog-bar';
+          title.textContent = labels.diagram;
+          closeButton.type = 'button';
+          closeButton.className = 'mermaid-close';
+          closeButton.textContent = labels.close;
+          body.className = 'mermaid-dialog-body';
+          body.tabIndex = 0;
+          bar.append(title, closeButton);
+          dialog.append(bar, body);
+          document.body.append(dialog);
+
+          let active = null;
+          closeButton.addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+          dialog.addEventListener('close', () => {
+            if (!active) return;
+            active.pre.append(active.svg);
+            active.pre.style.minHeight = '';
+            active.button.focus();
+            active = null;
+          });
+
+          for (const pre of diagrams) {
+            const svg = pre.querySelector('svg');
+            const tools = pre.previousElementSibling;
+            const button = tools && tools.classList.contains('mermaid-tools') ? tools.querySelector('.mermaid-expand') : null;
+            if (!svg || !button) continue;
+            pre.tabIndex = 0;
+            pre.setAttribute('role', 'region');
+            pre.setAttribute('aria-label', labels.diagram);
+            button.addEventListener('click', () => {
+              pre.style.minHeight = pre.offsetHeight + 'px';
+              body.append(svg);
+              active = { pre, svg, button };
+              dialog.showModal();
+            });
+            button.hidden = false;
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>
