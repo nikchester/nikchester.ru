@@ -1,6 +1,6 @@
 ---
 title: HH Auto-Apply, a Windows app for job applications
-summary: A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and a person reads and confirms every one before it is sent.
+summary: A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and by default a person reads and confirms every one before it is sent.
 relatedWorkSlug: hh-applicant-tool-gui
 stack: Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-compatible API, ChatMock, Windows
 ---
@@ -25,6 +25,7 @@ The project started on 17.10.2026 as a fork of the console tool [s3rgeym/hh-appl
 
 - Built a Windows window "HH Auto-Apply": setup, resume and search, applications.
 - Every letter is shown with its vacancy and the model that wrote it. The person sends it, skips it, asks the AI to rewrite it or edits it.
+- Auto-apply without review is a separate collapsed mode: a limit of successful applications, a pause and a separate warning confirmation.
 - The captcha is typed by the person in a separate window. The app does not solve or bypass it.
 - A first-run wizard in three steps: HH login, AI provider, resume and search.
 - AI providers: ChatGPT through a local gateway, any OpenAI-compatible API, or a local model. With free API keys the app picks and switches models itself.

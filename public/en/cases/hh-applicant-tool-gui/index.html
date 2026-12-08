@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and a person reads and confirms every one before it is sent." />
+    <meta name="description" content="A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and by default a person reads and confirms every one before it is sent." />
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/en/cases/hh-applicant-tool-gui/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="HH Auto-Apply, a Windows app for job applications" />
-    <meta property="og:description" content="A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and a person reads and confirms every one before it is sent." />
+    <meta property="og:description" content="A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and by default a person reads and confirms every one before it is sent." />
     <meta property="og:url" content="https://nikchester.ru/en/cases/hh-applicant-tool-gui/" />
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>HH Auto-Apply, a Windows app for job applications - Nikita Chaturov</title>
@@ -60,7 +60,7 @@
         <header>
           <div class="prompt">EN case :: hh-applicant-tool-gui</div>
           <h1>HH Auto-Apply, a Windows app for job applications</h1>
-          <p class="summary">A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and a person reads and confirms every one before it is sent.</p>
+          <p class="summary">A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and by default a person reads and confirms every one before it is sent.</p>
           <div class="stack">stack: Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-compatible API, ChatMock, Windows</div>
         </header>
         <div class="body"><pre><code class="language-text">search on hh.ru
@@ -77,6 +77,7 @@
 <ul>
 <li>Built a Windows window &quot;HH Auto-Apply&quot;: setup, resume and search, applications.</li>
 <li>Every letter is shown with its vacancy and the model that wrote it. The person sends it, skips it, asks the AI to rewrite it or edits it.</li>
+<li>Auto-apply without review is a separate collapsed mode: a limit of successful applications, a pause and a separate warning confirmation.</li>
 <li>The captcha is typed by the person in a separate window. The app does not solve or bypass it.</li>
 <li>A first-run wizard in three steps: HH login, AI provider, resume and search.</li>
 <li>AI providers: ChatGPT through a local gateway, any OpenAI-compatible API, or a local model. With free API keys the app picks and switches models itself.</li>
