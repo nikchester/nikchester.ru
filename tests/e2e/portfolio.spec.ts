@@ -265,6 +265,7 @@ test('serves static case pages directly', async ({ page }) => {
 for (const lang of ['en', 'ru']) {
   test(`loads both Paperclip case diagrams in ${lang}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 900 });
+    await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
     await page.goto(`/${lang}/cases/paperclip-agent-team/`);
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     await expect(page.locator('figure img')).toHaveCount(2);
