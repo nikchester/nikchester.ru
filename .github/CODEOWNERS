@@ -1,2 +1,5 @@
 # The independent Paperclip Reviewer approves changes released to main.
 * @nikchester-bot
+
+# Only the repository owner can approve changes to this review policy.
+/.github/CODEOWNERS @nikchester
