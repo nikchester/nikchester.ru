@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Six agents in Paperclip coordinate work, verify changes, and prepare releases. The owner sets priorities and makes decisions on risky production changes." />
+    <meta name="theme-color" content="#050807" />
+    <link rel="canonical" href="https://nikchester.ru/en/cases/paperclip-agent-team/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="An AI agent team for software delivery" />
+    <meta property="og:description" content="Six agents in Paperclip coordinate work, verify changes, and prepare releases. The owner sets priorities and makes decisions on risky production changes." />
+    <meta property="og:url" content="https://nikchester.ru/en/cases/paperclip-agent-team/" />
+    <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
+    <title>An AI agent team for software delivery - Nikita Chaturov</title>
+    <style>
+      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
+      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
+      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
+      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
+      .prompt, pre, code { font-family: var(--mono); }
+      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
+      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
+      .body { padding: clamp(18px, 4vw, 34px); }
+      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
+      p, li { line-height: 1.55; }
+      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      .mermaid-tools { margin-top: 18px; }
+      .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
+      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
+      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
+      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
+      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog[open] { display: flex; flex-direction: column; }
+      .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
+      .mermaid-dialog-bar { border-width: 0 0 1px; }
+      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      html:has(.mermaid-dialog[open]) { overflow: hidden; }
+      a { color: #6ea8fe; font-weight: 700; }
+      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
+      figure { margin: 18px 0 22px; }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/#work">&lt; Back to portfolio</a>
+      <article>
+        <header>
+          <div class="prompt">EN case :: paperclip-agent-team</div>
+          <h1>An AI agent team for software delivery</h1>
+          <p class="summary">Six agents in Paperclip coordinate work, verify changes, and prepare releases. The owner sets priorities and makes decisions on risky production changes.</p>
+          <div class="stack">stack: Paperclip, GitHub, GitHub Actions, GitHub CLI, Excalidraw</div>
+        </header>
+        <div class="body"><h2>The problem</h2>
+<p>The team could prepare changes, but often waited for the owner to review them, run checks, or merge them. I assigned those responsibilities to distinct agents and defined when the team needs a human decision.</p>
+<h2>Team architecture</h2>
+<p>Paperclip records tasks, agent runs, and decision requests. The Manager assigns work and resolves blockers. The Architect clarifies requirements. The Developer and Engineer implement application and infrastructure changes. QA checks acceptance criteria. The Reviewer examines the diff and publishes a decision in GitHub.</p>
+<p>The team can read private repositories. The Reviewer publishes reviews under a separate GitHub identity so the pull request author and reviewer have distinct identities.</p>
+<figure>
+  <a href="/assets/cases/img/paperclip-agent-team/architecture-en.webp">
+    <img src="/assets/cases/img/paperclip-agent-team/architecture-en.webp" width="2320" height="2525" loading="lazy" alt="Paperclip architecture: the owner, the orchestrator, six agent roles, and separate GitHub access paths">
+  </a>
+  <figcaption>Team architecture. Select the diagram to open it at full size.</figcaption>
+</figure><h2>From task to release</h2>
+<ol>
+<li>The assignee opens a pull request and runs checks. QA checks requirements, and the Reviewer reviews the change and records approval for a specific commit.</li>
+<li>If a check fails, the assignee fixes the issue. Merging to the main branch requires passing CI checks and approval from the Reviewer.</li>
+<li>Before deployment, the Manager assesses risk and checks the rollback plan. If merging triggers deployment automatically, the team makes the risk decision before merging.</li>
+<li>The team handles routine releases. For a risky change, the owner receives one request with the proposed change, the risk, the rollback plan, and the pull request link.</li>
+</ol>
+<figure>
+  <a href="/assets/cases/img/paperclip-agent-team/pipeline-en.webp">
+    <img src="/assets/cases/img/paperclip-agent-team/pipeline-en.webp" width="2320" height="2511" loading="lazy" alt="Paperclip delivery pipeline: task, pull request, QA, CI, review, fixes, merge, and deployment with a separate decision for risk">
+  </a>
+  <figcaption>Delivery pipeline from task to deployment. Select the diagram to open it at full size.</figcaption>
+</figure><h2>What I verified</h2>
+<p>On a pilot infrastructure pull request, the Reviewer examined the change and published formal approval. GitHub recorded it under the separate identity on the same commit the Reviewer examined.</p></div>
+      </article>
+      <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        const labels = {"diagram":"Diagram","close":"Close"};
+        const diagrams = [...document.querySelectorAll('pre.mermaid')];
+        // Natural size (14px text) instead of shrinking to the column; compact spacing keeps the width down.
+        mermaid.initialize({
+          startOnLoad: false,
+          flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 15, rankSpacing: 25, wrappingWidth: 120, padding: 8 },
+          theme: 'base',
+          themeVariables: {
+            fontFamily: '"JetBrains Mono", Consolas, monospace',
+            fontSize: '14px',
+            background: '#05070b',
+            primaryColor: '#131720',
+            primaryTextColor: '#e6edf3',
+            primaryBorderColor: '#2a3342',
+            lineColor: '#4ade80',
+            secondaryColor: '#131720',
+            tertiaryColor: '#131720',
+            clusterBkg: '#0b0e13',
+            clusterBorder: '#2a3342',
+            edgeLabelBackground: '#05070b',
+          },
+        });
+        if (diagrams.length > 0) {
+          await mermaid.run({ nodes: diagrams });
+
+          // Fullscreen view: the rendered svg moves into a modal dialog and back on close.
+          const dialog = document.createElement('dialog');
+          const bar = document.createElement('div');
+          const title = document.createElement('span');
+          const closeButton = document.createElement('button');
+          const body = document.createElement('div');
+          dialog.className = 'mermaid-dialog';
+          dialog.setAttribute('aria-label', labels.diagram);
+          bar.className = 'mermaid-dialog-bar';
+          title.textContent = labels.diagram;
+          closeButton.type = 'button';
+          closeButton.className = 'mermaid-close';
+          closeButton.textContent = labels.close;
+          body.className = 'mermaid-dialog-body';
+          body.tabIndex = 0;
+          bar.append(title, closeButton);
+          dialog.append(bar, body);
+          document.body.append(dialog);
+
+          let active = null;
+          closeButton.addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+          dialog.addEventListener('close', () => {
+            if (!active) return;
+            active.pre.append(active.svg);
+            active.pre.style.minHeight = '';
+            active.button.focus();
+            active = null;
+          });
+
+          for (const pre of diagrams) {
+            const svg = pre.querySelector('svg');
+            const tools = pre.previousElementSibling;
+            const button = tools && tools.classList.contains('mermaid-tools') ? tools.querySelector('.mermaid-expand') : null;
+            if (!svg || !button) continue;
+            pre.tabIndex = 0;
+            pre.setAttribute('role', 'region');
+            pre.setAttribute('aria-label', labels.diagram);
+            button.addEventListener('click', () => {
+              pre.style.minHeight = pre.offsetHeight + 'px';
+              body.append(svg);
+              active = { pre, svg, button };
+              dialog.showModal();
+            });
+            button.hidden = false;
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>
