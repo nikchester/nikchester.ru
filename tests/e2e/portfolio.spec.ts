@@ -160,6 +160,35 @@ test('keeps role badge fitted to text', async ({ page }) => {
   expect(badgeWidth).toBeLessThan(panelWidth * 0.55);
 });
 
+test('keeps equal profile spacing and a wide profile text (#60)', async ({ page }) => {
+  const measure = () => page.evaluate(() => {
+    const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+    const grid = box('#profile .hero-grid');
+    const text = box('#profile .hero-terminal');
+    const photo = box('#profile .photo-window');
+    return {
+      padLeft: Math.round(text.left - grid.left),
+      gapX: Math.round(photo.left - text.right),
+      gapY: Math.round(photo.top - text.bottom),
+      padRight: Math.round(grid.right - photo.right),
+      textWidth: text.width,
+      photoWidth: photo.width,
+    };
+  });
+
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('/');
+  const desktop = await measure();
+  expect(Math.abs(desktop.gapX - desktop.padLeft)).toBeLessThanOrEqual(1);
+  expect(Math.abs(desktop.padRight - desktop.padLeft)).toBeLessThanOrEqual(1);
+  expect(desktop.textWidth).toBeGreaterThanOrEqual(desktop.photoWidth * 1.8);
+
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto('/');
+  const mobile = await measure();
+  expect(Math.abs(mobile.gapY - mobile.padLeft)).toBeLessThanOrEqual(1);
+});
+
 test('uses readable hero heading tracking', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
