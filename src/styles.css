@@ -21,6 +21,7 @@
   --side-nav-width: 124px;
   --side-nav-safe-left: calc(var(--side-nav-left) + var(--side-nav-width) + var(--side-nav-gap));
   --desktop-content-width: min(1180px, calc(100vw - (var(--side-nav-safe-left) * 2)));
+  --window-padding: clamp(14px, 3vw, 26px);
   --mobile-section-gap: 14px;
   --mobile-card-padding: 12px;
   --mobile-tag-gap: 8px;
@@ -166,7 +167,7 @@ code { font-family: var(--mono); }
   font-family: var(--mono);
 }
 
-.window-body { padding: clamp(14px, 3vw, 26px); }
+.window-body { padding: var(--window-padding); }
 
 .statusbar {
   align-items: center;
@@ -240,11 +241,13 @@ code { font-family: var(--mono); }
 
 .hero { margin-bottom: 28px; }
 
+/* The gap between the profile text and the photo equals the window padding,
+   and the profile text takes the widest column (issue #60). */
 .hero-grid {
   align-items: stretch;
   display: grid;
-  gap: clamp(18px, 4vw, 46px);
-  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  gap: var(--window-padding);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 0.5fr);
 }
 
 .hero-terminal {
@@ -488,6 +491,7 @@ code { font-family: var(--mono); }
   .window-row { gap: var(--mobile-section-gap); margin-bottom: var(--mobile-section-gap); }
   .window-row > .window { margin-bottom: 0; }
   .window-body { padding: var(--mobile-card-padding); }
+  .hero-grid { gap: var(--mobile-card-padding); }
   .actions, .link-list, .personal-link-grid { gap: var(--mobile-inner-gap); }
   .project-titlebar { align-items: start; padding: var(--mobile-tag-gap) var(--mobile-card-padding); }
   .project-priority { align-self: start; margin-top: 0; }
