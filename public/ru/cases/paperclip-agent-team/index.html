@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Шесть агентов в Paperclip ведут задачи, проверяют изменения и готовят релизы. Владелец задаёт приоритеты и принимает решения по рискованным изменениям в проде." />
+    <meta name="theme-color" content="#050807" />
+    <link rel="canonical" href="https://nikchester.ru/ru/cases/paperclip-agent-team/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Команда AI-агентов для разработки и DevOps" />
+    <meta property="og:description" content="Шесть агентов в Paperclip ведут задачи, проверяют изменения и готовят релизы. Владелец задаёт приоритеты и принимает решения по рискованным изменениям в проде." />
+    <meta property="og:url" content="https://nikchester.ru/ru/cases/paperclip-agent-team/" />
+    <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
+    <title>Команда AI-агентов для разработки и DevOps - Nikita Chaturov</title>
+    <style>
+      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
+      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
+      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
+      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
+      .prompt, pre, code { font-family: var(--mono); }
+      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
+      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
+      .body { padding: clamp(18px, 4vw, 34px); }
+      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
+      p, li { line-height: 1.55; }
+      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      .mermaid-tools { margin-top: 18px; }
+      .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
+      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
+      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
+      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
+      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog[open] { display: flex; flex-direction: column; }
+      .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
+      .mermaid-dialog-bar { border-width: 0 0 1px; }
+      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      html:has(.mermaid-dialog[open]) { overflow: hidden; }
+      a { color: #6ea8fe; font-weight: 700; }
+      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
+      figure { margin: 18px 0 22px; }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="/#work">&lt; Назад к портфолио</a>
+      <article>
+        <header>
+          <div class="prompt">RU case :: paperclip-agent-team</div>
+          <h1>Команда AI-агентов для разработки и DevOps</h1>
+          <p class="summary">Шесть агентов в Paperclip ведут задачи, проверяют изменения и готовят релизы. Владелец задаёт приоритеты и принимает решения по рискованным изменениям в проде.</p>
+          <div class="stack">stack: Paperclip, GitHub, GitHub Actions, GitHub CLI, Excalidraw</div>
+        </header>
+        <div class="body"><h2>Задача</h2>
+<p>Команда могла подготовить изменение, но часто ждала владельца ради ревью, запуска проверок или слияния. Я разделил эти обязанности между агентами и определил, когда команде действительно нужно решение человека.</p>
+<h2>Архитектура команды</h2>
+<p>Paperclip хранит задачи, запуски и запросы на решения. Manager распределяет работу и снимает блокировки. Architect уточняет требования. Developer и Engineer готовят изменения в приложении и инфраструктуре. QA проверяет критерии приёмки. Reviewer проверяет diff и публикует решение в GitHub.</p>
+<p>У команды есть доступ на чтение приватных репозиториев. Reviewer публикует ревью под отдельной учётной записью GitHub, чтобы автор pull request и проверяющий действовали от разных имён.</p>
+<figure>
+  <a href="/assets/cases/img/paperclip-agent-team/architecture-ru.webp">
+    <img src="/assets/cases/img/paperclip-agent-team/architecture-ru.webp" width="2320" height="2525" loading="lazy" alt="Архитектура Paperclip: владелец, оркестратор, шесть ролей и разделение доступа к GitHub">
+  </a>
+  <figcaption>Архитектура команды. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>
+</figure><h2>Пайплайн от задачи до выкладки</h2>
+<ol>
+<li>Исполнитель открывает pull request и запускает проверки. QA проверяет требования, а Reviewer проверяет изменение и привязывает одобрение к конкретному коммиту.</li>
+<li>Если проверка выявила проблему, исполнитель исправляет её. Для слияния в основную ветку нужны успешные проверки CI и одобрение Reviewer.</li>
+<li>Перед выкладкой Manager оценивает риск и проверяет план отката. Если слияние автоматически запускает выкладку, команда принимает решение о риске до слияния.</li>
+<li>Обычный релиз команда проводит сама. Для рискованного изменения владелец получает один запрос: что меняется, в чём риск, как откатиться и где посмотреть pull request.</li>
+</ol>
+<figure>
+  <a href="/assets/cases/img/paperclip-agent-team/pipeline-ru.webp">
+    <img src="/assets/cases/img/paperclip-agent-team/pipeline-ru.webp" width="2320" height="2511" loading="lazy" alt="Пайплайн Paperclip: задача, pull request, QA и CI, ревью, исправления, слияние и выкладка с отдельным решением для риска">
+  </a>
+  <figcaption>Путь изменения от задачи до выкладки. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>
+</figure><h2>Что подтвердил</h2>
+<p>На пилотном pull request по инфраструктуре Reviewer проверил изменение и опубликовал формальное одобрение. GitHub зарегистрировал его от отдельной учётной записи на том же коммите, который прошёл ревью.</p></div>
+      </article>
+      <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        const labels = {"diagram":"Схема","close":"Закрыть"};
+        const diagrams = [...document.querySelectorAll('pre.mermaid')];
+        // Natural size (14px text) instead of shrinking to the column; compact spacing keeps the width down.
+        mermaid.initialize({
+          startOnLoad: false,
+          flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 15, rankSpacing: 25, wrappingWidth: 120, padding: 8 },
+          theme: 'base',
+          themeVariables: {
+            fontFamily: '"JetBrains Mono", Consolas, monospace',
+            fontSize: '14px',
+            background: '#05070b',
+            primaryColor: '#131720',
+            primaryTextColor: '#e6edf3',
+            primaryBorderColor: '#2a3342',
+            lineColor: '#4ade80',
+            secondaryColor: '#131720',
+            tertiaryColor: '#131720',
+            clusterBkg: '#0b0e13',
+            clusterBorder: '#2a3342',
+            edgeLabelBackground: '#05070b',
+          },
+        });
+        if (diagrams.length > 0) {
+          await mermaid.run({ nodes: diagrams });
+
+          // Fullscreen view: the rendered svg moves into a modal dialog and back on close.
+          const dialog = document.createElement('dialog');
+          const bar = document.createElement('div');
+          const title = document.createElement('span');
+          const closeButton = document.createElement('button');
+          const body = document.createElement('div');
+          dialog.className = 'mermaid-dialog';
+          dialog.setAttribute('aria-label', labels.diagram);
+          bar.className = 'mermaid-dialog-bar';
+          title.textContent = labels.diagram;
+          closeButton.type = 'button';
+          closeButton.className = 'mermaid-close';
+          closeButton.textContent = labels.close;
+          body.className = 'mermaid-dialog-body';
+          body.tabIndex = 0;
+          bar.append(title, closeButton);
+          dialog.append(bar, body);
+          document.body.append(dialog);
+
+          let active = null;
+          closeButton.addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+          dialog.addEventListener('close', () => {
+            if (!active) return;
+            active.pre.append(active.svg);
+            active.pre.style.minHeight = '';
+            active.button.focus();
+            active = null;
+          });
+
+          for (const pre of diagrams) {
+            const svg = pre.querySelector('svg');
+            const tools = pre.previousElementSibling;
+            const button = tools && tools.classList.contains('mermaid-tools') ? tools.querySelector('.mermaid-expand') : null;
+            if (!svg || !button) continue;
+            pre.tabIndex = 0;
+            pre.setAttribute('role', 'region');
+            pre.setAttribute('aria-label', labels.diagram);
+            button.addEventListener('click', () => {
+              pre.style.minHeight = pre.offsetHeight + 'px';
+              body.append(svg);
+              active = { pre, svg, button };
+              dialog.showModal();
+            });
+            button.hidden = false;
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>
