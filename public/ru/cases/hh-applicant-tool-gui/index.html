@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Repeatable operations for a 170+ site web platform." />
+    <meta name="description" content="Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой." />
     <meta name="theme-color" content="#050807" />
-    <link rel="canonical" href="https://nikchester.ru/en/cases/web-cluster/" />
+    <link rel="canonical" href="https://nikchester.ru/ru/cases/hh-applicant-tool-gui/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Web Cluster Operations" />
-    <meta property="og:description" content="Repeatable operations for a 170+ site web platform." />
-    <meta property="og:url" content="https://nikchester.ru/en/cases/web-cluster/" />
+    <meta property="og:title" content="Автоотклики HH, Windows-приложение для откликов" />
+    <meta property="og:description" content="Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой." />
+    <meta property="og:url" content="https://nikchester.ru/ru/cases/hh-applicant-tool-gui/" />
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
-    <title>Web Cluster Operations - Nikita Chaturov</title>
+    <title>Автоотклики HH, Windows-приложение для откликов - Nikita Chaturov</title>
     <style>
       :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
       * { box-sizing: border-box; }
@@ -55,51 +55,63 @@
   </head>
   <body>
     <main>
-      <a class="back" href="/#work">&lt; Back to portfolio</a>
+      <a class="back" href="/#work">&lt; Назад к портфолио</a>
       <article>
         <header>
-          <div class="prompt">EN case :: web-cluster</div>
-          <h1>Web Cluster Operations</h1>
-          <p class="summary">Repeatable operations for a 170+ site web platform.</p>
-          <div class="stack">stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage</div>
+          <div class="prompt">RU case :: hh-applicant-tool-gui</div>
+          <h1>Автоотклики HH, Windows-приложение для откликов</h1>
+          <p class="summary">Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой.</p>
+          <div class="stack">stack: Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-совместимый API, ChatMock, Windows</div>
         </header>
-        <div class="body"><pre><code class="language-text">request path
-  -&gt; edge routing / reverse proxy
-  -&gt; web platform services
-  -&gt; database and storage layer
-  -&gt; backup and restore workflow
-
-operations path
-  -&gt; scripted provisioning
-  -&gt; SSL / DNS / migration tasks
-  -&gt; permissions and cache maintenance
-  -&gt; backup checks and recovery runbooks
+        <div class="body"><pre><code class="language-text">поиск на hh.ru
+  -&gt; AI пишет письмо
+  -&gt; человек читает: отправить, пропустить, переписать или поправить
+  -&gt; отклик отправлен
+  -&gt; капчу вводит человек
 </code></pre>
-<h2>Context</h2>
-<p>The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.</p>
-<h2>Constraints</h2>
-<p>The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.</p>
-<h2>Architecture Summary</h2>
-<p>The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.</p>
-<h2>Actions</h2>
+<h2>Проблема</h2>
+<p>Откликаться на hh.ru вручную долго. Полностью автоматические отклики рискованны: HH может заблокировать аккаунт за автоматизацию, а непрочитанное письмо от AI может уйти работодателю.</p>
+<h2>Оригинал и форк</h2>
+<p>Проект начат 17.10.2026 как форк консольного <a href="https://github.com/s3rgeym/hh-applicant-tool">s3rgeym/hh-applicant-tool</a>. Поиск вакансий, работа с API HH и отправка откликов уже были в оригинале и остаются заслугой его автора, поэтому приложение не писалось с нуля. Форк добавляет интерфейс, установщик, автообновление и правила безопасности: капчу вводит человек, а в чёрный список HH ничего не записывается.</p>
+<h2>Что сделал</h2>
 <ul>
-<li>Built Bash and Ansible workflows for provisioning and routine operations.</li>
-<li>Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.</li>
-<li>Standardized recovery and repeatable setup steps through scripts and runbooks.</li>
+<li>Собрал окно для Windows «Автоотклики HH»: настройка, резюме и поиск, отклики.</li>
+<li>Каждое письмо показывается с вакансией и моделью, которая его написала. Человек отправляет, пропускает, просит AI переписать или правит сам.</li>
+<li>Автоотклики без проверки вынесены в отдельный свёрнутый режим: лимит успешных откликов, пауза и отдельное подтверждение предупреждения.</li>
+<li>Капчу вводит человек в отдельном окне. Приложение её не распознаёт и не обходит.</li>
+<li>Мастер первого запуска из трёх шагов: вход в HH, AI-провайдер, резюме и поиск.</li>
+<li>AI-провайдеры: ChatGPT через локальный шлюз, любой OpenAI-совместимый API или локальная модель. С ключами бесплатных API приложение само выбирает и меняет модели.</li>
+<li>Ключи хранятся в диспетчере учётных данных Windows, не в файлах и не в журнале.</li>
+<li>Один установщик с Python внутри. Релиз по тегу версии собирает CI, с разделом CHANGELOG. Автообновление проверяет подпись релиза.</li>
+<li>Бета-версии выходят как pre-release через канал обновлений, который включается вручную.</li>
 </ul>
-<h2>Results</h2>
+<h2>Результат</h2>
 <ul>
-<li>Routine operations became faster and more predictable.</li>
-<li>Manual risk decreased through repeatable scripts and playbooks.</li>
-<li>Recovery and redeploy workflows moved toward hours instead of days.</li>
-<li>New sites, domains, and backups became easier to scale through a standard process.</li>
+<li>Выпущено Windows-приложение: последняя стабильная версия 0.6.1, бета 0.7.0 в тестировании.</li>
+<li>Процесс: задачи в GitHub issues, ветка от <code>dev</code>, pull request и ревью другим агентом.</li>
+<li>CI на GitHub Actions (<code>windows-latest</code>) запускает офлайн-тесты. Живой поиск и отклики на реальном профиле HH проверяются вручную.</li>
 </ul>
-<h2>Safety Note</h2>
-<p>This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.</p></div>
+<h2>Как это выглядит</h2>
+<p>Скриншоты сняты на одноразовом профиле с вымышленными вакансией и резюме.</p>
+<figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/main.webp" width="1475" height="1025" loading="lazy" alt="Главное окно: блок «Резюме и поиск», блок «Отклики», подсказки для старта">
+  <figcaption>Главное окно: слева резюме и поиск, ниже отклики, начинать с предпросмотра.</figcaption>
+</figure><figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/review.webp" width="1475" height="1025" loading="lazy" alt="Проверка письма: вакансия, письмо от AI, кнопки «Отправить письмо», «Пропустить», «Переписать»">
+  <figcaption>Проверка письма: вакансия, письмо и модель. Отправить, пропустить, переписать или поправить.</figcaption>
+</figure><figure>
+  <img src="/assets/cases/img/hh-applicant-tool-gui/wizard.webp" width="1475" height="1025" loading="lazy" alt="Мастер первого запуска, шаг 2 из 3: AI-провайдер">
+  <figcaption>Мастер первого запуска, шаг «AI-провайдер».</figcaption>
+</figure><h2>Подробнее</h2>
+<ul>
+<li><a href="https://github.com/nikchester/hh-applicant-tool-gui">Репозиторий на GitHub: nikchester/hh-applicant-tool-gui</a></li>
+<li><a href="https://github.com/nikchester/hh-applicant-tool-gui/releases/latest">Последний релиз</a></li>
+<li><a href="https://github.com/s3rgeym/hh-applicant-tool">Оригинал: s3rgeym/hh-applicant-tool</a></li>
+</ul></div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-        const labels = {"diagram":"Diagram","close":"Close"};
+        const labels = {"diagram":"Схема","close":"Закрыть"};
         const diagrams = [...document.querySelectorAll('pre.mermaid')];
         // Natural size (14px text) instead of shrinking to the column; compact spacing keeps the width down.
         mermaid.initialize({

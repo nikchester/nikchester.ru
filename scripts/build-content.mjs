@@ -31,8 +31,10 @@ const safetyForbiddenTerms = [
   'token=',
 ];
 const allowedCaseUrls = new Set([
-  'https://github.com/nikchester/HestiaCP_scripts',
   'https://github.com/nikchester/minecraft-server',
+  'https://github.com/nikchester/hh-applicant-tool-gui',
+  'https://github.com/nikchester/hh-applicant-tool-gui/releases/latest',
+  'https://github.com/s3rgeym/hh-applicant-tool',
   'https://nikchester.ru',
 ]);
 
