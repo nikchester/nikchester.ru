@@ -5,15 +5,11 @@ relatedWorkSlug: paperclip-agent-team
 stack: Paperclip, GitHub, GitHub Actions, GitHub CLI, Excalidraw
 ---
 
-## The problem
+The agents could prepare changes, but work stalled until I ran checks or merged the code. I assigned six agents distinct responsibilities in Paperclip, including implementation, acceptance testing, and code review.
 
-The team could prepare changes, but often waited for the owner to review them, run checks, or merge them. I assigned those responsibilities to distinct agents and defined when the team needs a human decision.
+The team ships routine updates after tests and code review. For a risky change, I get one request explaining what changes, what could go wrong, and how to roll back.
 
-## Team architecture
-
-Paperclip records tasks, agent runs, and decision requests. The Manager assigns work and resolves blockers. The Architect clarifies requirements. The Developer and Engineer implement application and infrastructure changes. QA checks acceptance criteria. The Reviewer examines the diff and publishes a decision in GitHub.
-
-The team can read private repositories. The Reviewer publishes reviews under a separate GitHub identity so the pull request author and reviewer have distinct identities.
+On a pilot infrastructure change, the reviewer published an approval from a separate GitHub account. GitHub recorded it against the exact commit that was reviewed.
 
 <figure>
   <a href="/assets/cases/img/paperclip-agent-team/architecture-en.webp">
@@ -22,20 +18,9 @@ The team can read private repositories. The Reviewer publishes reviews under a s
   <figcaption>Team architecture. Select the diagram to open it at full size.</figcaption>
 </figure>
 
-## From task to release
-
-1. The assignee opens a pull request and runs checks. QA checks requirements, and the Reviewer reviews the change and records approval for a specific commit.
-2. If a check fails, the assignee fixes the issue. Merging to the main branch requires passing CI checks and approval from the Reviewer.
-3. Before deployment, the Manager assesses risk and checks the rollback plan. If merging triggers deployment automatically, the team makes the risk decision before merging.
-4. The team handles routine releases. For a risky change, the owner receives one request with the proposed change, the risk, the rollback plan, and the pull request link.
-
 <figure>
   <a href="/assets/cases/img/paperclip-agent-team/pipeline-en.webp">
     <img src="/assets/cases/img/paperclip-agent-team/pipeline-en.webp" width="2320" height="2511" loading="lazy" alt="Paperclip delivery pipeline: task, pull request, QA, CI, review, fixes, merge, and deployment with a separate decision for risk">
   </a>
   <figcaption>Delivery pipeline from task to deployment. Select the diagram to open it at full size.</figcaption>
 </figure>
-
-## What I verified
-
-On a pilot infrastructure pull request, the Reviewer examined the change and published formal approval. GitHub recorded it under the separate identity on the same commit the Reviewer examined.

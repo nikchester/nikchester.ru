@@ -34,7 +34,7 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByText(`[${'OK'}]`)).toHaveCount(0);
 
   await expect(page.getByRole('img', { name: 'Nikita Chaturov', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'RU' }).click();
+  await page.getByRole('button', { name: 'Русский' }).click();
   await expect(page.getByRole('heading', { name: 'Никита Чатуров' })).toBeVisible();
   await expect(page.getByText('Инженер по инфраструктуре', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170\s+лендингов$/ })).toHaveCount(0);
@@ -75,7 +75,7 @@ const marketplaceLinks = [
 for (const lang of ['EN', 'RU']) {
   test(`shows Fiverr, Upwork and Kwork in ${lang}`, async ({ page }) => {
     await page.goto('/');
-    if (lang === 'RU') await page.getByRole('button', { name: 'RU' }).click();
+    if (lang === 'RU') await page.getByRole('button', { name: 'Русский' }).click();
 
     for (const href of marketplaceLinks) {
       await expect(page.locator(`#freelance a[href="${href}"]`)).toBeVisible();
@@ -261,17 +261,33 @@ test('serves static case pages directly', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Web Cluster Operations' })).toBeVisible();
   await expect(page.getByText('Archived project:', { exact: false })).toBeVisible();
   await expect(page.getByText('request path')).toBeVisible();
+  await expect(page.locator('.stack')).toContainText('Stack:');
 
   await page.goto('/ru/cases/bot-protection/');
   await expect(page.getByRole('heading', { name: 'Защита сервиса от ботов и ночной сбой хостинга' })).toBeVisible();
   await expect(page.getByText('Ночной сбой 2 ноября 2026')).toBeVisible();
-  await expect(page.locator('a[href="/assets/cases/ru/04-night-outage.pdf"]')).toBeVisible();
+  await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
 
   await page.goto('/ru/cases/portal-restore/');
   await expect(page.getByRole('heading', { name: 'Восстановил CRM после кибератаки на Beget' })).toBeVisible();
-  await expect(page.locator('a[href="/assets/cases/ru/05-portal-restore.pdf"]')).toBeVisible();
+  await expect(page.locator('.stack')).toContainText('Технологии:');
+  await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
   await expect(page.locator('figure img')).toHaveCount(4);
   await expect(page.locator('figure img[src="/assets/cases/img/portal-restore/backups-verify.webp"]')).toBeVisible();
+  const back = page.getByRole('link', { name: 'Назад к портфолио' });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const before = await back.boundingBox();
+    expect(before).not.toBeNull();
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await expect(back).toBeInViewport();
+    const after = await back.boundingBox();
+    expect(after!.x).toBeCloseTo(before!.x, 0);
+    expect(after!.y).toBeCloseTo(before!.y, 0);
+  }
+  await back.click();
+  await expect(page).toHaveURL(/\/#work$/);
 
   for (const lang of ['en', 'ru']) {
     for (const [slug, title] of [['call-reporter', 'Call Reporter'], ['sp-week-planner', 'Week Planner']]) {
@@ -304,7 +320,7 @@ for (const lang of ['en', 'ru']) {
 
 test('applies Russian typography transform without breaking links', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'RU' }).click();
+  await page.getByRole('button', { name: 'Русский' }).click();
 
   const heroHtml = await page.locator('#profile .html-block').innerHTML();
   expect(heroHtml).toContain('и&nbsp;');

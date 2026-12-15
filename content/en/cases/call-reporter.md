@@ -5,14 +5,10 @@ relatedWorkSlug: call-reporter
 stack: Python, FFmpeg, Whisper, Claude
 ---
 
-## What I built
+I wrote Call Reporter in Python to pull decisions and tasks out of meeting recordings. FFmpeg extracts the audio, and Whisper transcribes it locally and saves a timestamped transcript.
 
-1. FFmpeg extracts audio from the recording.
-2. Whisper transcribes speech on the computer. The tool saves timestamped transcripts in TXT and JSON.
-3. Claude writes a report from the transcript text. The video and audio stay on the computer.
+Claude receives the transcript and writes a Markdown report with decisions, tasks, open questions, and any deadlines mentioned. The original recording stays on the computer.
 
-## Result
-
-The report includes a summary, decisions, action items, any owners and deadlines mentioned, and open questions. To regenerate the report, the tool reuses the saved transcript.
+To regenerate the report, the tool reuses the saved transcript. It does not transcribe the audio again.
 
 [Call Reporter source code on GitHub](https://github.com/nikchester/call-reporter)

@@ -5,11 +5,10 @@ relatedWorkSlug: sp-week-planner
 stack: JavaScript, HTML, Super Productivity Plugin API
 ---
 
-## What I built
+A task list tells me what needs doing. I built Week Planner for Super Productivity to see how much of that work fits into a week.
 
-- An unplanned task list and a planning view for assigning tasks to weeks and categories.
-- A weekly hour limit and separate category limits. The plugin shows where the workload exceeds a limit.
-- A kanban board for the current week. Moving a card to Done completes the task in Super Productivity.
-- Sync for planning data and tests for the core logic.
+I assign tasks to a week and see when the estimated hours exceed a category's limit. I track the current week's tasks on a kanban board. Moving a card to Done also completes the task in Super Productivity.
+
+The plan syncs across devices. Tests cover the main task operations.
 
 [Week Planner source code on GitHub](https://github.com/nikchester/sp-week-planner)

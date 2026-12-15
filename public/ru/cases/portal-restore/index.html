@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/ru/cases/portal-restore/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site-theme.css" />
+    <link rel="stylesheet" href="/assets/case-fonts/fonts.css" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Восстановил CRM после кибератаки на Beget" />
     <meta property="og:description" content="После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты." />
@@ -14,93 +16,70 @@
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>Восстановил CRM после кибератаки на Beget - Nikita Chaturov</title>
     <style>
-      :root { color: #e6edf3; background: #10161b; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #10181d; --panel: #182129; --line: #354651; --chrome: #203c55; --green: #94e3b0; --amber: #e9c480; --muted: #b0bdc7; --mono: "JetBrains Mono", Consolas, monospace; }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-width: 320px;
-        min-height: 100vh;
-        background-image: linear-gradient(rgb(167 204 244 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(167 204 244 / 5%) 1px, transparent 1px);
-        background-size: 32px 32px;
-      }
-      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
-      article { background: var(--panel); border: 1px solid var(--line); }
-      header { background: var(--terminal); border-bottom: 1px solid var(--line); border-top: 4px solid var(--chrome); padding: clamp(18px, 4vw, 34px); }
-      .prompt, pre, code { font-family: var(--mono); }
-      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
-      h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; }
-      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
-      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
-      .body { padding: clamp(18px, 4vw, 34px); }
-      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
-      p, li { line-height: 1.55; }
+      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
+      .case-intro { background: var(--terminal); border-bottom: 1px solid var(--line); }
+      h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
+      .case-body > :first-child { margin-top: 0; }
+      .case-body > :last-child { margin-bottom: 0; }
+      h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
+      pre, code { font-family: var(--mono); }
       pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
       pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
       pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: var(--chrome); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
+      .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
       .mermaid-tools { margin-top: 18px; }
       .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
-      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
-      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
-      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
-      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); color: var(--text); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
       .mermaid-dialog[open] { display: flex; flex-direction: column; }
       .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
       .mermaid-dialog-bar { border-width: 0 0 1px; }
       .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
-      a { color: #a7ccf4; font-weight: 700; }
-      a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
+      .back { gap: 8px; }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
       figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
       figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      @media (max-width: 600px) {
+        main { --case-top: 14px; }
+      }
+      @media (min-width: 1400px) {
+        .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/#work">&lt; Назад к портфолио</a>
-      <article>
-        <header>
-          <div class="prompt">RU case :: portal-restore</div>
+      <nav class="case-nav">
+        <a class="button back" href="/#work"><span aria-hidden="true">←</span> Назад к портфолио</a>
+      </nav>
+      <article class="window">
+        <div class="titlebar"><span>~/cases/portal-restore</span></div>
+        <header class="window-body case-intro">
           <h1>Восстановил CRM после кибератаки на Beget</h1>
           <p class="summary">После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты.</p>
-          <div class="stack">stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Битрикс24, Proxmox</div>
+          <div class="stack">Технологии: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Битрикс24, Proxmox</div>
         </header>
-        <div class="body"><pre><code class="language-text">сервер клиента у Beget
-  -&gt; ночной бэкап базы и файлов (pull, 01:00)
-  -&gt; сервер бэкапов вне Beget, restic
+        <div class="window-body case-body"><p>После кибератаки на Beget сервер клиента пропал из сети. На нём был весь Битрикс24: сделки, переписка с клиентами и задачи. Копия от 2 ноября осталась на отдельном сервере, а проверка подтвердила, что база восстанавливается.</p>
+<p>Я поднял новый сервер в Yandex Cloud через Terraform и настроил его через Ansible. Во время переноса отказала сетевая карта сервера с копиями. Я нашёл причину по фото консоли и восстановил связь.</p>
+<p>Восстановление базы и 5,4 ГБ файлов заняло 34 минуты. В тот же день домен переключили на новый сервер.</p>
+<pre><code class="language-text">сервер клиента у Beget
+  -&gt; ночная копия базы и файлов в 01:00
+  -&gt; отдельный сервер с копиями вне Beget (restic)
   -&gt; проверка восстановления раз в неделю
   -&gt; новый сервер в Yandex Cloud (Terraform, Ansible)
   -&gt; восстановленный портал
 </code></pre>
-<h2>Проблема</h2>
-<p>Клиент держал сервер с коробочным Битрикс24 у хостинг-провайдера Beget. На этом сервере работал весь портал: CRM, переписка с клиентами, задачи и бизнес-процессы.</p>
-<p>2 ноября 2026 у Beget произошёл сбой после кибератаки. 3 ноября система резервного копирования не смогла подключиться к серверу клиента. Больше недели провайдер не сообщал, что стало с данными на сервере.</p>
-<h2>Что сделал</h2>
-<ul>
-<li>В сентябре 2026 построил систему бэкапов. Каждую ночь она сама забирает базу и файлы портала на отдельный сервер вне Beget. Клиентский сервер не может удалить свои бэкапы.</li>
-<li>Раз в неделю система сама проверяет бэкап: загружает базу во временный MySQL и считает таблицы. 8 ноября проверка подтвердила: бэкап от 2 ноября восстанавливается, в базе 1768 таблиц.</li>
-<li>9 ноября описал новый сервер кодом в Terraform и создал его в Yandex Cloud за 41 секунду. Квоты облака поднял заранее.</li>
-<li>Установку окружения Битрикс описал в Ansible. Нашёл и обошёл ошибку официального установщика на облачном образе.</li>
-<li>Во время копирования отказала сетевая карта офисного сервера бэкапов. По фото с консоли нашёл причину и закрепил исправление.</li>
-<li>Запустил восстановление отдельной службой. Обрыв VPN или SSH его не останавливает.</li>
-</ul>
-<h2>Результат</h2>
-<ul>
-<li>Бэкап спас данные: Beget больше недели не может их вернуть, а у клиента есть своя копия на 2 ноября.</li>
-<li>5,4 ГБ файлов и база портала перенесены на новый сервер. Восстановление заняло 34 минуты.</li>
-<li>Домен переключили на новый сервер в тот же день.</li>
-<li>Новый сервер, окружение и восстановление описаны кодом. Повторить переезд - несколько команд.</li>
-</ul>
-<h2>Как это выглядит</h2>
-<p>Это настоящие скриншоты из работы. Имя клиента, адреса и идентификаторы закрыты красным.</p>
 <figure>
-  <img src="/assets/cases/img/portal-restore/backups-verify.webp" width="1600" height="649" loading="lazy" alt="Вывод сервера бэкапов: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября">
-  <figcaption>Сервер бэкапов: последние снимки 2 ноября, ошибка подключения к серверу клиента 3 ноября и еженедельная проверка 8 ноября - OK, 1768 таблиц.</figcaption>
+  <img src="/assets/cases/img/portal-restore/backups-verify.webp" width="1600" height="649" loading="lazy" alt="Журнал резервного копирования: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября">
+  <figcaption>Последняя копия от 2 ноября. После ошибки подключения 3 ноября проверка 8 ноября подтвердила восстановление всех 1768 таблиц.</figcaption>
 </figure><figure>
   <img src="/assets/cases/img/portal-restore/yandex-cloud-vm.webp" width="1430" height="355" loading="lazy" alt="Консоль Yandex Cloud: новый сервер с меткой managed-by terraform">
   <figcaption>Yandex Cloud: новый сервер создан Terraform, это видно по метке managed-by: terraform.</figcaption>
@@ -110,11 +89,7 @@
 </figure><figure>
   <img src="/assets/cases/img/portal-restore/nic-fix.webp" width="1600" height="569" loading="lazy" alt="Терминал: аппаратная разбивка пакетов выключена, скорость 1000 Мбит/с">
   <figcaption>Исправление закреплено: аппаратная разбивка пакетов выключена, скорость снова 1000 Мбит/с, новых сбоев нет.</figcaption>
-</figure><h2>Подробнее</h2>
-<ul>
-<li><a href="/assets/cases/ru/05-portal-restore.pdf">Кейс с настоящими скриншотами, PDF</a></li>
-</ul>
-<p>Имя клиента, адреса серверов и закрытые данные я не публикую.</p></div>
+</figure></div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -151,10 +126,10 @@
           const body = document.createElement('div');
           dialog.className = 'mermaid-dialog';
           dialog.setAttribute('aria-label', labels.diagram);
-          bar.className = 'mermaid-dialog-bar';
+          bar.className = 'titlebar mermaid-dialog-bar';
           title.textContent = labels.diagram;
           closeButton.type = 'button';
-          closeButton.className = 'mermaid-close';
+          closeButton.className = 'button mermaid-close';
           closeButton.textContent = labels.close;
           body.className = 'mermaid-dialog-body';
           body.tabIndex = 0;

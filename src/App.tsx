@@ -10,7 +10,7 @@ const labels = {
     profile: 'Profile',
     proof: 'Proof',
     sections: 'Sections',
-    ready: 'Ready',
+    language: 'Language',
     casesShown: 'Cases shown',
     menu: 'Menu',
     showMoreCases: 'Show more cases',
@@ -51,7 +51,7 @@ const labels = {
     profile: 'Профиль',
     proof: 'Факты',
     sections: 'Разделы',
-    ready: 'Готово',
+    language: 'Язык',
     casesShown: 'Кейсов показано',
     menu: 'Меню',
     showMoreCases: 'Показать ещё кейсы',
@@ -123,28 +123,15 @@ function sectionPath(id?: string) {
 function TitleBar({
   title,
   lang,
-  setLang,
   titleId,
-  langHint,
 }: {
   title: string;
   lang: Language;
-  setLang?: (lang: Language) => void;
   titleId?: string;
-  langHint?: string;
 }) {
   return (
     <div className="titlebar">
       <span id={titleId}>{protectEnglishHeading(title, lang)}</span>
-      {setLang ? (
-        <div className="titlebar-controls" aria-label="Language switch">
-          {langHint ? <span className="lang-hint" role="note">{langHint}</span> : null}
-          <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')} type="button">EN</button>
-          <button className={lang === 'ru' ? 'active' : ''} onClick={() => setLang('ru')} type="button">RU</button>
-        </div>
-      ) : (
-        <span className="titlebar-status">{labels[lang].ready}</span>
-      )}
     </div>
   );
 }
@@ -181,13 +168,9 @@ function Window({
 function Hero({
   content,
   lang,
-  setLang,
-  langAuto,
 }: {
   content: PageContent;
   lang: Language;
-  setLang: (lang: Language) => void;
-  langAuto: boolean;
 }) {
   const text = labels[lang];
   const [showAnsi, setShowAnsi] = useState(false);
@@ -203,7 +186,7 @@ function Hero({
 
   return (
     <section id="profile" className="hero window" aria-labelledby="hero-title">
-      <TitleBar title="nikchester@portfolio:~" lang={lang} setLang={setLang} langHint={langAuto ? text.langAuto : undefined} />
+      <TitleBar title="nikchester@portfolio:~" lang={lang} />
       <div className="hero-grid window-body">
         <div className="hero-terminal">
           <h1 id="hero-title">{protectEnglishHeading(content.hero.name, lang)}</h1>
@@ -519,7 +502,7 @@ function SideNav({ lang }: { lang: Language }) {
   const { activeId, setClickedActiveId } = useActiveSection();
 
   return (
-    <nav className="side-nav" aria-label="Fixed page sections">
+    <nav className="side-nav" aria-label={text.sections}>
       <span className="side-nav-title">{text.sections}</span>
       {navItems.map(([id, key]) => (
         <a key={id} href={`#${id}`} className={activeId === id ? 'active' : ''} onClick={() => setClickedActiveId(id)}>{text[key]}</a>
@@ -534,7 +517,7 @@ function MobileNav({ lang }: { lang: Language }) {
   const { activeId, setClickedActiveId } = useActiveSection();
 
   return (
-    <nav className="mobile-nav" aria-label="Mobile page sections">
+    <nav className="mobile-nav" aria-label={text.sections}>
       <button className="button" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{text.sections}</button>
       {open ? (
         <div className="mobile-nav-links">
@@ -544,6 +527,38 @@ function MobileNav({ lang }: { lang: Language }) {
         </div>
       ) : null}
     </nav>
+  );
+}
+
+function LanguageSwitch({ lang, auto, setLang }: {
+  lang: Language;
+  auto: boolean;
+  setLang: (lang: Language) => void;
+}) {
+  const text = labels[lang];
+  return (
+    <div className="language-switch" role="group" aria-labelledby="language-title">
+      <span className="language-title" id="language-title">{text.language}</span>
+      <div className="language-options">
+        <button type="button" lang="en" aria-label="English" title="English" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>
+          <svg aria-hidden="true" viewBox="0 0 24 16">
+            <path fill="#214676" d="M0 0h24v16H0z" />
+            <path stroke="#fff" strokeWidth="4" d="m0 0 24 16M24 0 0 16" />
+            <path stroke="#c8102e" strokeWidth="1.5" d="m0 0 24 16M24 0 0 16" />
+            <path stroke="#fff" strokeWidth="6" d="M12 0v16M0 8h24" />
+            <path stroke="#c8102e" strokeWidth="3" d="M12 0v16M0 8h24" />
+          </svg>
+        </button>
+        <button type="button" lang="ru" aria-label="Русский" title="Русский" aria-pressed={lang === 'ru'} onClick={() => setLang('ru')}>
+          <svg aria-hidden="true" viewBox="0 0 24 16">
+            <path fill="#fff" d="M0 0h24v16H0z" />
+            <path fill="#0039a6" d="M0 5.333h24v10.667H0z" />
+            <path fill="#d52b1e" d="M0 10.667h24V16H0z" />
+          </svg>
+        </button>
+      </div>
+      {auto ? <span className="lang-hint" role="note">{text.langAuto}</span> : null}
+    </div>
   );
 }
 
@@ -605,9 +620,12 @@ export function App() {
 
   return (
     <main className="desktop-shell">
-      <SideNav lang={lang} />
-      <MobileNav lang={lang} />
-      <Hero content={content} lang={lang} setLang={setLang} langAuto={auto} />
+      <div className="page-navigation">
+        <SideNav lang={lang} />
+        <MobileNav lang={lang} />
+        <LanguageSwitch lang={lang} auto={auto} setLang={setLang} />
+      </div>
+      <Hero content={content} lang={lang} />
       <div className="window-row evidence-row">
         <Window title={content.proof.title} lang={lang} id="proof" className="proof-window terminal-window log-window" status={text.terminalReady}>
           <h2>{content.proof.title}</h2>

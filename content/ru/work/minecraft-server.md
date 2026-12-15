@@ -6,8 +6,8 @@ caseUrl: /ru/cases/minecraft-server/
 stack: Debian, Paper, Ansible, GitHub Actions, restic, rclone, Google Drive, Telegram, Healthchecks.io
 ---
 
-**Проблема:** приватному серверу для друзей всё равно нужны безопасные деплои, рабочие бэкапы и реальный алертинг.
+**Проблема:** сбой при обновлении мог повредить игровой мир. Нужны резервные копии и уведомления о сбоях.
 
-**Действие:** собрал Ansible-провижининг, GitHub Actions deploy pipeline с обязательным backup gate перед деплоем, restic/rclone бэкапы в Google Drive и мониторинг через Telegram/Healthchecks.io.
+**Действие:** настроил сервер через Ansible. GitHub Actions выпускает обновление только после сохранения резервной копии в Google Drive. Уведомления приходят в Telegram.
 
-**Результат:** provision, deploy, backup и restore проходят end-to-end, а реальный restore проверен на production.
+**Результат:** настройка, обновление и резервное копирование автоматизированы. На рабочем сервере проверил восстановление из реальной копии.
