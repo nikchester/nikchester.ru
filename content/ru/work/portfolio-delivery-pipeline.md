@@ -1,5 +1,5 @@
 ---
-title: Portfolio Delivery Pipeline
+title: Сборка и публикация портфолио
 priority: supporting
 url: https://github.com/nikchester/nikchester.ru
 stack: Vite, React, TypeScript, Markdown, GitHub Actions, GitHub Pages, Playwright, Lighthouse, Dependabot

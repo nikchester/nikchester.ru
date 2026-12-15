@@ -33,7 +33,7 @@ Work with Ansible, Terraform, Docker, GitLab CI/CD, Prometheus, Grafana, and Lok
 
 System Administrator | January 2024 - Present
 
-Responsible for the company's entire infrastructure. I administer Proxmox VE daily. I manage around 15 servers and VMs across four providers and infrastructure for 170+ websites.
+Responsible for the company's entire infrastructure. I administer Proxmox VE daily. I manage around 15 servers and VMs across four providers and infrastructure for 170 landing pages.
 
 #### CI/CD and Service Deployment
 
@@ -46,7 +46,7 @@ Responsible for the company's entire infrastructure. I administer Proxmox VE dai
 - Provision Proxmox VE VMs from cloud-init templates and LXC containers with Terraform. Moved repeated configuration into shared modules.
 - Terraform creates the resources; Ansible roles then install and configure services.
 
-#### Automation for a 170+ Website Platform
+#### Automation for a Platform Hosting 170 Landing Pages
 
 - Wrote idempotent Ansible playbooks and roles to deploy HestiaCP, Nginx, PHP-FPM, fail2ban, and metrics exporters.
 - Automated domain, DNS zone, and database creation, website migration, bulk SSL certificate issuance, and reCAPTCHA setup.

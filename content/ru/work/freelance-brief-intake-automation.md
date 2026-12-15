@@ -1,5 +1,5 @@
 ---
-title: Freelance Email-to-Telegram Monitor
+title: Уведомления о заявках из почты в Telegram
 priority: supporting
 url: https://github.com/nikchester/kwork-jobs-parser
 redditUrl: https://www.reddit.com/r/RuProgrammers/s/O6DUeSJ1W3

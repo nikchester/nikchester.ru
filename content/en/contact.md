@@ -2,6 +2,4 @@
 title: Contact
 ---
 
-Best way to reach me: Telegram.
-
-For hiring context, use LinkedIn, GitHub, Fiverr, Upwork, Kwork, or email.
+Message me on Telegram with what you need and when you need it. We’ll discuss the scope and cost.

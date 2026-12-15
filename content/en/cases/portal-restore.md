@@ -1,6 +1,6 @@
 ---
-title: "The hosting lost the CRM server. I restored the portal from a backup."
-summary: A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes.
+title: "Restored a CRM after a cyberattack on Beget"
+summary: The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes.
 relatedWorkSlug: portal-restore
 stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox
 ---
@@ -18,7 +18,7 @@ client server at Beget
 
 The client kept a self-hosted Bitrix24 server at the hosting provider Beget. The full portal worked on this server: CRM, chats with customers, tasks and business processes.
 
-On 2 November 2026 Beget had a large outage. On 3 November the nightly backup could not connect to the client server. For more than a week Beget says nothing about the data on this server. Most likely, the data is lost.
+On 2 November 2026 Beget experienced an outage after a cyberattack. On 3 November the backup system could not connect to the client’s server. For more than a week the provider gave no update on the data stored there.
 
 ## What I did
 

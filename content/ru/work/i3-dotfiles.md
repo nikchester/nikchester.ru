@@ -1,5 +1,5 @@
 ---
-title: Linux Desktop / Dotfiles
+title: Настройки рабочего стола Linux
 priority: supporting
 url: https://github.com/nikchester/my-i3-dotfiles
 stack: i3, X11, GNU Stow, Shell, tmux, rofi, polybar, systemd user services

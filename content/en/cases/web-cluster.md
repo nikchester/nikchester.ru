@@ -1,6 +1,6 @@
 ---
 title: Web Cluster Operations
-summary: Repeatable operations for a 170+ site web platform.
+summary: "Archived project: automated maintenance for a platform hosting 170 landing pages."
 relatedWorkSlug: hestiacp-automation
 stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage
 ---
@@ -21,7 +21,7 @@ operations path
 
 ## Context
 
-The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.
+The platform hosts 170 landing pages. Updating them by hand takes time and makes it easy to miss a step.
 
 ## Constraints
 

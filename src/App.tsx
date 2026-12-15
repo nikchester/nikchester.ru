@@ -10,6 +10,8 @@ const labels = {
     profile: 'Profile',
     proof: 'Proof',
     sections: 'Sections',
+    ready: 'Ready',
+    casesShown: 'Cases shown',
     menu: 'Menu',
     showMoreCases: 'Show more cases',
     stack: 'Stack',
@@ -25,12 +27,12 @@ const labels = {
     contactViaTelegram: 'Contact via Telegram',
     caseDetails: 'Case details',
     personal: 'Personal',
-    personalTitle: 'Personal',
     personalIntro: 'Photography lives on Unsplash. My music covers live on YouTube.',
+    playCover: 'Play cover',
     openProject: 'Open project',
     openRedditPost: 'Reddit post',
     photoTitle: 'photo.jpg',
-    photoAlt: 'Nikita Chaturov, DevOps Engineer',
+    photoAlt: 'Nikita Chaturov',
     terminalReady: 'diagnostics complete / ready for contact',
     contactStatus: 'Primary channel: Telegram',
     commandProfile: './whoami',
@@ -51,14 +53,16 @@ const labels = {
     profile: 'Профиль',
     proof: 'Факты',
     sections: 'Разделы',
+    ready: 'Готово',
+    casesShown: 'Кейсов показано',
     menu: 'Меню',
     showMoreCases: 'Показать ещё кейсы',
     stack: 'Стек',
-    cv: 'CV',
+    cv: 'Резюме',
     contact: 'Контакты',
-    downloadEn: 'Скачать EN CV',
-    downloadRu: 'Скачать RU CV',
-    email: 'Email',
+    downloadEn: 'Скачать резюме на английском',
+    downloadRu: 'Скачать резюме на русском',
+    email: 'Почта',
     github: 'GitHub',
     linkedin: 'LinkedIn',
     freelance: 'Фриланс',
@@ -66,13 +70,13 @@ const labels = {
     contactViaTelegram: 'Написать в Telegram',
     caseDetails: 'Подробнее',
     personal: 'Личное',
-    personalTitle: 'Личное',
     personalIntro: 'Фотографии выкладываю на Unsplash. Мои каверы - на YouTube.',
+    playCover: 'Воспроизвести кавер',
     openProject: 'Открыть проект',
     openRedditPost: 'Пост на Reddit',
     photoTitle: 'photo.jpg',
-    photoAlt: 'Никита Чатуров, DevOps-инженер',
-    terminalReady: 'diagnostics complete / готов к контакту',
+    photoAlt: 'Никита Чатуров',
+    terminalReady: 'Готов к работе',
     contactStatus: 'Основной канал: Telegram',
     commandProfile: './whoami',
     commandProof: './healthcheck --summary',
@@ -81,7 +85,7 @@ const labels = {
     yamlProblem: 'problem',
     yamlAction: 'action',
     yamlResult: 'result',
-    yamlStack: 'stack',
+    yamlStack: 'технологии',
     internalCase: 'Внутренний кейс',
     priorityPrimary: 'Основной',
     prioritySecondary: 'Вторичный',
@@ -93,11 +97,21 @@ function HtmlBlock({ html }: { html: string }) {
   return <div className="html-block" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function extractParagraphs(html: string) {
-  return [...html.matchAll(/<p><strong>([^<:]+):<\/strong>\s*([\s\S]*?)<\/p>/g)].map((match) => ({
-    label: match[1].toLowerCase(),
-    text: match[2].replace(/<[^>]+>/g, '').trim(),
-  }));
+function readCaseParagraphs(html: string) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+
+  return Array.from(template.content.querySelectorAll('p'), (paragraph) => {
+    const leadingText = paragraph.firstChild;
+    if (leadingText instanceof HTMLElement && leadingText.tagName === 'STRONG') {
+      const label = leadingText.textContent.trim();
+      if (label.endsWith(':')) {
+        leadingText.remove();
+        return { label: label.toLowerCase(), text: paragraph.textContent.trim() };
+      }
+    }
+    return { label: null, text: paragraph.textContent.trim() };
+  });
 }
 
 function protectEnglishHeading(value: string, lang: Language) {
@@ -133,7 +147,7 @@ function TitleBar({
           <button className={lang === 'ru' ? 'active' : ''} onClick={() => setLang('ru')} type="button">RU</button>
         </div>
       ) : (
-        <span className="titlebar-status">Ready</span>
+        <span className="titlebar-status">{labels[lang].ready}</span>
       )}
     </div>
   );
@@ -145,19 +159,21 @@ function Window({
   className = '',
   id,
   status,
+  lang,
 }: {
   title: string;
   children: React.ReactNode;
   className?: string;
   id?: string;
   status?: string;
+  lang: Language;
 }) {
   const headingId = `${id ?? title.replace(/\W+/g, '-').toLowerCase()}-title`;
-  const displayTitle = sectionPath(id) || title;
+  const path = sectionPath(id);
 
   return (
     <section id={id} className={`window ${className}`} aria-labelledby={headingId}>
-      <TitleBar title={displayTitle} lang="en" titleId={headingId} />
+      <TitleBar title={path || title} lang={lang} titleId={headingId} />
       <div className="window-body">{children}</div>
       {status ? <div className="statusbar">{status}</div> : null}
     </section>
@@ -197,7 +213,7 @@ function Hero({
           <HtmlBlock html={content.hero.html} />
           <div className="actions">
             <a className="button primary" href={siteConfig.telegramUrl}>{content.hero.ctaLabel}</a>
-            <a className="button" href={siteConfig.githubUrl}>{content.hero.secondaryLabel}</a>
+            <a className="button" href="#work">{content.hero.secondaryLabel}</a>
           </div>
         </div>
         <figure
@@ -235,41 +251,50 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
   return (
     <Window
       title={text.work}
+      lang={lang}
       id="work"
       className="work-window explorer-window"
-      status={expanded ? `${content.work.length} cases visible` : `${visibleWork.length}/${content.work.length} cases visible`}
+      status={`${text.casesShown}: ${visibleWork.length}/${content.work.length}`}
     >
       <div className="work-grid">
-        {visibleWork.map((item, index) => (
-          <article className="project-card" key={item.slug}>
-            <div className="project-titlebar">
-              <span className="file-icon" aria-hidden="true">&gt;</span>
-              <span>{`cases/${String(index + 1).padStart(2, '0')}-${item.slug}.yaml`}</span>
-              <span className="project-priority">{item.priority === 'primary' ? text.priorityPrimary : text.prioritySecondary}</span>
-            </div>
-            <div className="manifest-head">
-              <h3>{protectEnglishHeading(item.title, lang)}</h3>
-            </div>
-            <dl className="manifest-body">
-              {extractParagraphs(item.html).map((entry) => (
-                <div key={entry.label}>
-                  <dt>{entry.label}:</dt>
-                  <dd>{entry.text}</dd>
-                </div>
-              ))}
-              <div>
-                <dt>{text.yamlStack}:</dt>
-                <dd>{item.stack}</dd>
+        {visibleWork.map((item, index) => {
+          const paragraphs = readCaseParagraphs(item.html);
+          const featured = item.slug === 'portal-restore';
+
+          return (
+            <article className={`project-card${featured ? ' featured' : ''}`} key={item.slug}>
+              <div className="project-titlebar">
+                <span className="file-icon" aria-hidden="true">&gt;</span>
+                <span>{`cases/${String(index + 1).padStart(2, '0')}-${item.slug}.yaml`}</span>
+                <span className="project-priority">{item.priority === 'primary' ? text.priorityPrimary : text.prioritySecondary}</span>
               </div>
-            </dl>
-            <div className="project-footer">
-              {item.url ? <a className="button small" href={item.url}>{text.openProject}</a> : null}
-              {item.caseUrl ? <a className="button small" href={item.caseUrl}>{text.caseDetails}</a> : null}
-              {!item.url && !item.caseUrl ? <span className="case-note">{text.internalCase}</span> : null}
-              {item.redditUrl ? <a className="button small" href={item.redditUrl}>{text.openRedditPost}</a> : null}
-            </div>
-          </article>
-        ))}
+              <div className="manifest-head">
+                <h3>{protectEnglishHeading(item.title, lang)}</h3>
+                {paragraphs.filter(({ label }) => !label).map(({ text: summary }) => (
+                  <p className="case-summary" key={summary}>{summary}</p>
+                ))}
+              </div>
+              <dl className="manifest-body">
+                {paragraphs.filter(({ label }) => label).map((entry) => (
+                  <div key={entry.label}>
+                    <dt>{entry.label}</dt>
+                    <dd>{entry.text}</dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>{text.yamlStack}:</dt>
+                  <dd>{item.stack}</dd>
+                </div>
+              </dl>
+              <div className={`project-footer${item.url && item.caseUrl ? ' paired-case-actions' : ''}`}>
+                {item.url ? <a className="button small case-project" href={item.url}>{text.openProject}</a> : null}
+                {item.caseUrl ? <a className={`button small case-details${featured ? ' primary' : ''}`} href={item.caseUrl}>{text.caseDetails}</a> : null}
+                {!item.url && !item.caseUrl ? <span className="case-note">{text.internalCase}</span> : null}
+                {item.redditUrl ? <a className="button small" href={item.redditUrl}>{text.openRedditPost}</a> : null}
+              </div>
+            </article>
+          );
+        })}
       </div>
       {!expanded && content.work.length > visibleWork.length ? (
         <div className="show-more-row">
@@ -290,13 +315,16 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
   const text = labels[lang];
 
   return (
-    <Window title={content.freelance.title} id="freelance" className="freelance-window terminal-window" status="intake: scoped ops task">
+    <Window title={content.freelance.title} lang={lang} id="freelance" className="freelance-window terminal-window">
+      <h2>{content.freelance.title}</h2>
       <HtmlBlock html={content.freelance.html} />
-      <div className="actions compact equal-actions">
-        {marketplaces.map((marketplace) => (
-          <a className="button" href={marketplace.url} key={marketplace.name}>{`${text.contactVia} ${marketplace.name}`}</a>
-        ))}
-        <a className="button" href={siteConfig.telegramUrl}>{text.contactViaTelegram}</a>
+      <div className="freelance-actions">
+        <a className="button primary" href={siteConfig.telegramUrl}>{text.contactViaTelegram}</a>
+        <div className="marketplace-links">
+          {marketplaces.map(({ name, url }) => (
+            <a href={url} key={name} aria-label={`${text.contactVia} ${name}`}>{name}</a>
+          ))}
+        </div>
       </div>
     </Window>
   );
@@ -305,9 +333,9 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
 function CvPanel({ lang }: { lang: Language }) {
   const text = labels[lang];
   return (
-    <Window title={text.cv} id="cv" className="cv-window">
+    <Window title={text.cv} lang={lang} id="cv" className="cv-window">
       <div className="notepad-lines">
-        <p>{lang === 'en' ? 'Download public CV.' : 'Скачать публичное CV.'}</p>
+        <p>{lang === 'en' ? 'Download public CV.' : 'Резюме в PDF.'}</p>
       </div>
       <div className="actions compact">
         <a className="button" href={siteConfig.cv.en}>{text.downloadEn}</a>
@@ -335,17 +363,100 @@ function ContactPanel({ content, lang }: { content: PageContent; lang: Language 
   );
 }
 
+const personalPhotos = [
+  { id: '05z-IS_ngwg', width: 1200, height: 675, en: 'Two people talking on a street at night', ru: 'Двое разговаривают на ночной улице' },
+  { id: '2L0ORaAKgx0', width: 960, height: 1200, en: 'Glowing green pharmacy cross at night', ru: 'Светящийся зелёный крест аптеки ночью' },
+  { id: '5PKc7f5hDIw', width: 1200, height: 675, en: 'Two people in a blurred night portrait', ru: 'Размытый ночной портрет двух людей' },
+  { id: 'JpK5EtUQah4', width: 1200, height: 800, en: 'Black-and-white portrait of a person in a hood', ru: 'Чёрно-белый портрет человека в капюшоне' },
+  { id: 'uGF6z7LMopU', width: 960, height: 1200, en: 'Two people walking under streetlights', ru: 'Двое идут по улице под фонарями' },
+  { id: 'LTx4bvZOVhU', width: 1200, height: 800, en: 'Concert crowd in front of an orange-lit stage', ru: 'Зрители перед сценой в оранжевом свете' },
+  { id: 'WNYLmGeXMjA', width: 1200, height: 800, en: 'Portrait of a person with blue hair and glasses', ru: 'Портрет человека с синими волосами и в очках' },
+] as const;
+
+function MusicPanel({ lang }: { lang: Language }) {
+  const [playing, setPlaying] = useState(false);
+  const player = useRef<HTMLIFrameElement>(null);
+  const coverTitle = 'Radiohead - Let Down. Cover';
+  const coverId = siteConfig.youtubeCoverId;
+
+  useEffect(() => {
+    if (playing) player.current?.focus();
+  }, [playing]);
+
+  return (
+    <Window title="~/personal/music" lang={lang} id="personal/music" className="personal-window music-window">
+      <h2><a href={`https://youtu.be/${coverId}`}>{coverTitle}</a></h2>
+      {playing ? (
+        <iframe
+          className="personal-cover"
+          ref={player}
+          src={`https://www.youtube-nocookie.com/embed/${coverId}?autoplay=1`}
+          title={coverTitle}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <button
+          type="button"
+          className="personal-cover cover-preview"
+          aria-label={`${labels[lang].playCover}: ${coverTitle}`}
+          onClick={() => setPlaying(true)}
+        >
+          <img src="/assets/cover-let-down.webp" width="960" height="540" alt="" loading="lazy" />
+          <span aria-hidden="true" className="cover-play" />
+        </button>
+      )}
+      <div className="personal-link-grid">
+        <a className="button" href={siteConfig.youtubeUrl}>{lang === 'en' ? 'YouTube / covers' : 'YouTube / каверы'}</a>
+      </div>
+    </Window>
+  );
+}
+
 function PersonalPanel({ lang }: { lang: Language }) {
   const text = labels[lang];
 
   return (
-    <Window title={text.personalTitle} id="personal" className="personal-window">
-      <p>{text.personalIntro}</p>
-      <div className="personal-link-grid">
-        <a className="button" href={siteConfig.unsplashUrl}>{lang === 'en' ? 'Unsplash / photos' : 'Unsplash / фото'}</a>
-        <a className="button" href={siteConfig.youtubeUrl}>{lang === 'en' ? 'YouTube / covers' : 'YouTube / каверы'}</a>
+    <div id="personal">
+      <Window title="~/personal/photo" lang={lang} id="personal/photo" className="personal-window">
+        <h2 className="personal-intro">{text.personalIntro}</h2>
+        <div className="personal-photos">
+          {personalPhotos.map((photo) => (
+            <a
+              className={photo.height > photo.width ? 'portrait-photo' : undefined}
+              href={`https://unsplash.com/photos/${photo.id}`}
+              key={photo.id}
+            >
+              <img
+                src={`/assets/photography/${photo.id}.webp`}
+                alt={photo[lang]}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
+        <div className="personal-link-grid">
+          <a className="button" href={siteConfig.unsplashUrl}>{lang === 'en' ? 'Unsplash / photos' : 'Unsplash / фото'}</a>
+        </div>
+      </Window>
+      <div className="personal-media">
+        <MusicPanel lang={lang} />
+        <Window title="~/personal/design" lang={lang} id="personal/design" className="personal-window">
+          {siteConfig.behanceProjects.map((project) => (
+            <a className="design-project" href={project.url} key={project.url}>
+              <img src={project.cover} width={project.width} height={project.height} alt="" loading="lazy" />
+              <span>{project.title[lang]}</span>
+            </a>
+          ))}
+          <a className="button design-link" href={siteConfig.behanceUrl}>
+            Behance <span aria-hidden="true">↗</span>
+          </a>
+        </Window>
       </div>
-    </Window>
+    </div>
   );
 }
 
@@ -442,8 +553,9 @@ function MobileNav({ lang }: { lang: Language }) {
 }
 
 function updateHead(lang: Language) {
-  const title = lang === 'en' ? 'Nikita Chaturov - DevOps Engineer' : 'Никита Чатуров - DevOps-инженер';
-  const description = lang === 'en' ? siteConfig.description : 'DevOps-инженер: Linux production-инфраструктура, автоматизация, мониторинг, бэкапы, сети и разбор инцидентов.';
+  const { name, role } = siteContent[lang].hero;
+  const title = `${name} - ${role}`;
+  const description = lang === 'en' ? siteConfig.description : 'Создаю цифровые продукты для бизнеса: проектирую интерфейсы, разрабатываю приложения, автоматизирую процессы и сопровождаю сервисы.';
 
   document.documentElement.lang = lang;
   document.title = title;
@@ -501,11 +613,12 @@ export function App() {
       <SideNav lang={lang} />
       <MobileNav lang={lang} />
       <Hero content={content} lang={lang} setLang={setLang} langAuto={auto} />
-      <div className="window-row">
-        <Window title={content.proof.title} id="proof" className="proof-window terminal-window log-window" status={text.terminalReady}>
+      <div className="window-row evidence-row">
+        <Window title={content.proof.title} lang={lang} id="proof" className="proof-window terminal-window log-window" status={text.terminalReady}>
+          <h2>{content.proof.title}</h2>
           <HtmlBlock html={content.proof.html} />
         </Window>
-        <Window title={text.stack} id="stack" className="stack-window control-panel-window">
+        <Window title={text.stack} lang={lang} id="stack" className="stack-window control-panel-window">
           <HtmlBlock html={content.stack.html} />
         </Window>
       </div>
@@ -513,7 +626,7 @@ export function App() {
       <FreelancePanel content={content} lang={lang} />
       <div className="window-row bottom-row">
         <CvPanel lang={lang} />
-        <Window title={text.contact} id="contact" className="contact-window" status={text.contactStatus}>
+        <Window title={text.contact} lang={lang} id="contact" className="contact-window" status={text.contactStatus}>
           <ContactPanel content={content} lang={lang} />
         </Window>
       </div>

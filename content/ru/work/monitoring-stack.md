@@ -1,5 +1,5 @@
 ---
-title: Monitoring Stack as Code
+title: Настройка мониторинга из кода
 priority: primary
 url: https://github.com/nikchester/grafana-prometheus-loki-ansible
 stack: Ansible, Prometheus, Grafana, Loki, Promtail, blackbox_exporter, nginx, nftables

@@ -3,26 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Сервер клиента с Битрикс24 пропал у Beget. Ночные бэкапы с проверкой восстановления, новый сервер в Yandex Cloud кодом и восстановление портала за 34 минуты." />
+    <meta name="description" content="После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты." />
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/ru/cases/portal-restore/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Хостинг потерял сервер с CRM, портал вернули из бэкапа" />
-    <meta property="og:description" content="Сервер клиента с Битрикс24 пропал у Beget. Ночные бэкапы с проверкой восстановления, новый сервер в Yandex Cloud кодом и восстановление портала за 34 минуты." />
+    <meta property="og:title" content="Восстановил CRM после кибератаки на Beget" />
+    <meta property="og:description" content="После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты." />
     <meta property="og:url" content="https://nikchester.ru/ru/cases/portal-restore/" />
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
-    <title>Хостинг потерял сервер с CRM, портал вернули из бэкапа - Nikita Chaturov</title>
+    <title>Восстановил CRM после кибератаки на Beget - Nikita Chaturov</title>
     <style>
-      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
+      :root { color: #e6edf3; background: #10161b; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #10181d; --panel: #182129; --line: #354651; --chrome: #203c55; --green: #94e3b0; --amber: #e9c480; --muted: #b0bdc7; --mono: "JetBrains Mono", Consolas, monospace; }
       * { box-sizing: border-box; }
-      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background-image: linear-gradient(rgb(167 204 244 / 5%) 1px, transparent 1px), linear-gradient(90deg, rgb(167 204 244 / 5%) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
       main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
-      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
-      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
+      article { background: var(--panel); border: 1px solid var(--line); }
+      header { background: var(--terminal); border-bottom: 1px solid var(--line); border-top: 4px solid var(--chrome); padding: clamp(18px, 4vw, 34px); }
       .prompt, pre, code { font-family: var(--mono); }
       .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
-      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
+      h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; }
       .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
       .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
       .body { padding: clamp(18px, 4vw, 34px); }
@@ -32,7 +38,7 @@
       pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
       pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: var(--chrome); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
       .mermaid-tools { margin-top: 18px; }
       .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
       .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
@@ -45,7 +51,8 @@
       .mermaid-dialog-bar { border-width: 0 0 1px; }
       .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
-      a { color: #6ea8fe; font-weight: 700; }
+      a { color: #a7ccf4; font-weight: 700; }
+      a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
@@ -59,8 +66,8 @@
       <article>
         <header>
           <div class="prompt">RU case :: portal-restore</div>
-          <h1>Хостинг потерял сервер с CRM, портал вернули из бэкапа</h1>
-          <p class="summary">Сервер клиента с Битрикс24 пропал у Beget. Ночные бэкапы с проверкой восстановления, новый сервер в Yandex Cloud кодом и восстановление портала за 34 минуты.</p>
+          <h1>Восстановил CRM после кибератаки на Beget</h1>
+          <p class="summary">После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты.</p>
           <div class="stack">stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Битрикс24, Proxmox</div>
         </header>
         <div class="body"><pre><code class="language-text">сервер клиента у Beget
@@ -72,7 +79,7 @@
 </code></pre>
 <h2>Проблема</h2>
 <p>Клиент держал сервер с коробочным Битрикс24 у хостинг-провайдера Beget. На этом сервере работал весь портал: CRM, переписка с клиентами, задачи и бизнес-процессы.</p>
-<p>2 ноября 2026 у Beget был крупный сбой. 3 ноября ночной бэкап не смог подключиться к серверу клиента. Больше недели Beget не сообщает, что с данными на этом сервере. Скорее всего, их больше нет.</p>
+<p>2 ноября 2026 у Beget произошёл сбой после кибератаки. 3 ноября система резервного копирования не смогла подключиться к серверу клиента. Больше недели провайдер не сообщал, что стало с данными на сервере.</p>
 <h2>Что сделал</h2>
 <ul>
 <li>В сентябре 2026 построил систему бэкапов. Каждую ночь она сама забирает базу и файлы портала на отдельный сервер вне Beget. Клиентский сервер не может удалить свои бэкапы.</li>

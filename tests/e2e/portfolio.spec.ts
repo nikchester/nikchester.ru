@@ -10,8 +10,6 @@ const publicLinks = [
   'https://unsplash.com/@nikchester',
   'https://www.youtube.com/@Chesterf1eld',
   'https://github.com/nikchester/grafana-prometheus-loki-ansible',
-  'https://github.com/nikchester/HestiaCP_scripts',
-  'https://github.com/nikchester/pi-linux-troubleshooting',
   'https://github.com/nikchester/my-i3-dotfiles',
   'https://github.com/nikchester/nikchester.ru',
   'https://github.com/nikchester/kwork-jobs-parser',
@@ -22,9 +20,9 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Nikita Chaturov' })).toBeVisible();
-  await expect(page.getByText('DevOps Engineer').first()).toBeVisible();
-  await expect(page.locator('#proof strong').filter({ hasText: /^Recovery$/ })).toBeVisible();
-  await expect(page.locator('#proof strong').filter({ hasText: /^Monitoring$/ })).toBeVisible();
+  await expect(page.getByText('Digital Product Developer', { exact: true })).toBeVisible();
+  await expect(page.locator('#proof strong').filter({ hasText: /^34 minutes$/ })).toBeVisible();
+  await expect(page.locator('#proof strong').filter({ hasText: /^170 landing pages$/ })).toHaveCount(0);
   await expect(page.locator('#work .titlebar').getByText('~/cases', { exact: true })).toBeVisible();
   await expect(page.getByText('Bot Protection for a Paid API')).toBeVisible();
   await expect(page.getByText('Download public CV.')).toBeVisible();
@@ -35,9 +33,11 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByText('./healthcheck --contact')).toHaveCount(0);
   await expect(page.getByText(`[${'OK'}]`)).toHaveCount(0);
 
-  await expect(page.getByRole('img', { name: 'Nikita Chaturov, DevOps Engineer' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Nikita Chaturov', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'RU' }).click();
   await expect(page.getByRole('heading', { name: 'Никита Чатуров' })).toBeVisible();
+  await expect(page.getByText('Разработчик цифровых продуктов', { exact: true })).toBeVisible();
+  await expect(page.locator('#proof strong').filter({ hasText: /^170\s+лендингов$/ })).toHaveCount(0);
   await expect(page.locator('#contact .titlebar').getByText('~/contact', { exact: true })).toBeVisible();
 });
 
@@ -59,7 +59,8 @@ test('has required public links and CV downloads', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.ru.pdf"]')).toBeVisible();
   await expect(page.locator('a[href^="mailto:nikchester01@gmail.com"]')).toBeVisible();
   await expect(page.locator('#freelance a[href="https://t.me/nikchester"]')).toBeVisible();
-  await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toBeVisible();
+  await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toHaveCount(0);
+  await expect(page.locator('a[href="https://github.com/nikchester/pi-linux-troubleshooting"]')).toHaveCount(0);
   await expect(page.locator('a[href="/en/cases/bot-protection/"]')).toBeVisible();
 });
 
@@ -97,6 +98,7 @@ test('renders personal section and ANSI portrait interaction', async ({ page }) 
   await expect(page.locator('#personal').getByText('Photography lives on Unsplash')).toBeVisible();
   await expect(page.locator('#personal a[href="https://unsplash.com/@nikchester"]')).toBeVisible();
   await expect(page.locator('#personal a[href="https://www.youtube.com/@Chesterf1eld"]')).toBeVisible();
+  await expect(page.locator('#personal a[href="https://www.behance.net/chesterfield_art"]')).toBeVisible();
   await expect(page.locator('#contact a[href="https://unsplash.com/@nikchester"]')).toHaveCount(0);
   await expect(page.locator('.photo-ansi')).toHaveAttribute('aria-hidden', 'true');
   await page.locator('.photo-window').click();
@@ -182,10 +184,10 @@ test('marks clicked nav item active and makes bottom section active without extr
 
   await page.locator('.side-nav a[href="#contact"]').click();
   await expect(page.locator('.side-nav a[href="#contact"]')).toHaveClass(/active/);
+  await expect(page).toHaveURL(/#contact$/);
 
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await expect(page.locator('.side-nav a[href="#personal"]')).toHaveClass(/active/);
-  // html has scroll-behavior: smooth, so wait for the scroll to settle before measuring.
   await expect
     .poll(() => page.evaluate(() => Math.abs(document.documentElement.scrollHeight - (window.scrollY + window.innerHeight))))
     .toBeLessThanOrEqual(2);
@@ -194,7 +196,7 @@ test('marks clicked nav item active and makes bottom section active without extr
 test('uses directory-style section titlebars and Primary/Secondary tags', async ({ page }) => {
   await page.goto('/');
 
-  for (const title of ['~/proof', '~/stack', '~/cases', '~/freelance', '~/cv', '~/contact', '~/personal']) {
+  for (const title of ['~/proof', '~/stack', '~/cases', '~/freelance', '~/cv', '~/contact', '~/personal/photo', '~/personal/music', '~/personal/design']) {
     await expect(page.locator('.titlebar').getByText(title, { exact: true })).toBeVisible();
   }
   await expect(page.locator('.project-priority').first()).toHaveText('Primary');
@@ -236,9 +238,13 @@ test('collapses and expands cases by viewport', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
   await expect(page.locator('#work .project-card')).toHaveCount(4);
+  for (const slug of ['call-reporter', 'sp-week-planner']) {
+    await expect(page.locator(`#work a[href="/en/cases/${slug}/"]`)).toBeVisible();
+    await expect(page.locator(`#work a[href="https://github.com/nikchester/${slug}"]`)).toBeVisible();
+  }
   await page.getByRole('button', { name: 'Show more cases' }).click();
   await expect(page.locator('#work .project-card')).toHaveCount(10);
-  await expect(page.locator('a[href="/en/cases/paperclip-agent-team/"]')).toBeVisible();
+  await expect(page.locator('#work a[href="/en/cases/paperclip-agent-team/"]')).toBeVisible();
 
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto('/');
@@ -248,6 +254,7 @@ test('collapses and expands cases by viewport', async ({ page }) => {
 test('serves static case pages directly', async ({ page }) => {
   await page.goto('/en/cases/web-cluster/');
   await expect(page.getByRole('heading', { name: 'Web Cluster Operations' })).toBeVisible();
+  await expect(page.getByText('Archived project:', { exact: false })).toBeVisible();
   await expect(page.getByText('request path')).toBeVisible();
 
   await page.goto('/ru/cases/bot-protection/');
@@ -256,10 +263,19 @@ test('serves static case pages directly', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cases/ru/04-night-outage.pdf"]')).toBeVisible();
 
   await page.goto('/ru/cases/portal-restore/');
-  await expect(page.getByRole('heading', { name: 'Хостинг потерял сервер с CRM, портал вернули из бэкапа' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Восстановил CRM после кибератаки на Beget' })).toBeVisible();
   await expect(page.locator('a[href="/assets/cases/ru/05-portal-restore.pdf"]')).toBeVisible();
   await expect(page.locator('figure img')).toHaveCount(4);
   await expect(page.locator('figure img[src="/assets/cases/img/portal-restore/backups-verify.webp"]')).toBeVisible();
+
+  for (const lang of ['en', 'ru']) {
+    for (const [slug, title] of [['call-reporter', 'Call Reporter'], ['sp-week-planner', 'Week Planner']]) {
+      await page.goto(`/${lang}/cases/${slug}/`);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+      await expect(page.locator(`a[href="https://github.com/nikchester/${slug}"]`)).toBeVisible();
+    }
+  }
 });
 
 for (const lang of ['en', 'ru']) {

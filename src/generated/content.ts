@@ -5,28 +5,39 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Nikita Chaturov",
-      "role": "DevOps Engineer",
-      "ctaLabel": "Write in Telegram",
-      "secondaryLabel": "View GitHub",
-      "html": "<p>I keep infrastructure understandable: servers, automation, monitoring, backups, networking, and incident troubleshooting.</p>\n<p>I like systems that are reproducible, observable, and documented - playbooks instead of manual steps, alerts instead of guessing, runbooks instead of tribal knowledge.</p>"
+      "role": "Digital Product Developer",
+      "ctaLabel": "Message me on Telegram",
+      "secondaryLabel": "View case studies",
+      "html": "<p>I build websites and apps for businesses.</p>\n<p>I design, build, and launch the product. I automate manual work, ship updates, and fix outages.</p>"
     },
     "proof": {
-      "title": "Reliability signals",
-      "html": "<ul>\n<li><strong>Recovery</strong> workflows measured in hours, not days</li>\n<li><strong>Monitoring</strong> with Prometheus, Grafana, Loki and blackbox checks</li>\n<li><strong>Automation</strong> for backups, SSL, migrations and routine web ops</li>\n<li><strong>Scale</strong> across 170+ websites, 15+ servers and 4 providers</li>\n</ul>"
+      "title": "Project results",
+      "html": "<ul>\n<li><strong>Clients already use the service.</strong> I built it and set up its release process. If an update breaks the service, the system restores the previous version.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Freelance infrastructure tasks",
-      "html": "<p>I take scoped freelance work around Linux troubleshooting, monitoring setup, automation scripts, web infrastructure operations, and infrastructure design.</p>"
+      "title": "How I can help",
+      "html": "<ul>\n<li><strong>Launch or move a website.</strong> I’ll prepare the server and set up backups.</li>\n<li><strong>New product or internal tool.</strong> I’ll design the interface, build the application, and launch it.</li>\n<li><strong>Website or server outage.</strong> I’ll investigate the cause and help restore service.</li>\n<li><strong>Routine maintenance.</strong> I’ll automate recurring tasks and set up outage alerts.</li>\n</ul>"
     },
     "stack": {
       "title": "Stack",
-      "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning honestly:</strong> Kubernetes in a lab environment. Not positioned as deep production K8s experience yet.</p>"
+      "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning:</strong> Kubernetes in a home lab.</p>"
     },
     "contact": {
       "title": "Contact",
-      "html": "<p>Best way to reach me: Telegram.</p>\n<p>For hiring context, use LinkedIn, GitHub, Fiverr, Upwork, Kwork, or email.</p>"
+      "html": "<p>Message me on Telegram with what you need and when you need it. We’ll discuss the scope and cost.</p>"
     },
     "work": [
+      {
+        "slug": "portal-restore",
+        "title": "CRM Restore After a Lost Server",
+        "priority": "primary",
+        "order": 0,
+        "url": "",
+        "caseUrl": "/en/cases/portal-restore/",
+        "redditUrl": "",
+        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Bitrix24",
+        "html": "<p><strong>Problem:</strong> a client&#39;s self-hosted Bitrix24 server became unavailable after a cyberattack on the hosting provider Beget.</p>\n<p><strong>Action:</strong> nightly database and file backups to a separate server with a weekly restore check, a new Yandex Cloud server as code (Terraform, Ansible), and the restore as a separate service.</p>\n<p><strong>Result:</strong> the client has its own copy of the data of 2 November, the portal was restored on the new server in 34 minutes, and the domain moved on the same day.</p>"
+      },
       {
         "slug": "anti-flood-mitigation",
         "title": "Bot Protection for a Paid API",
@@ -39,26 +50,26 @@ export const siteContent = {
         "html": "<p><strong>Problem:</strong> bots were using up the paid daily limit of a receipt-checking service and creating repeated manual response work.</p>\n<p><strong>Action:</strong> added request/IP correlation, captcha, nginx rate limiting, a request queue, fail2ban escalation, and nftables subnet containment with interval sets, in-kernel meter checks, and dynamic sets with timeouts.</p>\n<p><strong>Result:</strong> abuse stopped, manual blocking decreased, and incident diagnostics became clearer.</p>"
       },
       {
-        "slug": "hestiacp-automation",
-        "title": "Bulk Web Infrastructure Automation",
+        "slug": "call-reporter",
+        "title": "Call Reporter — local transcription and meeting reports",
         "priority": "primary",
         "order": 2,
-        "url": "https://github.com/nikchester/HestiaCP_scripts",
-        "caseUrl": "/en/cases/web-cluster/",
+        "url": "https://github.com/nikchester/call-reporter",
+        "caseUrl": "/en/cases/call-reporter/",
         "redditUrl": "",
-        "stack": "Bash, HestiaCP, WordPress, WP-CLI, SSL, DNS, Yandex Object Storage",
-        "html": "<p><strong>Problem:</strong> operating 170+ hosted websites creates repetitive manual work and recovery risk.</p>\n<p><strong>Action:</strong> built repeatable Bash and Ansible workflows for provisioning, SSL, redirects, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backups.</p>\n<p><strong>Result:</strong> routine operations became faster and more predictable, recovery moved toward hours instead of days, and scaling new sites became safer.</p>"
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p><strong>Problem:</strong> capturing decisions and action items after a meeting can mean replaying the recording.</p>\n<p><strong>Action:</strong> built a Python command-line tool. FFmpeg extracts the audio, Whisper transcribes it locally, and Claude writes a Markdown report.</p>\n<p><strong>Result:</strong> the tool saves both the report and the transcript. You can generate another report from the saved transcript without transcribing the recording again.</p>"
       },
       {
-        "slug": "portal-restore",
-        "title": "CRM Restore After a Lost Server",
+        "slug": "sp-week-planner",
+        "title": "Week Planner — a Super Productivity plugin",
         "priority": "primary",
         "order": 3,
-        "url": "",
-        "caseUrl": "/en/cases/portal-restore/",
+        "url": "https://github.com/nikchester/sp-week-planner",
+        "caseUrl": "/en/cases/sp-week-planner/",
         "redditUrl": "",
-        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Bitrix24",
-        "html": "<p><strong>Problem:</strong> the hosting provider Beget lost a client&#39;s self-hosted Bitrix24 server and said nothing about the data for more than a week.</p>\n<p><strong>Action:</strong> nightly database and file backups to a separate server with a weekly restore check, a new Yandex Cloud server as code (Terraform, Ansible), and the restore as a separate service.</p>\n<p><strong>Result:</strong> the client has its own copy of the data of 2 November, the portal was restored on the new server in 34 minutes, and the domain moved on the same day.</p>"
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p><strong>Problem:</strong> when planning a week, it helps to see both the total workload and the hours assigned to each category.</p>\n<p><strong>Action:</strong> built a plugin that syncs the plan, sets hour limits per category, and provides a kanban board for the current week.</p>\n<p><strong>Result:</strong> users can assign tasks to weeks, see when they exceed a limit, and track work on the board. I covered the core logic with tests.</p>"
       },
       {
         "slug": "paperclip-agent-team",
@@ -116,17 +127,6 @@ export const siteContent = {
         "html": "<p><strong>Problem:</strong> a daily Linux workspace should be reproducible instead of living only in local configs.</p>\n<p><strong>Action:</strong> organized an i3/X11 desktop environment with Stow-compatible configs and helper scripts.</p>\n<p><strong>Result:</strong> desktop tooling, terminal workflow, scripts, and user services can be restored and reviewed from git.</p>"
       },
       {
-        "slug": "linux-troubleshooting",
-        "title": "Linux Troubleshooting Runbook",
-        "priority": "supporting",
-        "order": 50,
-        "url": "https://github.com/nikchester/pi-linux-troubleshooting",
-        "caseUrl": "",
-        "redditUrl": "",
-        "stack": "Linux, incident response, systemd, networking, DNS, storage, SRE references",
-        "html": "<p><strong>Problem:</strong> incident response gets worse when diagnostics start with risky actions.</p>\n<p><strong>Action:</strong> wrote a structured safety-first troubleshooting skill/runbook for Linux server issues.</p>\n<p><strong>Result:</strong> triage starts with read-only checks and moves toward fixes only after the cause is clearer.</p>"
-      },
-      {
         "slug": "portfolio-delivery-pipeline",
         "title": "Portfolio Delivery Pipeline",
         "priority": "supporting",
@@ -148,6 +148,14 @@ export const siteContent = {
         "html": "<pre><code class=\"language-text\">users and bots\n  -&gt; captcha, limits, queue\n  -&gt; nginx and fail2ban\n  -&gt; nftables\n  -&gt; app in a closed Docker network\n  -&gt; daily limit used by real people only\n</code></pre>\n<h2>Problem</h2>\n<p>The service checks receipts through an external provider. The provider gives a fixed number of checks per day.</p>\n<p>From December 2025, bots used up this limit. Real users got errors until the next day. The server was set up by hand, and there was no test copy.</p>\n<h2>What I did</h2>\n<ul>\n<li>Recorded each request with its source. This showed how the bots worked.</li>\n<li>Added a captcha, a per-user request limit and a queue. They stop bots before the paid check.</li>\n<li>Added automatic blocks for sources that send too many requests.</li>\n<li>Packed the service in Docker. Only the website is open; the database and internal parts are in a closed network.</li>\n<li>Described the server with Ansible roles and in March 2026 built a test environment.</li>\n<li>In February 2026 connected the service to Prometheus and Grafana: an alert when the site is down for more than 5 minutes.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>The bot attacks on the paid limit stopped.</li>\n<li>Real users can check receipts again.</li>\n<li>The server and a test copy can be built from code.</li>\n</ul>\n<h2>Night outage, 2 November 2026</h2>\n<ul>\n<li>02:41 Moscow time the site stopped answering. Short drops of 1-2 minutes came first; they did not trigger an alert.</li>\n<li>02:46 a critical alert reached the team chat.</li>\n<li>09:36-10:00 I checked DNS from three public services, the domain payment, and the server directly from five points in four countries.</li>\n<li>Cause: a full outage at the hosting provider, both its DNS and its servers. Our setup had no error.</li>\n<li>I found a hidden risk: domain, DNS and server at one provider. My plan: move DNS, backups and a reserve server to other providers.</li>\n</ul>\n<h2>More</h2>\n<ul>\n<li><a href=\"/assets/cases/en/01-bot-protection.pdf\">Bot protection case, PDF</a></li>\n<li><a href=\"/assets/cases/en/04-night-outage.pdf\">Night outage case, PDF</a></li>\n</ul>\n<p>I do not publish exact rules, thresholds, addresses or logs.</p>"
       },
       {
+        "slug": "call-reporter",
+        "title": "Call Reporter — local transcription and meeting reports",
+        "summary": "I built a Python tool that turns a meeting recording into a timestamped transcript and a Markdown report.",
+        "relatedWorkSlug": "call-reporter",
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<h2>What I built</h2>\n<ol>\n<li>FFmpeg extracts audio from the recording.</li>\n<li>Whisper transcribes speech on the computer. The tool saves timestamped transcripts in TXT and JSON.</li>\n<li>Claude writes a report from the transcript text. The video and audio stay on the computer.</li>\n</ol>\n<h2>Result</h2>\n<p>The report includes a summary, decisions, action items, any owners and deadlines mentioned, and open questions. To regenerate the report, the tool reuses the saved transcript.</p>\n<p><a href=\"https://github.com/nikchester/call-reporter\">Call Reporter source code on GitHub</a></p>"
+      },
+      {
         "slug": "minecraft-server",
         "title": "Minecraft Server Infrastructure",
         "summary": "Production-like infrastructure for a private Minecraft server.",
@@ -165,19 +173,27 @@ export const siteContent = {
       },
       {
         "slug": "portal-restore",
-        "title": "The hosting lost the CRM server. I restored the portal from a backup.",
-        "summary": "A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes.",
+        "title": "Restored a CRM after a cyberattack on Beget",
+        "summary": "The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes.",
         "relatedWorkSlug": "portal-restore",
         "stack": "restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox",
-        "html": "<pre><code class=\"language-text\">client server at Beget\n  -&gt; nightly backup of database and files (pull, 01:00)\n  -&gt; backup server outside Beget, restic\n  -&gt; weekly restore check\n  -&gt; new server in Yandex Cloud (Terraform, Ansible)\n  -&gt; restored portal\n</code></pre>\n<h2>Problem</h2>\n<p>The client kept a self-hosted Bitrix24 server at the hosting provider Beget. The full portal worked on this server: CRM, chats with customers, tasks and business processes.</p>\n<p>On 2 November 2026 Beget had a large outage. On 3 November the nightly backup could not connect to the client server. For more than a week Beget says nothing about the data on this server. Most likely, the data is lost.</p>\n<h2>What I did</h2>\n<ul>\n<li>In September 2026 I built a backup system. Every night it pulls the portal database and files to a separate server outside Beget. The client server cannot delete its own backups.</li>\n<li>Once a week the system checks the backup by itself: it loads the database into a temporary MySQL and counts the tables. On 8 November the check confirmed: the backup of 2 November can be restored, the database has 1768 tables.</li>\n<li>On 9 November I wrote the new server as Terraform code and created it in Yandex Cloud in 41 seconds. I raised the cloud quotas in advance.</li>\n<li>I wrote the Bitrix server setup as Ansible code. I found and went around a bug of the official installer on the cloud image.</li>\n<li>During the copy, the network card of the office backup server failed. From a console photo I found the cause and made the fix permanent.</li>\n<li>I ran the restore as a separate service. A VPN or SSH drop does not stop it.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>The backup saved the data: Beget cannot return it for more than a week, but the client has its own copy of 2 November.</li>\n<li>5.4 GB of files and the portal database are on the new server. The restore took 34 minutes.</li>\n<li>The domain moved to the new server on the same day.</li>\n<li>The new server, its setup and the restore are code. A repeat move is a few commands.</li>\n</ul>\n<h2>How it looks</h2>\n<p>These are real screenshots from the work. The client name, addresses and IDs are covered in red.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November\">\n  <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Yandex Cloud console: the new server with the label managed-by terraform\">\n  <figcaption>Yandex Cloud: the new server is created by Terraform, see the label managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Console photo of the office server: Detected Hardware Unit Hang errors\">\n  <figcaption>Console photo of the office backup server: the network card hangs under load (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Terminal: hardware packet offload is off, the speed is 1000 Mb/s\">\n  <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>\n</figure><h2>More</h2>\n<ul>\n<li><a href=\"/assets/cases/en/05-portal-restore.pdf\">Case with real screenshots, PDF</a></li>\n</ul>\n<p>I do not publish the client name, server addresses or private data.</p>"
+        "html": "<pre><code class=\"language-text\">client server at Beget\n  -&gt; nightly backup of database and files (pull, 01:00)\n  -&gt; backup server outside Beget, restic\n  -&gt; weekly restore check\n  -&gt; new server in Yandex Cloud (Terraform, Ansible)\n  -&gt; restored portal\n</code></pre>\n<h2>Problem</h2>\n<p>The client kept a self-hosted Bitrix24 server at the hosting provider Beget. The full portal worked on this server: CRM, chats with customers, tasks and business processes.</p>\n<p>On 2 November 2026 Beget experienced an outage after a cyberattack. On 3 November the backup system could not connect to the client’s server. For more than a week the provider gave no update on the data stored there.</p>\n<h2>What I did</h2>\n<ul>\n<li>In September 2026 I built a backup system. Every night it pulls the portal database and files to a separate server outside Beget. The client server cannot delete its own backups.</li>\n<li>Once a week the system checks the backup by itself: it loads the database into a temporary MySQL and counts the tables. On 8 November the check confirmed: the backup of 2 November can be restored, the database has 1768 tables.</li>\n<li>On 9 November I wrote the new server as Terraform code and created it in Yandex Cloud in 41 seconds. I raised the cloud quotas in advance.</li>\n<li>I wrote the Bitrix server setup as Ansible code. I found and went around a bug of the official installer on the cloud image.</li>\n<li>During the copy, the network card of the office backup server failed. From a console photo I found the cause and made the fix permanent.</li>\n<li>I ran the restore as a separate service. A VPN or SSH drop does not stop it.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>The backup saved the data: Beget cannot return it for more than a week, but the client has its own copy of 2 November.</li>\n<li>5.4 GB of files and the portal database are on the new server. The restore took 34 minutes.</li>\n<li>The domain moved to the new server on the same day.</li>\n<li>The new server, its setup and the restore are code. A repeat move is a few commands.</li>\n</ul>\n<h2>How it looks</h2>\n<p>These are real screenshots from the work. The client name, addresses and IDs are covered in red.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November\">\n  <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Yandex Cloud console: the new server with the label managed-by terraform\">\n  <figcaption>Yandex Cloud: the new server is created by Terraform, see the label managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Console photo of the office server: Detected Hardware Unit Hang errors\">\n  <figcaption>Console photo of the office backup server: the network card hangs under load (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Terminal: hardware packet offload is off, the speed is 1000 Mb/s\">\n  <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>\n</figure><h2>More</h2>\n<ul>\n<li><a href=\"/assets/cases/en/05-portal-restore.pdf\">Case with real screenshots, PDF</a></li>\n</ul>\n<p>I do not publish the client name, server addresses or private data.</p>"
+      },
+      {
+        "slug": "sp-week-planner",
+        "title": "Week Planner — a Super Productivity plugin",
+        "summary": "I built a plugin to assign tasks to weeks, compare workload with hour limits, and track progress on a kanban board.",
+        "relatedWorkSlug": "sp-week-planner",
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<h2>What I built</h2>\n<ul>\n<li>An unplanned task list and a planning view for assigning tasks to weeks and categories.</li>\n<li>A weekly hour limit and separate category limits. The plugin shows where the workload exceeds a limit.</li>\n<li>A kanban board for the current week. Moving a card to Done completes the task in Super Productivity.</li>\n<li>Sync for planning data and tests for the core logic.</li>\n</ul>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Week Planner source code on GitHub</a></p>"
       },
       {
         "slug": "web-cluster",
         "title": "Web Cluster Operations",
-        "summary": "Repeatable operations for a 170+ site web platform.",
+        "summary": "Archived project: automated maintenance for a platform hosting 170 landing pages.",
         "relatedWorkSlug": "hestiacp-automation",
         "stack": "Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage",
-        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Context</h2>\n<p>The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.</p>\n<h2>Constraints</h2>\n<p>The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.</p>\n<h2>Architecture Summary</h2>\n<p>The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.</p>\n<h2>Actions</h2>\n<ul>\n<li>Built Bash and Ansible workflows for provisioning and routine operations.</li>\n<li>Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.</li>\n<li>Standardized recovery and repeatable setup steps through scripts and runbooks.</li>\n</ul>\n<h2>Results</h2>\n<ul>\n<li>Routine operations became faster and more predictable.</li>\n<li>Manual risk decreased through repeatable scripts and playbooks.</li>\n<li>Recovery and redeploy workflows moved toward hours instead of days.</li>\n<li>New sites, domains, and backups became easier to scale through a standard process.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.</p>"
+        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Context</h2>\n<p>The platform hosts 170 landing pages. Updating them by hand takes time and makes it easy to miss a step.</p>\n<h2>Constraints</h2>\n<p>The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.</p>\n<h2>Architecture Summary</h2>\n<p>The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.</p>\n<h2>Actions</h2>\n<ul>\n<li>Built Bash and Ansible workflows for provisioning and routine operations.</li>\n<li>Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.</li>\n<li>Standardized recovery and repeatable setup steps through scripts and runbooks.</li>\n</ul>\n<h2>Results</h2>\n<ul>\n<li>Routine operations became faster and more predictable.</li>\n<li>Manual risk decreased through repeatable scripts and playbooks.</li>\n<li>Recovery and redeploy workflows moved toward hours instead of days.</li>\n<li>New sites, domains, and backups became easier to scale through a standard process.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.</p>"
       }
     ]
   },
@@ -185,28 +201,39 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Никита Чатуров",
-      "role": "DevOps-инженер",
+      "role": "Разработчик цифровых продуктов",
       "ctaLabel": "Написать в Telegram",
-      "secondaryLabel": "Открыть GitHub",
-      "html": "<p>Держу инфраструктуру понятной: серверы, автоматизацию, мониторинг, бэкапы, сети и разбор инцидентов.</p>\n<p>Люблю системы, которые можно повторить, наблюдать и передать другому человеку: плейбуки вместо ручных шагов, алерты вместо догадок, runbook вместо знаний в голове.</p>"
+      "secondaryLabel": "Посмотреть кейсы",
+      "html": "<p>Разрабатываю сайты и приложения для бизнеса.</p>\n<p>Делаю дизайн, пишу код и запускаю продукт. Автоматизирую ручную работу, выпускаю обновления и устраняю сбои.</p>"
     },
     "proof": {
-      "title": "Сигналы надежности",
-      "html": "<ul>\n<li><strong>Восстановление</strong>: часы вместо дней для rebuild/redeploy-процессов</li>\n<li><strong>Мониторинг</strong>: Prometheus, Grafana, Loki и blackbox-проверки</li>\n<li><strong>Автоматизация</strong>: бэкапы, SSL, миграции и routine web ops</li>\n<li><strong>Масштаб</strong>: 170+ сайтов, 15+ серверов и 4 провайдера</li>\n</ul>"
+      "title": "Результаты работы",
+      "html": "<ul>\n<li><strong>Сервисом уже пользуются клиенты.</strong> Я разработал его и настроил выпуск обновлений. Если обновление ломает сервис, система возвращает предыдущую версию.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Фриланс-задачи по инфраструктуре",
-      "html": "<p>Беру фриланс-задачи с понятным объёмом работ по обслуживанию, администрированию и проектированию инфраструктуры: Linux troubleshooting, мониторинг, скрипты автоматизации и web-операции.</p>"
+      "title": "С чем могу помочь",
+      "html": "<ul>\n<li><strong>Запуск или перенос сайта.</strong> Подготовлю сервер и настрою резервное копирование.</li>\n<li><strong>Новый продукт или внутренняя система.</strong> Спроектирую интерфейс, разработаю и запущу приложение.</li>\n<li><strong>Сбой на сайте или сервере.</strong> Найду причину и помогу восстановить работу.</li>\n<li><strong>Регулярное обслуживание.</strong> Автоматизирую повторяющиеся операции и настрою уведомления о сбоях.</li>\n</ul>"
     },
     "stack": {
       "title": "Стек",
-      "html": "<p><strong>Сильный production-опыт:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, бэкапы, troubleshooting.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Честно добираю:</strong> Kubernetes в домашней лаборатории. Пока не продаю это как глубокий production K8s.</p>"
+      "html": "<p><strong>Основной опыт на рабочих системах:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE. Настраиваю резервное копирование и разбираю сбои.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Изучаю:</strong> Kubernetes в домашней лаборатории.</p>"
     },
     "contact": {
       "title": "Контакты",
-      "html": "<p>Самый быстрый способ связи - Telegram.</p>\n<p>Для найма и технического контекста есть LinkedIn, GitHub, Fiverr, Upwork, Kwork и email.</p>"
+      "html": "<p>Напишите в Telegram, что нужно сделать и к какому сроку. Обсудим объём работ и стоимость.</p>"
     },
     "work": [
+      {
+        "slug": "portal-restore",
+        "title": "Восстановление CRM после потери сервера",
+        "priority": "primary",
+        "order": 0,
+        "url": "",
+        "caseUrl": "/ru/cases/portal-restore/",
+        "redditUrl": "",
+        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Битрикс24",
+        "html": "<p><strong>Проблема:</strong> после кибератаки на хостинг Beget сервер клиента с Битрикс24 стал недоступен.</p>\n<p><strong>Действие:</strong> настроил ночное копирование базы и файлов на отдельный сервер и еженедельную проверку копий. После сбоя развернул новый сервер в Yandex Cloud и восстановил портал.</p>\n<p><strong>Результат:</strong> у клиента своя копия данных на 2 ноября, портал восстановлен на новом сервере за 34 минуты, домен переключён в тот же день.</p>"
+      },
       {
         "slug": "anti-flood-mitigation",
         "title": "Защита сервиса от ботов",
@@ -219,26 +246,26 @@ export const siteContent = {
         "html": "<p><strong>Проблема:</strong> боты съедали платный дневной лимит проверок в сервисе проверки чеков и требовало повторяющихся ручных действий.</p>\n<p><strong>Действие:</strong> добавил корреляцию запросов и IP, captcha, nginx rate limiting, очередь запросов, эскалацию fail2ban и сдерживание подсетей через nftables: interval sets, in-kernel meter и dynamic sets с timeout.</p>\n<p><strong>Результат:</strong> злоупотребления прекратились, ручной блокировки стало меньше, диагностика инцидентов стала понятнее.</p>"
       },
       {
-        "slug": "hestiacp-automation",
-        "title": "Bulk Web Infrastructure Automation",
+        "slug": "call-reporter",
+        "title": "Call Reporter — локальная расшифровка и отчёты по встречам",
         "priority": "primary",
         "order": 2,
-        "url": "https://github.com/nikchester/HestiaCP_scripts",
-        "caseUrl": "/ru/cases/web-cluster/",
+        "url": "https://github.com/nikchester/call-reporter",
+        "caseUrl": "/ru/cases/call-reporter/",
         "redditUrl": "",
-        "stack": "Bash, HestiaCP, WordPress, WP-CLI, SSL, DNS, Yandex Object Storage",
-        "html": "<p><strong>Проблема:</strong> сопровождение 170+ сайтов быстро превращается в ручную рутину и риск при восстановлении.</p>\n<p><strong>Действие:</strong> собрал повторяемые Bash и Ansible workflows для подготовки, SSL, редиректов, миграций, прав, cache/plugin maintenance, смены PHP backend и бэкапов.</p>\n<p><strong>Результат:</strong> типовые операции стали быстрее и предсказуемее, восстановление приблизилось к часам вместо дней, а подключение новых сайтов стало безопаснее.</p>"
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p><strong>Проблема:</strong> чтобы собрать решения и задачи после встречи, приходится пересматривать запись.</p>\n<p><strong>Действие:</strong> создал утилиту командной строки на Python. FFmpeg извлекает аудио, Whisper распознаёт речь локально, а Claude составляет отчёт в Markdown.</p>\n<p><strong>Результат:</strong> утилита сохраняет отчёт и расшифровку. Из сохранённой расшифровки можно заново собрать отчёт без повторного распознавания.</p>"
       },
       {
-        "slug": "portal-restore",
-        "title": "Восстановление CRM после потери сервера",
+        "slug": "sp-week-planner",
+        "title": "Week Planner — плагин Super Productivity",
         "priority": "primary",
         "order": 3,
-        "url": "",
-        "caseUrl": "/ru/cases/portal-restore/",
+        "url": "https://github.com/nikchester/sp-week-planner",
+        "caseUrl": "/ru/cases/sp-week-planner/",
         "redditUrl": "",
-        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Битрикс24",
-        "html": "<p><strong>Проблема:</strong> хостинг Beget потерял сервер клиента с коробочным Битрикс24 и больше недели молчит о данных.</p>\n<p><strong>Действие:</strong> ночные бэкапы базы и файлов на отдельный сервер с еженедельной проверкой восстановления, новый сервер в Yandex Cloud кодом (Terraform, Ansible), восстановление отдельной службой.</p>\n<p><strong>Результат:</strong> у клиента своя копия данных на 2 ноября, портал восстановлен на новом сервере за 34 минуты, домен переключён в тот же день.</p>"
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p><strong>Проблема:</strong> при планировании на неделю нужно видеть общую нагрузку и понимать, сколько часов уходит на каждую категорию.</p>\n<p><strong>Действие:</strong> разработал плагин с синхронизацией плана, лимитами часов по категориям и канбан-доской текущей недели.</p>\n<p><strong>Результат:</strong> можно распределять задачи по неделям, видеть превышение лимитов и отмечать работу на доске. Ключевую логику покрыл тестами.</p>"
       },
       {
         "slug": "paperclip-agent-team",
@@ -253,7 +280,7 @@ export const siteContent = {
       },
       {
         "slug": "minecraft-server",
-        "title": "Minecraft Server Infrastructure",
+        "title": "Инфраструктура сервера Minecraft",
         "priority": "primary",
         "order": 50,
         "url": "https://github.com/nikchester/minecraft-server",
@@ -264,7 +291,7 @@ export const siteContent = {
       },
       {
         "slug": "monitoring-stack",
-        "title": "Monitoring Stack as Code",
+        "title": "Настройка мониторинга из кода",
         "priority": "primary",
         "order": 50,
         "url": "https://github.com/nikchester/grafana-prometheus-loki-ansible",
@@ -274,19 +301,8 @@ export const siteContent = {
         "html": "<p><strong>Проблема:</strong> мониторинг не должен собираться руками на каждом сервере.</p>\n<p><strong>Действие:</strong> сделал Ansible playbooks и роли для distributed monitoring stack: Grafana, Prometheus, Loki, blackbox checks, TLS и firewall rules.</p>\n<p><strong>Результат:</strong> мониторинг можно повторить, проверить и менять через код.</p>"
       },
       {
-        "slug": "freelance-brief-intake-automation",
-        "title": "Freelance Email-to-Telegram Monitor",
-        "priority": "supporting",
-        "order": 50,
-        "url": "https://github.com/nikchester/kwork-jobs-parser",
-        "caseUrl": "",
-        "redditUrl": "https://www.reddit.com/r/RuProgrammers/s/O6DUeSJ1W3",
-        "stack": "Google Apps Script, JavaScript, Gmail API, Telegram Bot API, clasp, parsing, workflow automation",
-        "html": "<p><strong>Проблема:</strong> релевантные фриланс-заказы легко пропустить, когда уведомления Kwork остаются в Gmail.</p>\n<p><strong>Действие:</strong> сделал Google Apps Script workflow, который читает письма с Gmail-меткой, парсит карточки заказов Kwork, фильтрует по бюджету и ключевым словам, отправляет Telegram-дайджесты, помечает обработанные письма и повторяет отправку при Telegram <code>429</code> rate limit.</p>\n<p><strong>Результат:</strong> подходящие заказы приходят в Telegram с контекстом для быстрого triage, а обработанные письма безопасно отслеживаются через Gmail labels.</p>"
-      },
-      {
         "slug": "i3-dotfiles",
-        "title": "Linux Desktop / Dotfiles",
+        "title": "Настройки рабочего стола Linux",
         "priority": "supporting",
         "order": 50,
         "url": "https://github.com/nikchester/my-i3-dotfiles",
@@ -296,19 +312,8 @@ export const siteContent = {
         "html": "<p><strong>Проблема:</strong> рабочее Linux-окружение не должно жить только в локальных конфигах.</p>\n<p><strong>Действие:</strong> оформил i3/X11 desktop environment в Stow-compatible структуру с helper scripts.</p>\n<p><strong>Результат:</strong> терминал, window manager, scripts и user services можно восстановить и проверить из git.</p>"
       },
       {
-        "slug": "linux-troubleshooting",
-        "title": "Linux Troubleshooting Runbook",
-        "priority": "supporting",
-        "order": 50,
-        "url": "https://github.com/nikchester/pi-linux-troubleshooting",
-        "caseUrl": "",
-        "redditUrl": "",
-        "stack": "Linux, incident response, systemd, networking, DNS, storage, SRE references",
-        "html": "<p><strong>Проблема:</strong> разбор инцидента становится хуже, если начинать сразу с рискованных действий.</p>\n<p><strong>Действие:</strong> написал safety-first troubleshooting skill/runbook для проблем Linux-серверов.</p>\n<p><strong>Результат:</strong> диагностика начинается с read-only проверок и переходит к исправлениям только после уточнения причины.</p>"
-      },
-      {
         "slug": "portfolio-delivery-pipeline",
-        "title": "Portfolio Delivery Pipeline",
+        "title": "Сборка и публикация портфолио",
         "priority": "supporting",
         "order": 50,
         "url": "https://github.com/nikchester/nikchester.ru",
@@ -316,6 +321,17 @@ export const siteContent = {
         "redditUrl": "",
         "stack": "Vite, React, TypeScript, Markdown, GitHub Actions, GitHub Pages, Playwright, Lighthouse, Dependabot",
         "html": "<p><strong>Проблема:</strong> публичное портфолио должно быть не только визуально готовым, но и достаточно надежным, чтобы отправлять его работодателям и техническим контактам.</p>\n<p><strong>Действие:</strong> настроил GitHub Actions для статического bilingual-портфолио: на каждый push и PR в <code>main</code>/<code>dev</code> в контейнере Playwright собирается контент из Markdown и PDF CV, проходят ESLint, проверка типов, валидация production-конфига и ссылок, e2e-тесты Playwright в Chromium, Firefox и WebKit и Lighthouse с порогом 90 по всем четырём категориям. Деплой на GitHub Pages идёт отдельным job только из <code>main</code>; зависимости раз в неделю проверяет Dependabot.</p>\n<p><strong>Результат:</strong> в production попадает только версия, прошедшая все проверки; ветка <code>dev</code> и PR проверяются так же, но не публикуются. Хостинг — GitHub Pages с custom domain, без затрат.</p>"
+      },
+      {
+        "slug": "freelance-brief-intake-automation",
+        "title": "Уведомления о заявках из почты в Telegram",
+        "priority": "supporting",
+        "order": 50,
+        "url": "https://github.com/nikchester/kwork-jobs-parser",
+        "caseUrl": "",
+        "redditUrl": "https://www.reddit.com/r/RuProgrammers/s/O6DUeSJ1W3",
+        "stack": "Google Apps Script, JavaScript, Gmail API, Telegram Bot API, clasp, parsing, workflow automation",
+        "html": "<p><strong>Проблема:</strong> релевантные фриланс-заказы легко пропустить, когда уведомления Kwork остаются в Gmail.</p>\n<p><strong>Действие:</strong> сделал Google Apps Script workflow, который читает письма с Gmail-меткой, парсит карточки заказов Kwork, фильтрует по бюджету и ключевым словам, отправляет Telegram-дайджесты, помечает обработанные письма и повторяет отправку при Telegram <code>429</code> rate limit.</p>\n<p><strong>Результат:</strong> подходящие заказы приходят в Telegram с контекстом для быстрого triage, а обработанные письма безопасно отслеживаются через Gmail labels.</p>"
       }
     ],
     "cases": [
@@ -326,6 +342,14 @@ export const siteContent = {
         "relatedWorkSlug": "anti-flood-mitigation",
         "stack": "Docker, Ansible, nginx, fail2ban, nftables, captcha, очередь запросов, Prometheus, Grafana",
         "html": "<pre><code class=\"language-text\">пользователи и боты\n  -&gt; captcha, лимиты, очередь\n  -&gt; nginx и fail2ban\n  -&gt; nftables\n  -&gt; приложение в закрытой Docker-сети\n  -&gt; дневной лимит только для людей\n</code></pre>\n<h2>Проблема</h2>\n<p>Сервис проверяет чеки через внешнего провайдера. У провайдера фиксированный дневной лимит проверок.</p>\n<p>С декабря 2025 боты начали съедать этот лимит. Настоящие пользователи получали ошибку до следующего дня. Сервер был настроен руками, тестовой копии не было.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>Начал записывать каждый запрос с источником. Так стало видно, как работают боты.</li>\n<li>Добавил captcha, лимит запросов на пользователя и очередь. Они отсекают ботов до платной проверки.</li>\n<li>Добавил автоматическую блокировку источников, которые шлют слишком много запросов.</li>\n<li>Собрал сервис в Docker. Наружу открыт только сайт, база и внутренние части в закрытой сети.</li>\n<li>Описал сервер ролями Ansible и в марте 2026 поднял тестовое окружение.</li>\n<li>В феврале 2026 подключил сервис к Prometheus и Grafana: алерт, если сайт недоступен дольше 5 минут.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Атаки на платный лимит прекратились.</li>\n<li>Люди снова проверяют чеки.</li>\n<li>Сервер и тестовую копию можно собрать из кода.</li>\n</ul>\n<h2>Ночной сбой 2 ноября 2026</h2>\n<ul>\n<li>02:41 МСК сайт перестал отвечать. До этого были короткие провалы по 1-2 минуты, алерт на них не сработал.</li>\n<li>02:46 критический алерт пришёл в чат команды.</li>\n<li>09:36-10:00 я проверил DNS через три публичных сервиса, оплату домена и сервер напрямую из пяти точек в четырёх странах.</li>\n<li>Причина: полный сбой у хостинг-провайдера, лежали и его DNS, и серверы. Ошибки в нашей настройке не было.</li>\n<li>Нашёл скрытый риск: домен, DNS и сервер у одного провайдера. Предложил план: вынести DNS, бэкапы и резервную площадку к другим провайдерам.</li>\n</ul>\n<h2>Подробнее</h2>\n<ul>\n<li><a href=\"/assets/cases/ru/01-bot-protection.pdf\">Кейс про защиту от ботов, PDF</a></li>\n<li><a href=\"/assets/cases/ru/04-night-outage.pdf\">Кейс про ночной сбой, PDF</a></li>\n</ul>\n<p>Точные правила, пороги, адреса и логи я не публикую.</p>"
+      },
+      {
+        "slug": "call-reporter",
+        "title": "Call Reporter — локальная расшифровка и отчёты по встречам",
+        "summary": "Создал утилиту на Python, которая превращает запись встречи в расшифровку с метками времени и отчёт в Markdown.",
+        "relatedWorkSlug": "call-reporter",
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<h2>Что сделал</h2>\n<ol>\n<li>FFmpeg извлекает аудио из записи.</li>\n<li>Whisper распознаёт речь на компьютере. Утилита сохраняет расшифровку в TXT и JSON с метками времени.</li>\n<li>Claude составляет отчёт по тексту расшифровки. Видео и аудио остаются на компьютере.</li>\n</ol>\n<h2>Результат</h2>\n<p>В отчёте есть краткое содержание, решения, задачи с ответственными и сроками, если их назвали на встрече, и открытые вопросы. Если отчёт нужно собрать заново, утилита берёт сохранённую расшифровку.</p>\n<p><a href=\"https://github.com/nikchester/call-reporter\">Исходный код Call Reporter на GitHub</a></p>"
       },
       {
         "slug": "minecraft-server",
@@ -345,19 +369,27 @@ export const siteContent = {
       },
       {
         "slug": "portal-restore",
-        "title": "Хостинг потерял сервер с CRM, портал вернули из бэкапа",
-        "summary": "Сервер клиента с Битрикс24 пропал у Beget. Ночные бэкапы с проверкой восстановления, новый сервер в Yandex Cloud кодом и восстановление портала за 34 минуты.",
+        "title": "Восстановил CRM после кибератаки на Beget",
+        "summary": "После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты.",
         "relatedWorkSlug": "portal-restore",
         "stack": "restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Битрикс24, Proxmox",
-        "html": "<pre><code class=\"language-text\">сервер клиента у Beget\n  -&gt; ночной бэкап базы и файлов (pull, 01:00)\n  -&gt; сервер бэкапов вне Beget, restic\n  -&gt; проверка восстановления раз в неделю\n  -&gt; новый сервер в Yandex Cloud (Terraform, Ansible)\n  -&gt; восстановленный портал\n</code></pre>\n<h2>Проблема</h2>\n<p>Клиент держал сервер с коробочным Битрикс24 у хостинг-провайдера Beget. На этом сервере работал весь портал: CRM, переписка с клиентами, задачи и бизнес-процессы.</p>\n<p>2 ноября 2026 у Beget был крупный сбой. 3 ноября ночной бэкап не смог подключиться к серверу клиента. Больше недели Beget не сообщает, что с данными на этом сервере. Скорее всего, их больше нет.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>В сентябре 2026 построил систему бэкапов. Каждую ночь она сама забирает базу и файлы портала на отдельный сервер вне Beget. Клиентский сервер не может удалить свои бэкапы.</li>\n<li>Раз в неделю система сама проверяет бэкап: загружает базу во временный MySQL и считает таблицы. 8 ноября проверка подтвердила: бэкап от 2 ноября восстанавливается, в базе 1768 таблиц.</li>\n<li>9 ноября описал новый сервер кодом в Terraform и создал его в Yandex Cloud за 41 секунду. Квоты облака поднял заранее.</li>\n<li>Установку окружения Битрикс описал в Ansible. Нашёл и обошёл ошибку официального установщика на облачном образе.</li>\n<li>Во время копирования отказала сетевая карта офисного сервера бэкапов. По фото с консоли нашёл причину и закрепил исправление.</li>\n<li>Запустил восстановление отдельной службой. Обрыв VPN или SSH его не останавливает.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Бэкап спас данные: Beget больше недели не может их вернуть, а у клиента есть своя копия на 2 ноября.</li>\n<li>5,4 ГБ файлов и база портала перенесены на новый сервер. Восстановление заняло 34 минуты.</li>\n<li>Домен переключили на новый сервер в тот же день.</li>\n<li>Новый сервер, окружение и восстановление описаны кодом. Повторить переезд - несколько команд.</li>\n</ul>\n<h2>Как это выглядит</h2>\n<p>Это настоящие скриншоты из работы. Имя клиента, адреса и идентификаторы закрыты красным.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Вывод сервера бэкапов: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября\">\n  <figcaption>Сервер бэкапов: последние снимки 2 ноября, ошибка подключения к серверу клиента 3 ноября и еженедельная проверка 8 ноября - OK, 1768 таблиц.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Консоль Yandex Cloud: новый сервер с меткой managed-by terraform\">\n  <figcaption>Yandex Cloud: новый сервер создан Terraform, это видно по метке managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Фото консоли офисного сервера: ошибки Detected Hardware Unit Hang\">\n  <figcaption>Фото с консоли офисного сервера бэкапов: сетевая карта зависает под нагрузкой (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Терминал: аппаратная разбивка пакетов выключена, скорость 1000 Мбит/с\">\n  <figcaption>Исправление закреплено: аппаратная разбивка пакетов выключена, скорость снова 1000 Мбит/с, новых сбоев нет.</figcaption>\n</figure><h2>Подробнее</h2>\n<ul>\n<li><a href=\"/assets/cases/ru/05-portal-restore.pdf\">Кейс с настоящими скриншотами, PDF</a></li>\n</ul>\n<p>Имя клиента, адреса серверов и закрытые данные я не публикую.</p>"
+        "html": "<pre><code class=\"language-text\">сервер клиента у Beget\n  -&gt; ночной бэкап базы и файлов (pull, 01:00)\n  -&gt; сервер бэкапов вне Beget, restic\n  -&gt; проверка восстановления раз в неделю\n  -&gt; новый сервер в Yandex Cloud (Terraform, Ansible)\n  -&gt; восстановленный портал\n</code></pre>\n<h2>Проблема</h2>\n<p>Клиент держал сервер с коробочным Битрикс24 у хостинг-провайдера Beget. На этом сервере работал весь портал: CRM, переписка с клиентами, задачи и бизнес-процессы.</p>\n<p>2 ноября 2026 у Beget произошёл сбой после кибератаки. 3 ноября система резервного копирования не смогла подключиться к серверу клиента. Больше недели провайдер не сообщал, что стало с данными на сервере.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>В сентябре 2026 построил систему бэкапов. Каждую ночь она сама забирает базу и файлы портала на отдельный сервер вне Beget. Клиентский сервер не может удалить свои бэкапы.</li>\n<li>Раз в неделю система сама проверяет бэкап: загружает базу во временный MySQL и считает таблицы. 8 ноября проверка подтвердила: бэкап от 2 ноября восстанавливается, в базе 1768 таблиц.</li>\n<li>9 ноября описал новый сервер кодом в Terraform и создал его в Yandex Cloud за 41 секунду. Квоты облака поднял заранее.</li>\n<li>Установку окружения Битрикс описал в Ansible. Нашёл и обошёл ошибку официального установщика на облачном образе.</li>\n<li>Во время копирования отказала сетевая карта офисного сервера бэкапов. По фото с консоли нашёл причину и закрепил исправление.</li>\n<li>Запустил восстановление отдельной службой. Обрыв VPN или SSH его не останавливает.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Бэкап спас данные: Beget больше недели не может их вернуть, а у клиента есть своя копия на 2 ноября.</li>\n<li>5,4 ГБ файлов и база портала перенесены на новый сервер. Восстановление заняло 34 минуты.</li>\n<li>Домен переключили на новый сервер в тот же день.</li>\n<li>Новый сервер, окружение и восстановление описаны кодом. Повторить переезд - несколько команд.</li>\n</ul>\n<h2>Как это выглядит</h2>\n<p>Это настоящие скриншоты из работы. Имя клиента, адреса и идентификаторы закрыты красным.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Вывод сервера бэкапов: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября\">\n  <figcaption>Сервер бэкапов: последние снимки 2 ноября, ошибка подключения к серверу клиента 3 ноября и еженедельная проверка 8 ноября - OK, 1768 таблиц.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Консоль Yandex Cloud: новый сервер с меткой managed-by terraform\">\n  <figcaption>Yandex Cloud: новый сервер создан Terraform, это видно по метке managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Фото консоли офисного сервера: ошибки Detected Hardware Unit Hang\">\n  <figcaption>Фото с консоли офисного сервера бэкапов: сетевая карта зависает под нагрузкой (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Терминал: аппаратная разбивка пакетов выключена, скорость 1000 Мбит/с\">\n  <figcaption>Исправление закреплено: аппаратная разбивка пакетов выключена, скорость снова 1000 Мбит/с, новых сбоев нет.</figcaption>\n</figure><h2>Подробнее</h2>\n<ul>\n<li><a href=\"/assets/cases/ru/05-portal-restore.pdf\">Кейс с настоящими скриншотами, PDF</a></li>\n</ul>\n<p>Имя клиента, адреса серверов и закрытые данные я не публикую.</p>"
+      },
+      {
+        "slug": "sp-week-planner",
+        "title": "Week Planner — плагин Super Productivity",
+        "summary": "Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске.",
+        "relatedWorkSlug": "sp-week-planner",
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<h2>Что сделал</h2>\n<ul>\n<li>Добавил список задач без недели и экран планирования. Задачи можно распределять по неделям и категориям.</li>\n<li>Добавил лимит на неделю и отдельные лимиты на категории. Плагин показывает, где нагрузка превышает лимит.</li>\n<li>Сделал канбан-доску текущей недели. Перенос карточки в «Готово» завершает задачу в Super Productivity.</li>\n<li>Настроил синхронизацию данных плана и покрыл ключевую логику тестами.</li>\n</ul>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Исходный код Week Planner на GitHub</a></p>"
       },
       {
         "slug": "web-cluster",
         "title": "Web Cluster Operations",
-        "summary": "Повторяемые операции для web-платформы на 170+ сайтов.",
+        "summary": "Архивный проект: автоматизация обслуживания платформы на 170 лендингов.",
         "relatedWorkSlug": "hestiacp-automation",
         "stack": "Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage",
-        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Контекст</h2>\n<p>Платформа обслуживает 170+ сайтов, где ручные изменения быстро становятся медленными, непоследовательными и рискованными.</p>\n<h2>Ограничения</h2>\n<p>Публичный кейс не раскрывает карту провайдеров, топологию, IP-адреса, приватные hostnames, клиентов или операционные логи.</p>\n<h2>Архитектура</h2>\n<p>Публично безопасное описание: стандартный web operations stack на Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS и бэкапах в Object Storage.</p>\n<h2>Действия</h2>\n<ul>\n<li>Собрал Bash и Ansible workflows для подготовки и типовых операций.</li>\n<li>Автоматизировал SSL, DNS/domain setup, миграции, права, cache/plugin maintenance, смену PHP backend и backup workflows.</li>\n<li>Стандартизировал восстановление и повторяемую подготовку через scripts и runbooks.</li>\n</ul>\n<h2>Результаты</h2>\n<ul>\n<li>Типовые операции стали быстрее и предсказуемее.</li>\n<li>Риск ручных ошибок снизился за счет повторяемых scripts и playbooks.</li>\n<li>Recovery и redeploy workflows приблизились к часам вместо дней.</li>\n<li>Новые сайты, домены и бэкапы стало проще масштабировать по стандартному процессу.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>Кейс намеренно не раскрывает приватную схему инфраструктуры, точную карту провайдеров, IP, hostnames, данные клиентов, allowlists, credentials и логи.</p>"
+        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Контекст</h2>\n<p>На платформе работает 170 лендингов. Обновлять их вручную долго, и легко пропустить шаг.</p>\n<h2>Ограничения</h2>\n<p>Публичный кейс не раскрывает карту провайдеров, топологию, IP-адреса, приватные hostnames, клиентов или операционные логи.</p>\n<h2>Архитектура</h2>\n<p>Публично безопасное описание: стандартный web operations stack на Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS и бэкапах в Object Storage.</p>\n<h2>Действия</h2>\n<ul>\n<li>Собрал Bash и Ansible workflows для подготовки и типовых операций.</li>\n<li>Автоматизировал SSL, DNS/domain setup, миграции, права, cache/plugin maintenance, смену PHP backend и backup workflows.</li>\n<li>Стандартизировал восстановление и повторяемую подготовку через scripts и runbooks.</li>\n</ul>\n<h2>Результаты</h2>\n<ul>\n<li>Типовые операции стали быстрее и предсказуемее.</li>\n<li>Риск ручных ошибок снизился за счет повторяемых scripts и playbooks.</li>\n<li>Recovery и redeploy workflows приблизились к часам вместо дней.</li>\n<li>Новые сайты, домены и бэкапы стало проще масштабировать по стандартному процессу.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>Кейс намеренно не раскрывает приватную схему инфраструктуры, точную карту провайдеров, IP, hostnames, данные клиентов, allowlists, credentials и логи.</p>"
       }
     ]
   }

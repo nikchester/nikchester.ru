@@ -1,5 +1,5 @@
 ---
-title: Minecraft Server Infrastructure
+title: Инфраструктура сервера Minecraft
 priority: primary
 url: https://github.com/nikchester/minecraft-server
 caseUrl: /ru/cases/minecraft-server/
