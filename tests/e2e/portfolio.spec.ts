@@ -20,13 +20,13 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Nikita Chaturov' })).toBeVisible();
-  await expect(page.getByText('Digital Product Developer', { exact: true })).toBeVisible();
+  await expect(page.getByText('Infrastructure Engineer', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^34 minutes$/ })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170 landing pages$/ })).toHaveCount(0);
   await expect(page.locator('#work .titlebar').getByText('~/cases', { exact: true })).toBeVisible();
   await expect(page.getByText('Bot Protection for a Paid API')).toBeVisible();
-  await expect(page.getByText('Download public CV.')).toBeVisible();
-  await expect(page.locator('#freelance .titlebar').getByText('~/freelance', { exact: true })).toBeVisible();
+  await expect(page.locator('#cv').getByRole('heading', { name: 'CV' })).toBeVisible();
+  await expect(page.locator('#freelance .titlebar').getByText('Get in touch', { exact: true })).toBeVisible();
   await expect(page.getByText('Linux production infrastructure')).toHaveCount(0);
   await expect(page.getByText('Infrastructure diagnostics')).toHaveCount(0);
   await expect(page.getByText('cat profile.txt')).toHaveCount(0);
@@ -36,9 +36,10 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByRole('img', { name: 'Nikita Chaturov', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'RU' }).click();
   await expect(page.getByRole('heading', { name: 'Никита Чатуров' })).toBeVisible();
-  await expect(page.getByText('Разработчик цифровых продуктов', { exact: true })).toBeVisible();
+  await expect(page.getByText('Инженер по инфраструктуре', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170\s+лендингов$/ })).toHaveCount(0);
-  await expect(page.locator('#contact .titlebar').getByText('~/contact', { exact: true })).toBeVisible();
+  await expect(page.locator('#freelance .titlebar').getByText('Связаться со мной', { exact: true })).toBeVisible();
+  await expect(page.locator('#freelance #contact').getByRole('heading', { name: 'Другие способы связи' })).toBeVisible();
 });
 
 test('has required public links and CV downloads', async ({ page }) => {
@@ -50,7 +51,7 @@ test('has required public links and CV downloads', async ({ page }) => {
     await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
 
-  for (const href of ['#profile', '#proof', '#work', '#freelance', '#stack', '#cv', '#contact', '#personal']) {
+  for (const href of ['#profile', '#proof', '#work', '#freelance', '#stack', '#personal']) {
     await expect(page.locator(`nav a[href="${href}"]`).first()).toBeVisible();
   }
   await expect(page.getByRole('link', { name: 'Start' })).toHaveCount(0);
@@ -58,7 +59,8 @@ test('has required public links and CV downloads', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.en.pdf"]')).toBeVisible();
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.ru.pdf"]')).toBeVisible();
   await expect(page.locator('a[href^="mailto:nikchester01@gmail.com"]')).toBeVisible();
-  await expect(page.locator('#freelance a[href="https://t.me/nikchester"]')).toBeVisible();
+  await expect(page.locator('#freelance .freelance-actions a[href="https://t.me/nikchester"]')).toBeVisible();
+  await expect(page.locator('#freelance #contact').getByRole('heading', { name: 'Other ways to reach me' })).toBeVisible();
   await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toHaveCount(0);
   await expect(page.locator('a[href="https://github.com/nikchester/pi-linux-troubleshooting"]')).toHaveCount(0);
   await expect(page.locator('a[href="/en/cases/bot-protection/"]')).toBeVisible();
@@ -77,7 +79,7 @@ for (const lang of ['EN', 'RU']) {
 
     for (const href of marketplaceLinks) {
       await expect(page.locator(`#freelance a[href="${href}"]`)).toBeVisible();
-      await expect(page.locator(`#contact a[href="${href}"]`)).toBeVisible();
+      await expect(page.locator(`#contact a[href="${href}"]`)).toHaveCount(0);
     }
   });
 }
@@ -95,7 +97,7 @@ test('does not render duplicated repo field or contact prompt badge', async ({ p
 test('renders personal section and ANSI portrait interaction', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.locator('#personal').getByText('Photography lives on Unsplash')).toBeVisible();
+  await expect(page.locator('.personal-photos img')).toHaveCount(7);
   await expect(page.locator('#personal a[href="https://unsplash.com/@nikchester"]')).toBeVisible();
   await expect(page.locator('#personal a[href="https://www.youtube.com/@Chesterf1eld"]')).toBeVisible();
   await expect(page.locator('#personal a[href="https://www.behance.net/chesterfield_art"]')).toBeVisible();
@@ -124,7 +126,7 @@ test('uses desktop side nav and mobile toggle menu', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.side-nav')).toBeVisible();
   await expect(page.locator('.side-nav-title')).toHaveText('Sections');
-  await expect(page.locator('.side-nav a')).toHaveText(['Profile', 'Proof', 'Stack', 'Cases', 'Freelance', 'CV', 'Contact', 'Personal']);
+  await expect(page.locator('.side-nav a')).toHaveText(['Profile', 'Proof', 'Stack', 'Cases', 'Get in touch', 'Personal']);
   await expect(page.locator('.hero .menu-bar')).toHaveCount(0);
 
   await page.setViewportSize({ width: 360, height: 900 });
@@ -182,9 +184,9 @@ test('marks clicked nav item active and makes bottom section active without extr
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
 
-  await page.locator('.side-nav a[href="#contact"]').click();
-  await expect(page.locator('.side-nav a[href="#contact"]')).toHaveClass(/active/);
-  await expect(page).toHaveURL(/#contact$/);
+  await page.locator('.side-nav a[href="#freelance"]').click();
+  await expect(page.locator('.side-nav a[href="#freelance"]')).toHaveClass(/active/);
+  await expect(page).toHaveURL(/#freelance$/);
 
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
   await expect(page.locator('.side-nav a[href="#personal"]')).toHaveClass(/active/);
@@ -196,9 +198,12 @@ test('marks clicked nav item active and makes bottom section active without extr
 test('uses directory-style section titlebars and Primary/Secondary tags', async ({ page }) => {
   await page.goto('/');
 
-  for (const title of ['~/proof', '~/stack', '~/cases', '~/freelance', '~/cv', '~/contact', '~/personal/photo', '~/personal/music', '~/personal/design']) {
+  for (const title of ['~/proof', '~/stack', '~/cases', '~/personal/photo', '~/personal/music', '~/personal/design']) {
     await expect(page.locator('.titlebar').getByText(title, { exact: true })).toBeVisible();
   }
+  await expect(page.locator('#freelance .titlebar')).toHaveCount(1);
+  await expect(page.locator('#freelance #cv')).toBeVisible();
+  await expect(page.locator('#freelance #contact')).toBeVisible();
   await expect(page.locator('.project-priority').first()).toHaveText('Primary');
   await page.getByRole('button', { name: 'Show more cases' }).click();
   await expect(page.locator('.project-priority').filter({ hasText: 'Supporting' })).toHaveCount(0);

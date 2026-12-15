@@ -5,14 +5,14 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Nikita Chaturov",
-      "role": "Digital Product Developer",
+      "role": "Infrastructure Engineer",
       "ctaLabel": "Message me on Telegram",
       "secondaryLabel": "View case studies",
-      "html": "<p>I build websites and apps for businesses.</p>\n<p>I design, build, and launch the product. I automate manual work, ship updates, and fix outages.</p>"
+      "html": "<p>I build, launch, and maintain services for businesses.</p>\n<p>I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.</p>"
     },
     "proof": {
       "title": "Project results",
-      "html": "<ul>\n<li><strong>Clients already use the service.</strong> I built it and set up its release process. If an update breaks the service, the system restores the previous version.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
+      "html": "<ul>\n<li><strong>TypeScript and NestJS service.</strong> I built it and launched it for clients. I test updates in a staging environment before release. If the live service fails its post-release check, the system automatically restores the previous version.</li>\n<li><strong>Web product built with Laravel, Java, and Nuxt.</strong> I set up builds and deployments for three services in development and production. I manage server configuration with Ansible and run the services in containers without root privileges.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
     },
     "freelance": {
       "title": "How I can help",
@@ -23,7 +23,7 @@ export const siteContent = {
       "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning:</strong> Kubernetes in a home lab.</p>"
     },
     "contact": {
-      "title": "Contact",
+      "title": "Other ways to reach me",
       "html": "<p>Message me on Telegram with what you need and when you need it. We’ll discuss the scope and cost.</p>"
     },
     "work": [
@@ -201,14 +201,14 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Никита Чатуров",
-      "role": "Разработчик цифровых продуктов",
+      "role": "Инженер по инфраструктуре",
       "ctaLabel": "Написать в Telegram",
       "secondaryLabel": "Посмотреть кейсы",
-      "html": "<p>Разрабатываю сайты и приложения для бизнеса.</p>\n<p>Делаю дизайн, пишу код и запускаю продукт. Автоматизирую ручную работу, выпускаю обновления и устраняю сбои.</p>"
+      "html": "<p>Разрабатываю, запускаю и сопровождаю сервисы для бизнеса.</p>\n<p>Настраиваю серверы и мониторинг. Автоматизирую обновления: если новая версия не проходит проверку, система возвращает предыдущую. Проверяю, что сервис можно восстановить из резервной копии.</p>"
     },
     "proof": {
       "title": "Результаты работы",
-      "html": "<ul>\n<li><strong>Сервисом уже пользуются клиенты.</strong> Я разработал его и настроил выпуск обновлений. Если обновление ломает сервис, система возвращает предыдущую версию.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
+      "html": "<ul>\n<li><strong>Сервис на TypeScript и NestJS.</strong> Разработал его и запустил у клиентов. Перед выпуском проверяю обновления на отдельном стенде. Если рабочая версия не проходит проверку после обновления, система автоматически возвращает предыдущую.</li>\n<li><strong>Веб-продукт на Laravel, Java и Nuxt.</strong> Настроил сборку и выпуск трёх сервисов в среде разработки и на рабочих серверах. Настройки серверов описал в Ansible, а сервисы запускаю в контейнерах без прав администратора.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
     },
     "freelance": {
       "title": "С чем могу помочь",
@@ -219,7 +219,7 @@ export const siteContent = {
       "html": "<p><strong>Основной опыт на рабочих системах:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE. Настраиваю резервное копирование и разбираю сбои.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Изучаю:</strong> Kubernetes в домашней лаборатории.</p>"
     },
     "contact": {
-      "title": "Контакты",
+      "title": "Другие способы связи",
       "html": "<p>Напишите в Telegram, что нужно сделать и к какому сроку. Обсудим объём работ и стоимость.</p>"
     },
     "work": [

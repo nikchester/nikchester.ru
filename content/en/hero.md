@@ -1,11 +1,11 @@
 ---
 eyebrow: ''
 name: Nikita Chaturov
-role: Digital Product Developer
+role: Infrastructure Engineer
 ctaLabel: Message me on Telegram
 secondaryLabel: View case studies
 ---
 
-I build websites and apps for businesses.
+I build, launch, and maintain services for businesses.
 
-I design, build, and launch the product. I automate manual work, ship updates, and fix outages.
+I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.

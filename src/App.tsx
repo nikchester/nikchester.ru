@@ -16,25 +16,23 @@ const labels = {
     showMoreCases: 'Show more cases',
     stack: 'Stack',
     cv: 'CV',
-    contact: 'Contact',
+    getInTouch: 'Get in touch',
     downloadEn: 'Download EN CV',
     downloadRu: 'Download RU CV',
     email: 'Email',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    freelance: 'Freelance',
+    freelance: 'Get in touch',
     contactVia: 'Contact via',
     contactViaTelegram: 'Contact via Telegram',
     caseDetails: 'Case details',
     personal: 'Personal',
-    personalIntro: 'Photography lives on Unsplash. My music covers live on YouTube.',
     playCover: 'Play cover',
     openProject: 'Open project',
     openRedditPost: 'Reddit post',
     photoTitle: 'photo.jpg',
     photoAlt: 'Nikita Chaturov',
     terminalReady: 'diagnostics complete / ready for contact',
-    contactStatus: 'Primary channel: Telegram',
     commandProfile: './whoami',
     commandProof: './healthcheck --summary',
     commandWork: 'ls cases/*.yaml',
@@ -59,25 +57,23 @@ const labels = {
     showMoreCases: 'Показать ещё кейсы',
     stack: 'Стек',
     cv: 'Резюме',
-    contact: 'Контакты',
+    getInTouch: 'Связаться со мной',
     downloadEn: 'Скачать резюме на английском',
     downloadRu: 'Скачать резюме на русском',
     email: 'Почта',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    freelance: 'Фриланс',
+    freelance: 'Связаться',
     contactVia: 'Написать через',
     contactViaTelegram: 'Написать в Telegram',
     caseDetails: 'Подробнее',
     personal: 'Личное',
-    personalIntro: 'Фотографии выкладываю на Unsplash. Мои каверы - на YouTube.',
     playCover: 'Воспроизвести кавер',
     openProject: 'Открыть проект',
     openRedditPost: 'Пост на Reddit',
     photoTitle: 'photo.jpg',
     photoAlt: 'Никита Чатуров',
     terminalReady: 'Готов к работе',
-    contactStatus: 'Основной канал: Telegram',
     commandProfile: './whoami',
     commandProof: './healthcheck --summary',
     commandWork: 'ls cases/*.yaml',
@@ -160,6 +156,7 @@ function Window({
   id,
   status,
   lang,
+  showPath = true,
 }: {
   title: string;
   children: React.ReactNode;
@@ -167,9 +164,10 @@ function Window({
   id?: string;
   status?: string;
   lang: Language;
+  showPath?: boolean;
 }) {
   const headingId = `${id ?? title.replace(/\W+/g, '-').toLowerCase()}-title`;
-  const path = sectionPath(id);
+  const path = showPath ? sectionPath(id) : '';
 
   return (
     <section id={id} className={`window ${className}`} aria-labelledby={headingId}>
@@ -315,9 +313,12 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
   const text = labels[lang];
 
   return (
-    <Window title={content.freelance.title} lang={lang} id="freelance" className="freelance-window terminal-window">
+    <Window title={text.getInTouch} lang={lang} id="freelance" className="freelance-window terminal-window" showPath={false}>
       <h2>{content.freelance.title}</h2>
       <HtmlBlock html={content.freelance.html} />
+      <div className="freelance-prompt">
+        <HtmlBlock html={content.contact.html} />
+      </div>
       <div className="freelance-actions">
         <a className="button primary" href={siteConfig.telegramUrl}>{text.contactViaTelegram}</a>
         <div className="marketplace-links">
@@ -326,6 +327,10 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
           ))}
         </div>
       </div>
+      <div className="freelance-resources">
+        <CvPanel lang={lang} />
+        <ContactPanel content={content} lang={lang} />
+      </div>
     </Window>
   );
 }
@@ -333,33 +338,27 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
 function CvPanel({ lang }: { lang: Language }) {
   const text = labels[lang];
   return (
-    <Window title={text.cv} lang={lang} id="cv" className="cv-window">
-      <div className="notepad-lines">
-        <p>{lang === 'en' ? 'Download public CV.' : 'Резюме в PDF.'}</p>
-      </div>
-      <div className="actions compact">
+    <section id="cv" aria-labelledby="cv-title">
+      <h3 id="cv-title">{text.cv}</h3>
+      <div className="link-list">
         <a className="button" href={siteConfig.cv.en}>{text.downloadEn}</a>
         <a className="button" href={siteConfig.cv.ru}>{text.downloadRu}</a>
       </div>
-    </Window>
+    </section>
   );
 }
 
 function ContactPanel({ content, lang }: { content: PageContent; lang: Language }) {
   const text = labels[lang];
   return (
-    <>
-      <HtmlBlock html={content.contact.html} />
+    <section id="contact" aria-labelledby="contact-title">
+      <h3 id="contact-title">{content.contact.title}</h3>
       <div className="link-list">
-        <a className="button primary" href={siteConfig.telegramUrl}>Telegram</a>
         <a className="button" href={`mailto:${siteConfig.email}`}>{text.email}</a>
         <a className="button" href={siteConfig.githubUrl}>{text.github}</a>
         <a className="button" href={siteConfig.linkedinUrl}>{text.linkedin}</a>
-        {marketplaces.map((marketplace) => (
-          <a className="button" href={marketplace.url} key={marketplace.name}>{marketplace.name}</a>
-        ))}
       </div>
-    </>
+    </section>
   );
 }
 
@@ -415,12 +414,10 @@ function MusicPanel({ lang }: { lang: Language }) {
 }
 
 function PersonalPanel({ lang }: { lang: Language }) {
-  const text = labels[lang];
 
   return (
     <div id="personal">
       <Window title="~/personal/photo" lang={lang} id="personal/photo" className="personal-window">
-        <h2 className="personal-intro">{text.personalIntro}</h2>
         <div className="personal-photos">
           {personalPhotos.map((photo) => (
             <a
@@ -466,8 +463,6 @@ const navItems = [
   ['stack', 'commandStack'],
   ['work', 'work'],
   ['freelance', 'freelance'],
-  ['cv', 'cv'],
-  ['contact', 'contact'],
   ['personal', 'personal'],
 ] as const;
 
@@ -555,7 +550,7 @@ function MobileNav({ lang }: { lang: Language }) {
 function updateHead(lang: Language) {
   const { name, role } = siteContent[lang].hero;
   const title = `${name} - ${role}`;
-  const description = lang === 'en' ? siteConfig.description : 'Создаю цифровые продукты для бизнеса: проектирую интерфейсы, разрабатываю приложения, автоматизирую процессы и сопровождаю сервисы.';
+  const description = lang === 'en' ? siteConfig.description : 'Разрабатываю, запускаю и сопровождаю сервисы для бизнеса. Настраиваю мониторинг, автоматический откат обновлений и проверяю восстановление из резервных копий.';
 
   document.documentElement.lang = lang;
   document.title = title;
@@ -624,12 +619,6 @@ export function App() {
       </div>
       <WorkGrid content={content} lang={lang} />
       <FreelancePanel content={content} lang={lang} />
-      <div className="window-row bottom-row">
-        <CvPanel lang={lang} />
-        <Window title={text.contact} lang={lang} id="contact" className="contact-window" status={text.contactStatus}>
-          <ContactPanel content={content} lang={lang} />
-        </Window>
-      </div>
       <PersonalPanel lang={lang} />
     </main>
   );
