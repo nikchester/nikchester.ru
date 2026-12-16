@@ -345,16 +345,6 @@ code { font-family: var(--mono); }
 
 .manifest-body dt { color: var(--accent); font-family: var(--mono); font-size: 0.84rem; }
 .manifest-body dd { color: var(--text); margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.project-preview {
-  aspect-ratio: 5 / 1;
-  border: 1px solid var(--line);
-  display: block;
-  height: auto;
-  margin: 0 var(--case-inset) 12px;
-  object-fit: cover;
-  object-position: top;
-  width: calc(100% - 2 * var(--case-inset));
-}
 .project-footer {
   display: flex;
   flex-wrap: wrap;

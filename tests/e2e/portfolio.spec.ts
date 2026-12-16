@@ -259,10 +259,6 @@ test('collapses and expands cases by viewport', async ({ page }) => {
     await expect(page.locator(`#work a[href="/en/cases/${slug}/"]`)).toBeVisible();
     await expect(page.locator(`#work a[href="https://github.com/nikchester/${slug}"]`)).toBeVisible();
   }
-  const weekPreview = page.locator('#work .project-preview');
-  await weekPreview.scrollIntoViewIfNeeded();
-  await expect(weekPreview).toHaveAttribute('src', '/assets/cases/week-planner/en-week-dark.webp');
-  await expect(weekPreview).toHaveJSProperty('naturalWidth', 1400);
   await page.getByRole('button', { name: 'Show more cases' }).click();
   await expect(page.locator('#work .project-card')).toHaveCount(10);
   await expect(page.locator('#work a[href="/en/cases/paperclip-agent-team/"]')).toBeVisible();

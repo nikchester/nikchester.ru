@@ -306,16 +306,6 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
                   <dd>{item.stack}</dd>
                 </div>
               </dl>
-              {item.slug === 'sp-week-planner' ? (
-                <img
-                  className="project-preview"
-                  src={`/assets/cases/week-planner/${lang}-week-dark.webp`}
-                  alt={lang === 'ru' ? 'Week Planner: план на неделю и предупреждение о превышении лимита часов' : 'Week Planner: a weekly plan and a warning that a category exceeds its hour limit'}
-                  width={1400}
-                  height={815}
-                  loading="lazy"
-                />
-              ) : null}
               <div className="project-footer">
                 {item.url ? <a className="text-action case-project" href={item.url}>{text.openProject}</a> : null}
                 {item.caseUrl ? <a className="text-action case-details" href={item.caseUrl}>{text.caseDetails}</a> : null}
