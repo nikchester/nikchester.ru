@@ -260,7 +260,8 @@ test('collapses and expands cases by viewport', async ({ page }) => {
     await expect(page.locator(`#work a[href="https://github.com/nikchester/${slug}"]`)).toBeVisible();
   }
   await page.getByRole('button', { name: 'Show more cases' }).click();
-  await expect(page.locator('#work .project-card')).toHaveCount(10);
+  await expect(page.locator('#work .project-card')).toHaveCount(11);
+  await expect(page.locator('#work a[href="/en/cases/hh-applicant-tool-gui/"]')).toBeVisible();
   await expect(page.locator('#work a[href="/en/cases/paperclip-agent-team/"]')).toBeVisible();
 
   await page.setViewportSize({ width: 360, height: 900 });
