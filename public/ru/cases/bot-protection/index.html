@@ -18,7 +18,7 @@
     <style>
       main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
       article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
-      .case-intro { background: var(--terminal); border-bottom: 1px solid var(--line); }
+      .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
       h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
       .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
       .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
@@ -27,10 +27,10 @@
       .case-body > :last-child { margin-bottom: 0; }
       h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
       pre, code { font-family: var(--mono); }
-      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
-      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--bg); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
-      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
       .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
       .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
       .mermaid-tools { margin-top: 18px; }
@@ -39,13 +39,12 @@
       .mermaid-dialog[open] { display: flex; flex-direction: column; }
       .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
       .mermaid-dialog-bar { border-width: 0 0 1px; }
-      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      .mermaid-dialog-body { background: var(--bg); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
       .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
-      .back { gap: 8px; }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
-      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
       figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
       @media (max-width: 600px) {
         main { --case-top: 14px; }
@@ -58,7 +57,7 @@
   <body>
     <main>
       <nav class="case-nav">
-        <a class="button back" href="/#work"><span aria-hidden="true">←</span> Назад к портфолио</a>
+        <a class="text-action back" href="/#work">Назад к портфолио</a>
       </nav>
       <article class="window">
         <div class="titlebar"><span>~/cases/bot-protection</span></div>
@@ -111,7 +110,7 @@
           bar.className = 'titlebar mermaid-dialog-bar';
           title.textContent = labels.diagram;
           closeButton.type = 'button';
-          closeButton.className = 'button mermaid-close';
+          closeButton.className = 'text-action mermaid-close';
           closeButton.textContent = labels.close;
           body.className = 'mermaid-dialog-body';
           body.tabIndex = 0;

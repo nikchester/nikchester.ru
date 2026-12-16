@@ -23,10 +23,11 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByText('Infrastructure Engineer', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^34 minutes$/ })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170 landing pages$/ })).toHaveCount(0);
-  await expect(page.locator('#work .titlebar').getByText('~/cases', { exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Cases', exact: true }).locator('.project-card').first()).toBeVisible();
+  await expect(page.locator('#work .titlebar')).toHaveCount(0);
   await expect(page.getByText('Bot Protection for a Paid API')).toBeVisible();
   await expect(page.locator('#cv').getByRole('heading', { name: 'CV' })).toBeVisible();
-  await expect(page.locator('#freelance .titlebar').getByText('Get in touch', { exact: true })).toBeVisible();
+  await expect(page.locator('#freelance .titlebar').getByText('~/contact', { exact: true })).toBeVisible();
   await expect(page.getByText('Linux production infrastructure')).toHaveCount(0);
   await expect(page.getByText('Infrastructure diagnostics')).toHaveCount(0);
   await expect(page.getByText('cat profile.txt')).toHaveCount(0);
@@ -38,8 +39,8 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByRole('heading', { name: 'Никита Чатуров' })).toBeVisible();
   await expect(page.getByText('Инженер по инфраструктуре', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170\s+лендингов$/ })).toHaveCount(0);
-  await expect(page.locator('#freelance .titlebar').getByText('Связаться со мной', { exact: true })).toBeVisible();
-  await expect(page.locator('#freelance #contact').getByRole('heading', { name: 'Другие способы связи' })).toBeVisible();
+  await expect(page.locator('#freelance .titlebar').getByText('~/contact', { exact: true })).toBeVisible();
+  await expect(page.locator('#freelance').getByRole('region', { name: 'Другие способы связи' }).getByRole('link', { name: 'Почта' })).toBeVisible();
 });
 
 test('has required public links and CV downloads', async ({ page }) => {
@@ -60,7 +61,7 @@ test('has required public links and CV downloads', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.ru.pdf"]')).toBeVisible();
   await expect(page.locator('a[href^="mailto:nikchester01@gmail.com"]')).toBeVisible();
   await expect(page.locator('#freelance .freelance-actions a[href="https://t.me/nikchester"]')).toBeVisible();
-  await expect(page.locator('#freelance #contact').getByRole('heading', { name: 'Other ways to reach me' })).toBeVisible();
+  await expect(page.locator('#freelance').getByRole('region', { name: 'Other ways to reach me' }).getByRole('link', { name: 'Email' })).toBeVisible();
   await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toHaveCount(0);
   await expect(page.locator('a[href="https://github.com/nikchester/pi-linux-troubleshooting"]')).toHaveCount(0);
   await expect(page.locator('a[href="/en/cases/bot-protection/"]')).toBeVisible();
@@ -103,19 +104,25 @@ test('renders personal section and ANSI portrait interaction', async ({ page }) 
   await expect(page.locator('#personal a[href="https://www.behance.net/chesterfield_art"]')).toBeVisible();
   await expect(page.locator('#contact a[href="https://unsplash.com/@nikchester"]')).toHaveCount(0);
   await expect(page.locator('.photo-ansi')).toHaveAttribute('aria-hidden', 'true');
-  await page.locator('.photo-window').click();
-  await expect(page.locator('.photo-window')).not.toHaveClass(/show-ansi/);
+  const portrait = page.locator('.photo-window');
+  await portrait.hover();
+  await portrait.focus();
+  await expect(page.locator('.photo-ansi')).toHaveCSS('opacity', '0');
+  await portrait.click();
+  await expect(portrait).toHaveAttribute('aria-pressed', 'true');
+  await portrait.press('Enter');
+  await expect(portrait).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('toggles ANSI portrait on touch only and fits the full art', async ({ browser }) => {
+test('toggles ANSI portrait on tap and fits the full art', async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto('/');
   const photoWindow = page.locator('.photo-window');
 
-  await photoWindow.click();
+  await photoWindow.tap();
   await expect(photoWindow).toHaveClass(/show-ansi/);
-  await photoWindow.click();
+  await photoWindow.tap();
   await expect(photoWindow).not.toHaveClass(/show-ansi/);
   await expect(page.locator('.photo-ansi')).toHaveCSS('object-fit', 'contain');
   await context.close();
@@ -126,14 +133,19 @@ test('uses desktop side nav and mobile toggle menu', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.side-nav')).toBeVisible();
   await expect(page.locator('.side-nav-title')).toHaveText('Sections');
-  await expect(page.locator('.side-nav a')).toHaveText(['Profile', 'Proof', 'Stack', 'Cases', 'Get in touch', 'Personal']);
+  await expect(page.locator('.side-nav a')).toHaveText(['Profile', 'Proof', 'Stack', 'Cases', 'Contact', 'Personal']);
   await expect(page.locator('.hero .menu-bar')).toHaveCount(0);
 
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto('/');
   await expect(page.locator('.side-nav')).toBeHidden();
-  await page.getByRole('button', { name: 'Sections' }).click();
-  await expect(page.locator('.mobile-nav-links a[href="#personal"]')).toBeVisible();
+  const sections = page.getByRole('button', { name: 'Sections' });
+  await sections.click();
+  const personal = page.locator('.mobile-nav-links a[href="#personal"]');
+  await expect(personal).toBeVisible();
+  await personal.press('Escape');
+  await expect(sections).toBeFocused();
+  await expect(sections).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('keeps hero actions at panel bottom on desktop only', async ({ page }) => {
@@ -198,11 +210,11 @@ test('marks clicked nav item active and makes bottom section active without extr
 test('uses directory-style section titlebars and Primary/Secondary tags', async ({ page }) => {
   await page.goto('/');
 
-  for (const title of ['~/proof', '~/stack', '~/cases', '~/personal/photo', '~/personal/music', '~/personal/design']) {
+  for (const title of ['~/proof', '~/stack', '~/personal/photo', '~/personal/music', '~/personal/design']) {
     await expect(page.locator('.titlebar').getByText(title, { exact: true })).toBeVisible();
   }
   await expect(page.locator('#freelance .titlebar')).toHaveCount(1);
-  await expect(page.locator('#freelance #cv')).toBeVisible();
+  await expect(page.locator('#stack + #cv')).toBeVisible();
   await expect(page.locator('#freelance #contact')).toBeVisible();
   await expect(page.locator('.project-priority').first()).toHaveText('Primary');
   await page.getByRole('button', { name: 'Show more cases' }).click();
@@ -247,6 +259,10 @@ test('collapses and expands cases by viewport', async ({ page }) => {
     await expect(page.locator(`#work a[href="/en/cases/${slug}/"]`)).toBeVisible();
     await expect(page.locator(`#work a[href="https://github.com/nikchester/${slug}"]`)).toBeVisible();
   }
+  const weekPreview = page.locator('#work .project-preview');
+  await weekPreview.scrollIntoViewIfNeeded();
+  await expect(weekPreview).toHaveAttribute('src', '/assets/cases/week-planner/en-week-dark.webp');
+  await expect(weekPreview).toHaveJSProperty('naturalWidth', 1400);
   await page.getByRole('button', { name: 'Show more cases' }).click();
   await expect(page.locator('#work .project-card')).toHaveCount(10);
   await expect(page.locator('#work a[href="/en/cases/paperclip-agent-team/"]')).toBeVisible();
@@ -300,6 +316,18 @@ test('serves static case pages directly', async ({ page }) => {
 });
 
 for (const lang of ['en', 'ru']) {
+  test(`loads both Week Planner screenshots in ${lang}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(`/${lang}/cases/sp-week-planner/`);
+    await expect(page.locator('figure img')).toHaveCount(2);
+    for (const view of ['week-dark', 'kanban']) {
+      const image = page.locator(`figure img[src="/assets/cases/week-planner/${lang}-${view}.webp"]`);
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('naturalWidth', 1400);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  });
+
   test(`loads both Paperclip case diagrams in ${lang}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 900 });
     await page.route('https://cdn.jsdelivr.net/**', route => route.abort());

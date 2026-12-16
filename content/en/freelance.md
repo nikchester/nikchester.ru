@@ -1,5 +1,5 @@
 ---
-title: How I can help
+title: Services
 ---
 
 - **Launch or move a website.** I’ll prepare the server and set up backups.

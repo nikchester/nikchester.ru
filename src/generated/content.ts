@@ -15,7 +15,7 @@ export const siteContent = {
       "html": "<ul>\n<li><strong>TypeScript and NestJS service.</strong> I built it and launched it for clients. I test updates in a staging environment before release. If the live service fails its post-release check, the system automatically restores the previous version.</li>\n<li><strong>Web product built with Laravel, Java, and Nuxt.</strong> I set up builds and deployments for three services in development and production. I manage server configuration with Ansible and run the services in containers without root privileges.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
     },
     "freelance": {
-      "title": "How I can help",
+      "title": "Services",
       "html": "<ul>\n<li><strong>Launch or move a website.</strong> I’ll prepare the server and set up backups.</li>\n<li><strong>New product or internal tool.</strong> I’ll design the interface, build the application, and launch it.</li>\n<li><strong>Website or server outage.</strong> I’ll investigate the cause and help restore service.</li>\n<li><strong>Routine maintenance.</strong> I’ll automate recurring tasks and set up outage alerts.</li>\n</ul>"
     },
     "stack": {
@@ -24,7 +24,7 @@ export const siteContent = {
     },
     "contact": {
       "title": "Other ways to reach me",
-      "html": "<p>Message me on Telegram with what you need and when you need it. We’ll discuss the scope and cost.</p>"
+      "html": "<p>Tell me what you need, what outcome you expect, and when you need it. We’ll discuss the scope and cost.</p>"
     },
     "work": [
       {
@@ -185,7 +185,7 @@ export const siteContent = {
         "summary": "I built a plugin to assign tasks to weeks, compare workload with hour limits, and track progress on a kanban board.",
         "relatedWorkSlug": "sp-week-planner",
         "stack": "JavaScript, HTML, Super Productivity Plugin API",
-        "html": "<p>A task list tells me what needs doing. I built Week Planner for Super Productivity to see how much of that work fits into a week.</p>\n<p>I assign tasks to a week and see when the estimated hours exceed a category&#39;s limit. I track the current week&#39;s tasks on a kanban board. Moving a card to Done also completes the task in Super Productivity.</p>\n<p>The plan syncs across devices. Tests cover the main task operations.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Week Planner source code on GitHub</a></p>"
+        "html": "<p>A task list tells me what needs doing. I built Week Planner for Super Productivity to see how much of that work fits into a week.</p>\n<p>I assign tasks to a week and see when the estimated hours exceed a category&#39;s limit.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/en-week-dark.webp\" alt=\"Weekly plan with task categories, estimates, and time limits\" width=\"1400\" height=\"815\">\n  <figcaption>In this example, university tasks add up to 9 hours against an 8-hour limit. The plugin flags the overrun in the weekly plan.</figcaption>\n</figure><p>I track the current week&#39;s tasks on a kanban board. Moving a card to Done also completes the task in Super Productivity.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/en-kanban.webp\" alt=\"Kanban board with To do, In progress, and Done columns\" width=\"1400\" height=\"552\" loading=\"lazy\">\n  <figcaption>The same demo tasks on the kanban board.</figcaption>\n</figure><p>The plan syncs across devices. Tests cover the main task operations.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Week Planner source code on GitHub</a></p>"
       },
       {
         "slug": "web-cluster",
@@ -211,7 +211,7 @@ export const siteContent = {
       "html": "<ul>\n<li><strong>Сервис на TypeScript и NestJS.</strong> Разработал его и запустил у клиентов. Перед выпуском проверяю обновления на отдельном стенде. Если рабочая версия не проходит проверку после обновления, система автоматически возвращает предыдущую.</li>\n<li><strong>Веб-продукт на Laravel, Java и Nuxt.</strong> Настроил сборку и выпуск трёх сервисов в среде разработки и на рабочих серверах. Настройки серверов описал в Ansible, а сервисы запускаю в контейнерах без прав администратора.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
     },
     "freelance": {
-      "title": "С чем могу помочь",
+      "title": "Услуги",
       "html": "<ul>\n<li><strong>Запуск или перенос сайта.</strong> Подготовлю сервер и настрою резервное копирование.</li>\n<li><strong>Новый продукт или внутренняя система.</strong> Спроектирую интерфейс, разработаю и запущу приложение.</li>\n<li><strong>Сбой на сайте или сервере.</strong> Найду причину и помогу восстановить работу.</li>\n<li><strong>Регулярное обслуживание.</strong> Автоматизирую повторяющиеся операции и настрою уведомления о сбоях.</li>\n</ul>"
     },
     "stack": {
@@ -220,7 +220,7 @@ export const siteContent = {
     },
     "contact": {
       "title": "Другие способы связи",
-      "html": "<p>Напишите в Telegram, что нужно сделать и к какому сроку. Обсудим объём работ и стоимость.</p>"
+      "html": "<p>Опишите задачу, ожидаемый результат и желаемый срок. Обсудим объём работ и стоимость.</p>"
     },
     "work": [
       {
@@ -381,7 +381,7 @@ export const siteContent = {
         "summary": "Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске.",
         "relatedWorkSlug": "sp-week-planner",
         "stack": "JavaScript, HTML, Super Productivity Plugin API",
-        "html": "<p>Список задач показывает, что нужно сделать. Чтобы увидеть, сколько работы помещается в неделю, я написал Week Planner для Super Productivity.</p>\n<p>Переношу задачи из общего списка в нужную неделю и вижу, где оценка часов превышает лимит категории. На канбан-доске слежу за задачами текущей недели. Когда переношу карточку в «Готово», плагин завершает задачу и в Super Productivity.</p>\n<p>План синхронизируется между устройствами. Основные операции с задачами проверяют тесты.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Исходный код Week Planner на GitHub</a></p>"
+        "html": "<p>Список задач показывает, что нужно сделать. Чтобы увидеть, сколько работы помещается в неделю, я написал Week Planner для Super Productivity.</p>\n<p>Переношу задачи из общего списка в нужную неделю и вижу, где оценка часов превышает лимит категории.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/ru-week-dark.webp\" alt=\"План недели с категориями, оценками задач и лимитами времени\" width=\"1400\" height=\"815\">\n  <figcaption>Пример: на учёбу запланировано 9 часов при лимите 8. Плагин показывает превышение в плане недели.</figcaption>\n</figure><p>На канбан-доске слежу за задачами текущей недели. Когда переношу карточку в «Готово», плагин завершает задачу и в Super Productivity.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/ru-kanban.webp\" alt=\"Канбан-доска с колонками «Сделать», «В работе» и «Готово»\" width=\"1400\" height=\"552\" loading=\"lazy\">\n  <figcaption>Те же демонстрационные задачи на канбан-доске.</figcaption>\n</figure><p>План синхронизируется между устройствами. Основные операции с задачами проверяют тесты.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Исходный код Week Planner на GitHub</a></p>"
       },
       {
         "slug": "web-cluster",

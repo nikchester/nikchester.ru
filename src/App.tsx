@@ -11,31 +11,27 @@ const labels = {
     proof: 'Proof',
     sections: 'Sections',
     language: 'Language',
-    casesShown: 'Cases shown',
     menu: 'Menu',
     showMoreCases: 'Show more cases',
     stack: 'Stack',
     cv: 'CV',
-    getInTouch: 'Get in touch',
     downloadEn: 'Download EN CV',
     downloadRu: 'Download RU CV',
     email: 'Email',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    freelance: 'Get in touch',
+    freelance: 'Contact',
     contactVia: 'Contact via',
     contactViaTelegram: 'Contact via Telegram',
     caseDetails: 'Case details',
     personal: 'Personal',
     playCover: 'Play cover',
-    openProject: 'Open project',
+    openProject: 'GitHub',
     openRedditPost: 'Reddit post',
-    photoTitle: 'photo.jpg',
     photoAlt: 'Nikita Chaturov',
     terminalReady: 'diagnostics complete / ready for contact',
     commandProfile: './whoami',
     commandProof: './healthcheck --summary',
-    commandWork: 'ls cases/*.yaml',
     commandStack: 'Stack',
     yamlProblem: 'problem',
     yamlAction: 'action',
@@ -52,12 +48,10 @@ const labels = {
     proof: 'Факты',
     sections: 'Разделы',
     language: 'Язык',
-    casesShown: 'Кейсов показано',
     menu: 'Меню',
     showMoreCases: 'Показать ещё кейсы',
     stack: 'Стек',
     cv: 'Резюме',
-    getInTouch: 'Связаться со мной',
     downloadEn: 'Скачать резюме на английском',
     downloadRu: 'Скачать резюме на русском',
     email: 'Почта',
@@ -69,14 +63,12 @@ const labels = {
     caseDetails: 'Подробнее',
     personal: 'Личное',
     playCover: 'Воспроизвести кавер',
-    openProject: 'Открыть проект',
+    openProject: 'GitHub',
     openRedditPost: 'Пост на Reddit',
-    photoTitle: 'photo.jpg',
     photoAlt: 'Никита Чатуров',
     terminalReady: 'Готов к работе',
     commandProfile: './whoami',
     commandProof: './healthcheck --summary',
-    commandWork: 'ls cases/*.yaml',
     commandStack: 'Стек',
     yamlProblem: 'problem',
     yamlAction: 'action',
@@ -117,21 +109,24 @@ function protectEnglishHeading(value: string, lang: Language) {
 
 function sectionPath(id?: string) {
   if (!id) return '';
-  return `~/${id === 'work' ? 'cases' : id}`;
+  return `~/${id}`;
 }
 
 function TitleBar({
   title,
   lang,
   titleId,
+  children,
 }: {
   title: string;
   lang: Language;
   titleId?: string;
+  children?: React.ReactNode;
 }) {
   return (
     <div className="titlebar">
       <span id={titleId}>{protectEnglishHeading(title, lang)}</span>
+      {children}
     </div>
   );
 }
@@ -143,7 +138,7 @@ function Window({
   id,
   status,
   lang,
-  showPath = true,
+  pathName = id,
 }: {
   title: string;
   children: React.ReactNode;
@@ -151,10 +146,10 @@ function Window({
   id?: string;
   status?: string;
   lang: Language;
-  showPath?: boolean;
+  pathName?: string;
 }) {
   const headingId = `${id ?? title.replace(/\W+/g, '-').toLowerCase()}-title`;
-  const path = showPath ? sectionPath(id) : '';
+  const path = sectionPath(pathName);
 
   return (
     <section id={id} className={`window ${className}`} aria-labelledby={headingId}>
@@ -162,6 +157,56 @@ function Window({
       <div className="window-body">{children}</div>
       {status ? <div className="statusbar">{status}</div> : null}
     </section>
+  );
+}
+
+const armeniaTimeOptions = {
+  timeZone: 'Asia/Yerevan',
+  minute: '2-digit',
+} as const;
+
+const armeniaTime = {
+  en: new Intl.DateTimeFormat('en-US', { ...armeniaTimeOptions, hour: 'numeric', hourCycle: 'h12' }),
+  ru: new Intl.DateTimeFormat('ru-RU', { ...armeniaTimeOptions, hour: '2-digit', hourCycle: 'h23' }),
+};
+
+function HeroStatus({ lang }: { lang: Language }) {
+  const [time, setTime] = useState(() => Date.now());
+
+  useEffect(() => {
+    let timer: number;
+    function updateTime() {
+      const now = Date.now();
+      setTime(now);
+      timer = window.setTimeout(updateTime, 60_000 - now % 60_000);
+    }
+    updateTime();
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div className="hero-status">
+      <span aria-hidden="true">•</span>{' '}
+      <span>{lang === 'ru' ? 'Живу в Армении' : 'I live in Armenia'}</span>{' '}
+      <span aria-hidden="true">·</span>{' '}
+      <span className="hero-local-time">
+        {lang === 'ru' ? 'У меня сейчас' : 'My local time:'}{' '}
+        <time dateTime={new Date(time).toISOString()}>{armeniaTime[lang].format(time)}</time>
+      </span>{' '}
+      <span aria-hidden="true">·</span>{' '}
+      <span>{lang === 'ru' ? 'Отвечаю в течение суток' : 'I reply within 24 hours'}</span>
+    </div>
+  );
+}
+
+function TelegramCta({ lang, label, descriptionId }: { lang: Language; label: string; descriptionId?: string }) {
+  return (
+    <a className="telegram-cta" href={siteConfig.telegramUrl} aria-label={label} aria-describedby={descriptionId}>
+      {lang === 'ru' ? 'Написать' : 'Message me'}
+      <svg viewBox="0 0 48 24" fill="none" aria-hidden="true">
+        <path d="M2 12h42m-10-9 10 9-10 9" stroke="currentColor" strokeWidth="2.5" />
+      </svg>
+    </a>
   );
 }
 
@@ -174,42 +219,33 @@ function Hero({
 }) {
   const text = labels[lang];
   const [showAnsi, setShowAnsi] = useState(false);
-  const [tapToggleEnabled, setTapToggleEnabled] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const updatePointerMode = () => setTapToggleEnabled(!query.matches);
-    updatePointerMode();
-    query.addEventListener('change', updatePointerMode);
-    return () => query.removeEventListener('change', updatePointerMode);
-  }, []);
 
   return (
     <section id="profile" className="hero window" aria-labelledby="hero-title">
-      <TitleBar title="nikchester@portfolio:~" lang={lang} />
+      <TitleBar title="nikchester@portfolio:~" lang={lang}>
+        <HeroStatus lang={lang} />
+      </TitleBar>
       <div className="hero-grid window-body">
         <div className="hero-terminal">
           <h1 id="hero-title">{protectEnglishHeading(content.hero.name, lang)}</h1>
           <p className="role">{content.hero.role}</p>
           <HtmlBlock html={content.hero.html} />
           <div className="actions">
-            <a className="button primary" href={siteConfig.telegramUrl}>{content.hero.ctaLabel}</a>
-            <a className="button" href="#work">{content.hero.secondaryLabel}</a>
+            <TelegramCta lang={lang} label={content.hero.ctaLabel} />
+            <a className="text-action" href="#work">{content.hero.secondaryLabel}</a>
           </div>
         </div>
-        <figure
+        <button
+          type="button"
           className={`photo-window ${showAnsi ? 'show-ansi' : ''}`}
-          onClick={() => {
-            if (tapToggleEnabled) setShowAnsi((value) => !value);
-          }}
-          tabIndex={0}
+          onClick={() => setShowAnsi((value) => !value)}
+          aria-pressed={showAnsi}
         >
-          <figcaption className="mini-titlebar">{text.photoTitle}</figcaption>
-          <div className="photo-stack">
+          <span className="photo-stack">
             <img className="photo-original" src={siteConfig.photo} alt={text.photoAlt} width={480} height={480} />
             <img className="photo-ansi" src={siteConfig.ansiPhoto} alt="" aria-hidden="true" width={480} height={480} />
-          </div>
-        </figure>
+          </span>
+        </button>
       </div>
     </section>
   );
@@ -219,6 +255,7 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
   const text = labels[lang];
   const [expanded, setExpanded] = useState(false);
   const [mobileLimit, setMobileLimit] = useState(false);
+  const firstRevealedHeading = useRef<HTMLHeadingElement>(null);
   const collapsedLimit = mobileLimit ? 2 : 4;
   const visibleWork = expanded ? content.work : content.work.slice(0, collapsedLimit);
 
@@ -229,18 +266,18 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
     query.addEventListener('change', updateLimit);
     return () => query.removeEventListener('change', updateLimit);
   }, []);
+
+  useEffect(() => {
+    if (expanded) firstRevealedHeading.current?.focus();
+  }, [expanded]);
+
   return (
-    <Window
-      title={text.work}
-      lang={lang}
-      id="work"
-      className="work-window explorer-window"
-      status={`${text.casesShown}: ${visibleWork.length}/${content.work.length}`}
-    >
+    <section id="work" aria-label={text.work}>
       <div className="work-grid">
         {visibleWork.map((item, index) => {
           const paragraphs = readCaseParagraphs(item.html);
           const featured = item.slug === 'portal-restore';
+          const firstRevealed = expanded && index === collapsedLimit;
 
           return (
             <article className={`project-card${featured ? ' featured' : ''}`} key={item.slug}>
@@ -250,7 +287,9 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
                 <span className="project-priority">{item.priority === 'primary' ? text.priorityPrimary : text.prioritySecondary}</span>
               </div>
               <div className="manifest-head">
-                <h3>{protectEnglishHeading(item.title, lang)}</h3>
+                <h2 ref={firstRevealed ? firstRevealedHeading : undefined} tabIndex={firstRevealed ? -1 : undefined}>
+                  {protectEnglishHeading(item.title, lang)}
+                </h2>
                 {paragraphs.filter(({ label }) => !label).map(({ text: summary }) => (
                   <p className="case-summary" key={summary}>{summary}</p>
                 ))}
@@ -267,11 +306,21 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
                   <dd>{item.stack}</dd>
                 </div>
               </dl>
-              <div className={`project-footer${item.url && item.caseUrl ? ' paired-case-actions' : ''}`}>
-                {item.url ? <a className="button small case-project" href={item.url}>{text.openProject}</a> : null}
-                {item.caseUrl ? <a className={`button small case-details${featured ? ' primary' : ''}`} href={item.caseUrl}>{text.caseDetails}</a> : null}
+              {item.slug === 'sp-week-planner' ? (
+                <img
+                  className="project-preview"
+                  src={`/assets/cases/week-planner/${lang}-week-dark.webp`}
+                  alt={lang === 'ru' ? 'Week Planner: план на неделю и предупреждение о превышении лимита часов' : 'Week Planner: a weekly plan and a warning that a category exceeds its hour limit'}
+                  width={1400}
+                  height={815}
+                  loading="lazy"
+                />
+              ) : null}
+              <div className="project-footer">
+                {item.url ? <a className="text-action case-project" href={item.url}>{text.openProject}</a> : null}
+                {item.caseUrl ? <a className="text-action case-details" href={item.caseUrl}>{text.caseDetails}</a> : null}
                 {!item.url && !item.caseUrl ? <span className="case-note">{text.internalCase}</span> : null}
-                {item.redditUrl ? <a className="button small" href={item.redditUrl}>{text.openRedditPost}</a> : null}
+                {item.redditUrl ? <a className="text-action" href={item.redditUrl}>{text.openRedditPost}</a> : null}
               </div>
             </article>
           );
@@ -279,10 +328,15 @@ function WorkGrid({ content, lang }: { content: PageContent; lang: Language }) {
       </div>
       {!expanded && content.work.length > visibleWork.length ? (
         <div className="show-more-row">
-          <button className="button" type="button" onClick={() => setExpanded(true)}>{text.showMoreCases}</button>
+          <button className="text-action show-more-cases" type="button" onClick={() => setExpanded(true)}>
+            {text.showMoreCases}
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </button>
         </div>
       ) : null}
-    </Window>
+    </section>
   );
 }
 
@@ -296,23 +350,20 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
   const text = labels[lang];
 
   return (
-    <Window title={text.getInTouch} lang={lang} id="freelance" className="freelance-window terminal-window" showPath={false}>
+    <Window title={text.freelance} lang={lang} id="freelance" className="freelance-window terminal-window" pathName="contact">
       <h2>{content.freelance.title}</h2>
       <HtmlBlock html={content.freelance.html} />
-      <div className="freelance-prompt">
-        <HtmlBlock html={content.contact.html} />
-      </div>
       <div className="freelance-actions">
-        <a className="button primary" href={siteConfig.telegramUrl}>{text.contactViaTelegram}</a>
-        <div className="marketplace-links">
+        <TelegramCta lang={lang} label={text.contactViaTelegram} descriptionId="freelance-prompt" />
+        <div id="freelance-prompt" className="freelance-prompt">
+          <HtmlBlock html={content.contact.html} />
+        </div>
+        <div className="text-link-row">
           {marketplaces.map(({ name, url }) => (
             <a href={url} key={name} aria-label={`${text.contactVia} ${name}`}>{name}</a>
           ))}
+          <ContactPanel content={content} lang={lang} />
         </div>
-      </div>
-      <div className="freelance-resources">
-        <CvPanel lang={lang} />
-        <ContactPanel content={content} lang={lang} />
       </div>
     </Window>
   );
@@ -321,11 +372,11 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
 function CvPanel({ lang }: { lang: Language }) {
   const text = labels[lang];
   return (
-    <section id="cv" aria-labelledby="cv-title">
-      <h3 id="cv-title">{text.cv}</h3>
-      <div className="link-list">
-        <a className="button" href={siteConfig.cv.en}>{text.downloadEn}</a>
-        <a className="button" href={siteConfig.cv.ru}>{text.downloadRu}</a>
+    <section id="cv" className="window cv-window" aria-labelledby="cv-title">
+      <h2 id="cv-title" className="titlebar">{text.cv}</h2>
+      <div className="window-body text-link-row">
+        <a className="cv-download" href={siteConfig.cv.en}>{text.downloadEn}</a>
+        <a className="cv-download" href={siteConfig.cv.ru}>{text.downloadRu}</a>
       </div>
     </section>
   );
@@ -334,13 +385,10 @@ function CvPanel({ lang }: { lang: Language }) {
 function ContactPanel({ content, lang }: { content: PageContent; lang: Language }) {
   const text = labels[lang];
   return (
-    <section id="contact" aria-labelledby="contact-title">
-      <h3 id="contact-title">{content.contact.title}</h3>
-      <div className="link-list">
-        <a className="button" href={`mailto:${siteConfig.email}`}>{text.email}</a>
-        <a className="button" href={siteConfig.githubUrl}>{text.github}</a>
-        <a className="button" href={siteConfig.linkedinUrl}>{text.linkedin}</a>
-      </div>
+    <section id="contact" className="text-link-row" aria-label={content.contact.title}>
+      <a href={`mailto:${siteConfig.email}`}>{text.email}</a>
+      <a href={siteConfig.githubUrl}>{text.github}</a>
+      <a href={siteConfig.linkedinUrl}>{text.linkedin}</a>
     </section>
   );
 }
@@ -367,39 +415,46 @@ function MusicPanel({ lang }: { lang: Language }) {
 
   return (
     <Window title="~/personal/music" lang={lang} id="personal/music" className="personal-window music-window">
-      <h2><a href={`https://youtu.be/${coverId}`}>{coverTitle}</a></h2>
-      {playing ? (
-        <iframe
-          className="personal-cover"
-          ref={player}
-          src={`https://www.youtube-nocookie.com/embed/${coverId}?autoplay=1`}
-          title={coverTitle}
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      ) : (
-        <button
-          type="button"
-          className="personal-cover cover-preview"
-          aria-label={`${labels[lang].playCover}: ${coverTitle}`}
-          onClick={() => setPlaying(true)}
-        >
-          <img src="/assets/cover-let-down.webp" width="960" height="540" alt="" loading="lazy" />
-          <span aria-hidden="true" className="cover-play" />
-        </button>
-      )}
+      <div className="music-card">
+        {playing ? (
+          <iframe
+            className="personal-cover"
+            ref={player}
+            src={`https://www.youtube-nocookie.com/embed/${coverId}?autoplay=1`}
+            title={coverTitle}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <button
+            type="button"
+            className="personal-cover cover-preview"
+            aria-label={`${labels[lang].playCover}: ${coverTitle}`}
+            onClick={() => setPlaying(true)}
+          >
+            <img src="/assets/cover-let-down.webp" width="960" height="540" alt="" loading="lazy" />
+            <span aria-hidden="true" className="cover-play" />
+          </button>
+        )}
+        <h2><a href={`https://youtu.be/${coverId}`}>{coverTitle}</a></h2>
+      </div>
       <div className="personal-link-grid">
-        <a className="button" href={siteConfig.youtubeUrl}>{lang === 'en' ? 'YouTube / covers' : 'YouTube / каверы'}</a>
+        <a className="text-action" href={siteConfig.youtubeUrl}>{lang === 'en' ? 'More on my YouTube' : 'Больше на моём YouTube'}</a>
       </div>
     </Window>
   );
 }
 
 function PersonalPanel({ lang }: { lang: Language }) {
-
   return (
-    <div id="personal">
+    <section id="personal" aria-labelledby="personal-title">
+      <header className="personal-section-intro">
+        <h2 id="personal-title">{lang === 'ru' ? 'Вне работы' : 'Outside work'}</h2>
+        <p>{lang === 'ru'
+          ? 'Мои фотографии, музыкальные каверы и личные работы по дизайну.'
+          : 'My photography, music covers, and personal design projects.'}</p>
+      </header>
       <Window title="~/personal/photo" lang={lang} id="personal/photo" className="personal-window">
         <div className="personal-photos">
           {personalPhotos.map((photo) => (
@@ -415,28 +470,40 @@ function PersonalPanel({ lang }: { lang: Language }) {
                 height={photo.height}
                 loading="lazy"
               />
+              <span className="photo-link-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
         </div>
         <div className="personal-link-grid">
-          <a className="button" href={siteConfig.unsplashUrl}>{lang === 'en' ? 'Unsplash / photos' : 'Unsplash / фото'}</a>
+          <a className="text-action" href={siteConfig.unsplashUrl}>{lang === 'en' ? 'More on my Unsplash' : 'Больше на моём Unsplash'}</a>
         </div>
       </Window>
       <div className="personal-media">
         <MusicPanel lang={lang} />
-        <Window title="~/personal/design" lang={lang} id="personal/design" className="personal-window">
+        <Window title="~/personal/design" lang={lang} id="personal/design" className="personal-window personal-design">
           {siteConfig.behanceProjects.map((project) => (
             <a className="design-project" href={project.url} key={project.url}>
               <img src={project.cover} width={project.width} height={project.height} alt="" loading="lazy" />
               <span>{project.title[lang]}</span>
             </a>
           ))}
-          <a className="button design-link" href={siteConfig.behanceUrl}>
-            Behance <span aria-hidden="true">↗</span>
+          <a className="text-action design-link" href={siteConfig.behanceUrl}>
+            {lang === 'en' ? 'More on my Behance' : 'Больше на моём Behance'}
           </a>
         </Window>
+        <figure className="personal-quote">
+          <blockquote>
+            <p>{lang === 'ru'
+              ? '«Я не люблю себя, когда я трушу»'
+              : '“I don’t like myself when I lose my nerve.”'}</p>
+          </blockquote>
+          <figcaption>
+            {lang === 'ru' ? 'Владимир Высоцкий' : 'Vladimir Vysotsky'},{' '}
+            <cite>{lang === 'ru' ? '«Я не люблю»' : 'I Don’t Like'}</cite>
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -514,11 +581,17 @@ function SideNav({ lang }: { lang: Language }) {
 function MobileNav({ lang }: { lang: Language }) {
   const text = labels[lang];
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   const { activeId, setClickedActiveId } = useActiveSection();
 
   return (
-    <nav className="mobile-nav" aria-label={text.sections}>
-      <button className="button" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{text.sections}</button>
+    <nav className="mobile-nav" aria-label={text.sections} onKeyDown={(event) => {
+      if (open && event.key === 'Escape') {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <button ref={toggle} className="text-action" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{text.sections}</button>
       {open ? (
         <div className="mobile-nav-links">
           {navItems.map(([id, key]) => (
@@ -631,9 +704,12 @@ export function App() {
           <h2>{content.proof.title}</h2>
           <HtmlBlock html={content.proof.html} />
         </Window>
-        <Window title={text.stack} lang={lang} id="stack" className="stack-window control-panel-window">
-          <HtmlBlock html={content.stack.html} />
-        </Window>
+        <div className="evidence-sidebar">
+          <Window title={text.stack} lang={lang} id="stack" className="stack-window control-panel-window">
+            <HtmlBlock html={content.stack.html} />
+          </Window>
+          <CvPanel lang={lang} />
+        </div>
       </div>
       <WorkGrid content={content} lang={lang} />
       <FreelancePanel content={content} lang={lang} />
