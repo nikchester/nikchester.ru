@@ -1,5 +1,5 @@
 ---
-title: Linux Troubleshooting Runbook
+title: Инструкция по разбору сбоев Linux
 priority: supporting
 url: https://github.com/nikchester/pi-linux-troubleshooting
 stack: Linux, incident response, systemd, networking, DNS, storage, SRE references

@@ -1,4 +1,4 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
@@ -31,9 +31,12 @@ const safetyForbiddenTerms = [
   'token=',
 ];
 const allowedCaseUrls = new Set([
-  'https://github.com/nikchester/minecraft-server',
+  'https://github.com/nikchester/HestiaCP_scripts',
+  'https://github.com/nikchester/call-reporter',
   'https://github.com/nikchester/hh-applicant-tool-gui',
   'https://github.com/nikchester/hh-applicant-tool-gui/releases/latest',
+  'https://github.com/nikchester/minecraft-server',
+  'https://github.com/nikchester/sp-week-planner',
   'https://github.com/s3rgeym/hh-applicant-tool',
   'https://nikchester.ru',
 ]);
@@ -157,16 +160,16 @@ async function readCases(lang) {
 
 function renderCasePage(lang, caseItem) {
   const backLabel = lang === 'ru' ? 'Назад к портфолио' : 'Back to portfolio';
+  const stackLabel = lang === 'ru' ? 'Технологии' : 'Stack';
   const diagramLabels = lang === 'ru'
     ? { diagram: 'Схема', expand: 'На весь экран', close: 'Закрыть' }
     : { diagram: 'Diagram', expand: 'Fullscreen', close: 'Close' };
-  const langLabel = lang.toUpperCase();
   const title = escapeHtml(caseItem.title);
   const summary = escapeHtml(caseItem.summary);
   const stack = escapeHtml(caseItem.stack);
   // Static toolbar keeps its space from the first paint (no layout shift); the script reveals the button.
-  const diagramTools = `<div class="mermaid-tools"><span>${escapeHtml(diagramLabels.diagram)}</span>`
-    + `<button type="button" class="mermaid-expand" aria-haspopup="dialog" hidden>${escapeHtml(diagramLabels.expand)}</button></div>`;
+  const diagramTools = `<div class="titlebar mermaid-tools"><span>${escapeHtml(diagramLabels.diagram)}</span>`
+    + `<button type="button" class="text-action mermaid-expand" aria-haspopup="dialog" hidden>${escapeHtml(diagramLabels.expand)}</button></div>`;
   const bodyHtml = caseItem.html.replaceAll('<pre class="mermaid">', () => `${diagramTools}<pre class="mermaid">`);
 
   return `<!doctype html>
@@ -178,6 +181,8 @@ function renderCasePage(lang, caseItem) {
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/${lang}/cases/${caseItem.slug}/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site-theme.css" />
+    <link rel="stylesheet" href="/assets/case-fonts/fonts.css" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${summary}" />
@@ -185,56 +190,57 @@ function renderCasePage(lang, caseItem) {
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>${title} - Nikita Chaturov</title>
     <style>
-      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
-      * { box-sizing: border-box; }
-      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
-      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
-      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
-      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
-      .prompt, pre, code { font-family: var(--mono); }
-      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
-      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
-      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
-      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
-      .body { padding: clamp(18px, 4vw, 34px); }
-      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
-      p, li { line-height: 1.55; }
-      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
-      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
+      .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
+      h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
+      .case-body > :first-child { margin-top: 0; }
+      .case-body > :last-child { margin-bottom: 0; }
+      h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
+      pre, code { font-family: var(--mono); }
+      pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--bg); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
-      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
+      .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
       .mermaid-tools { margin-top: 18px; }
       .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
-      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
-      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
-      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
-      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); color: var(--text); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
       .mermaid-dialog[open] { display: flex; flex-direction: column; }
       .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
       .mermaid-dialog-bar { border-width: 0 0 1px; }
-      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      .mermaid-dialog-body { background: var(--bg); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
-      a { color: #6ea8fe; font-weight: 700; }
-      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
-      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
       figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      @media (max-width: 600px) {
+        main { --case-top: 14px; }
+      }
+      @media (min-width: 1400px) {
+        .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/#work">&lt; ${escapeHtml(backLabel)}</a>
-      <article>
-        <header>
-          <div class="prompt">${langLabel} case :: ${escapeHtml(caseItem.slug)}</div>
+      <nav class="case-nav">
+        <a class="text-action back" href="/#work">${escapeHtml(backLabel)}</a>
+      </nav>
+      <article class="window">
+        <div class="titlebar"><span>~/cases/${escapeHtml(caseItem.slug)}</span></div>
+        <header class="window-body case-intro">
           <h1>${title}</h1>
           <p class="summary">${summary}</p>
-          <div class="stack">stack: ${stack}</div>
+          <div class="stack">${stackLabel}: ${stack}</div>
         </header>
-        <div class="body">${bodyHtml}</div>
+        <div class="window-body case-body">${bodyHtml}</div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -271,10 +277,10 @@ function renderCasePage(lang, caseItem) {
           const body = document.createElement('div');
           dialog.className = 'mermaid-dialog';
           dialog.setAttribute('aria-label', labels.diagram);
-          bar.className = 'mermaid-dialog-bar';
+          bar.className = 'titlebar mermaid-dialog-bar';
           title.textContent = labels.diagram;
           closeButton.type = 'button';
-          closeButton.className = 'mermaid-close';
+          closeButton.className = 'text-action mermaid-close';
           closeButton.textContent = labels.close;
           body.className = 'mermaid-dialog-body';
           body.tabIndex = 0;
@@ -324,6 +330,25 @@ async function writeCasePages(lang, cases) {
   }));
 }
 
+async function writeCaseFonts() {
+  const fontDir = path.join(publicDir, 'assets', 'case-fonts');
+  await mkdir(fontDir, { recursive: true });
+  const styles = [];
+  for (const family of ['inter', 'jetbrains-mono']) {
+    for (const subset of ['latin', 'cyrillic']) {
+      for (const weight of [400, 700]) {
+        const source = path.join(root, 'node_modules', '@fontsource', family);
+        const sheet = await readFile(path.join(source, `${subset}-${weight}.css`), 'utf8');
+        const files = [...sheet.matchAll(/url\(\.\/files\/([\w.-]+)\)/g)];
+        await Promise.all(files.map(([, file]) => copyFile(path.join(source, 'files', file), path.join(fontDir, file))));
+        styles.push(sheet.replaceAll('./files/', './'));
+      }
+    }
+  }
+  await writeFile(path.join(fontDir, 'fonts.css'), styles.join('\n'), 'utf8');
+}
+
+await writeCaseFonts();
 const content = {};
 
 for (const lang of langs) {

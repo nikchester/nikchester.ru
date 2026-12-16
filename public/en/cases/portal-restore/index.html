@@ -3,94 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes." />
+    <meta name="description" content="The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes." />
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/en/cases/portal-restore/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site-theme.css" />
+    <link rel="stylesheet" href="/assets/case-fonts/fonts.css" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="The hosting lost the CRM server. I restored the portal from a backup." />
-    <meta property="og:description" content="A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes." />
+    <meta property="og:title" content="Restored a CRM after a cyberattack on Beget" />
+    <meta property="og:description" content="The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes." />
     <meta property="og:url" content="https://nikchester.ru/en/cases/portal-restore/" />
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
-    <title>The hosting lost the CRM server. I restored the portal from a backup. - Nikita Chaturov</title>
+    <title>Restored a CRM after a cyberattack on Beget - Nikita Chaturov</title>
     <style>
-      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
-      * { box-sizing: border-box; }
-      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
-      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
-      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
-      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
-      .prompt, pre, code { font-family: var(--mono); }
-      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
-      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
-      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
-      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
-      .body { padding: clamp(18px, 4vw, 34px); }
-      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
-      p, li { line-height: 1.55; }
-      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
-      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
+      .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
+      h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
+      .case-body > :first-child { margin-top: 0; }
+      .case-body > :last-child { margin-bottom: 0; }
+      h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
+      pre, code { font-family: var(--mono); }
+      pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--bg); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
-      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
+      .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
       .mermaid-tools { margin-top: 18px; }
       .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
-      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
-      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
-      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
-      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); color: var(--text); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
       .mermaid-dialog[open] { display: flex; flex-direction: column; }
       .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
       .mermaid-dialog-bar { border-width: 0 0 1px; }
-      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      .mermaid-dialog-body { background: var(--bg); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
-      a { color: #6ea8fe; font-weight: 700; }
-      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
-      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
       figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      @media (max-width: 600px) {
+        main { --case-top: 14px; }
+      }
+      @media (min-width: 1400px) {
+        .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/#work">&lt; Back to portfolio</a>
-      <article>
-        <header>
-          <div class="prompt">EN case :: portal-restore</div>
-          <h1>The hosting lost the CRM server. I restored the portal from a backup.</h1>
-          <p class="summary">A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes.</p>
-          <div class="stack">stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox</div>
+      <nav class="case-nav">
+        <a class="text-action back" href="/#work">Back to portfolio</a>
+      </nav>
+      <article class="window">
+        <div class="titlebar"><span>~/cases/portal-restore</span></div>
+        <header class="window-body case-intro">
+          <h1>Restored a CRM after a cyberattack on Beget</h1>
+          <p class="summary">The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes.</p>
+          <div class="stack">Stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox</div>
         </header>
-        <div class="body"><pre><code class="language-text">client server at Beget
+        <div class="window-body case-body"><p>After a cyberattack on Beget, the client&#39;s server went offline. It held the entire Bitrix24 portal: deals, customer messages, and tasks. The 2 November backup was on a separate server, and a restore check confirmed the database could be recovered.</p>
+<p>I provisioned a new Yandex Cloud server with Terraform and configured it with Ansible. During the transfer, the backup server&#39;s network card failed. I diagnosed the fault from a console photo and restored the connection.</p>
+<p>Restoring the database and 5.4 GB of files took 34 minutes. We moved the domain to the new server the same day.</p>
+<pre><code class="language-text">client server at Beget
   -&gt; nightly backup of database and files (pull, 01:00)
   -&gt; backup server outside Beget, restic
   -&gt; weekly restore check
   -&gt; new server in Yandex Cloud (Terraform, Ansible)
   -&gt; restored portal
 </code></pre>
-<h2>Problem</h2>
-<p>The client kept a self-hosted Bitrix24 server at the hosting provider Beget. The full portal worked on this server: CRM, chats with customers, tasks and business processes.</p>
-<p>On 2 November 2026 Beget had a large outage. On 3 November the nightly backup could not connect to the client server. For more than a week Beget says nothing about the data on this server. Most likely, the data is lost.</p>
-<h2>What I did</h2>
-<ul>
-<li>In September 2026 I built a backup system. Every night it pulls the portal database and files to a separate server outside Beget. The client server cannot delete its own backups.</li>
-<li>Once a week the system checks the backup by itself: it loads the database into a temporary MySQL and counts the tables. On 8 November the check confirmed: the backup of 2 November can be restored, the database has 1768 tables.</li>
-<li>On 9 November I wrote the new server as Terraform code and created it in Yandex Cloud in 41 seconds. I raised the cloud quotas in advance.</li>
-<li>I wrote the Bitrix server setup as Ansible code. I found and went around a bug of the official installer on the cloud image.</li>
-<li>During the copy, the network card of the office backup server failed. From a console photo I found the cause and made the fix permanent.</li>
-<li>I ran the restore as a separate service. A VPN or SSH drop does not stop it.</li>
-</ul>
-<h2>Result</h2>
-<ul>
-<li>The backup saved the data: Beget cannot return it for more than a week, but the client has its own copy of 2 November.</li>
-<li>5.4 GB of files and the portal database are on the new server. The restore took 34 minutes.</li>
-<li>The domain moved to the new server on the same day.</li>
-<li>The new server, its setup and the restore are code. A repeat move is a few commands.</li>
-</ul>
-<h2>How it looks</h2>
-<p>These are real screenshots from the work. The client name, addresses and IDs are covered in red.</p>
 <figure>
   <img src="/assets/cases/img/portal-restore/backups-verify.webp" width="1600" height="649" loading="lazy" alt="Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November">
   <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>
@@ -103,11 +88,7 @@
 </figure><figure>
   <img src="/assets/cases/img/portal-restore/nic-fix.webp" width="1600" height="569" loading="lazy" alt="Terminal: hardware packet offload is off, the speed is 1000 Mb/s">
   <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>
-</figure><h2>More</h2>
-<ul>
-<li><a href="/assets/cases/en/05-portal-restore.pdf">Case with real screenshots, PDF</a></li>
-</ul>
-<p>I do not publish the client name, server addresses or private data.</p></div>
+</figure></div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -144,10 +125,10 @@
           const body = document.createElement('div');
           dialog.className = 'mermaid-dialog';
           dialog.setAttribute('aria-label', labels.diagram);
-          bar.className = 'mermaid-dialog-bar';
+          bar.className = 'titlebar mermaid-dialog-bar';
           title.textContent = labels.diagram;
           closeButton.type = 'button';
-          closeButton.className = 'mermaid-close';
+          closeButton.className = 'text-action mermaid-close';
           closeButton.textContent = labels.close;
           body.className = 'mermaid-dialog-body';
           body.tabIndex = 0;

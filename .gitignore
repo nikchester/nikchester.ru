@@ -1,5 +1,6 @@
 node_modules/
 dist/
+public/assets/case-fonts/
 .env
 .env.*
 !.env.example
