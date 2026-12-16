@@ -3,67 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Repeatable operations for a 170+ site web platform." />
+    <meta name="description" content="Archived project: automated maintenance for a platform hosting 170 landing pages." />
     <meta name="theme-color" content="#050807" />
     <link rel="canonical" href="https://nikchester.ru/en/cases/web-cluster/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site-theme.css" />
+    <link rel="stylesheet" href="/assets/case-fonts/fonts.css" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="Web Cluster Operations" />
-    <meta property="og:description" content="Repeatable operations for a 170+ site web platform." />
+    <meta property="og:description" content="Archived project: automated maintenance for a platform hosting 170 landing pages." />
     <meta property="og:url" content="https://nikchester.ru/en/cases/web-cluster/" />
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>Web Cluster Operations - Nikita Chaturov</title>
     <style>
-      :root { color: #e6edf3; background: #0b0e13; font-family: Inter, Segoe UI, Arial, sans-serif; --terminal: #05070b; --panel: #131720; --line: #2a3342; --green: #4ade80; --amber: #e3b341; --muted: #9aa4b2; --mono: "JetBrains Mono", Consolas, monospace; }
-      * { box-sizing: border-box; }
-      body { margin: 0; min-width: 320px; background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px), #0b0e13; background-size: 32px 32px; }
-      main { width: min(920px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 40px; }
-      article { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; }
-      header { border-bottom: 1px solid var(--line); padding: clamp(18px, 4vw, 34px); }
-      .prompt, pre, code { font-family: var(--mono); }
-      .prompt { color: var(--green); font-size: .85rem; margin-bottom: 14px; }
-      h1 { font-size: clamp(2rem, 6vw, 4rem); line-height: .95; letter-spacing: -.06em; margin: 0 0 12px; }
-      .summary { color: var(--muted); font-size: 1.05rem; max-width: 70ch; }
-      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin-top: 18px; overflow-wrap: anywhere; }
-      .body { padding: clamp(18px, 4vw, 34px); }
-      h2 { color: var(--green); font-family: var(--mono); font-size: 1rem; margin-top: 28px; }
-      p, li { line-height: 1.55; }
-      pre:not(.mermaid) { background: var(--terminal); border: 1px solid var(--line); color: var(--green); overflow-x: auto; padding: 16px; }
-      pre.mermaid { background: var(--terminal); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
+      .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
+      h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
+      .case-body > :first-child { margin-top: 0; }
+      .case-body > :last-child { margin-bottom: 0; }
+      h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
+      pre, code { font-family: var(--mono); }
+      pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--bg); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
       pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
-      pre.mermaid:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-tools, .mermaid-dialog-bar { align-items: center; background: linear-gradient(90deg, #1c2330, #11161d); border: 1px solid var(--line); display: flex; font-family: var(--mono); font-size: .82rem; gap: 8px; justify-content: space-between; min-height: 34px; padding: 4px 5px 4px 10px; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
+      .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
       .mermaid-tools { margin-top: 18px; }
       .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
-      .mermaid-tools span::before, .mermaid-dialog-bar span::before { color: var(--green); content: "$ "; }
-      .mermaid-tools button, .mermaid-dialog-bar button { background: #1a2230; border: 1px solid var(--line); box-shadow: inset 1px 1px 0 rgba(255,255,255,.06), 2px 2px 0 #000; color: #e6edf3; cursor: pointer; font: inherit; font-weight: 700; min-height: 26px; padding: 3px 10px; }
-      .mermaid-tools button:hover, .mermaid-dialog-bar button:hover { border-color: var(--green); color: var(--green); }
-      .mermaid-tools button:focus-visible, .mermaid-dialog-bar button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); box-shadow: 3px 3px 0 #000; color: #e6edf3; height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); color: var(--text); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
       .mermaid-dialog[open] { display: flex; flex-direction: column; }
       .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
       .mermaid-dialog-bar { border-width: 0 0 1px; }
-      .mermaid-dialog-body { background: var(--terminal); flex: 1; overflow: auto; padding: 16px; }
+      .mermaid-dialog-body { background: var(--bg); flex: 1; overflow: auto; padding: 16px; }
       html:has(.mermaid-dialog[open]) { overflow: hidden; }
-      a { color: #6ea8fe; font-weight: 700; }
-      .back { display: inline-flex; margin-bottom: 12px; text-decoration: none; }
+      .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
       .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
       figure { margin: 18px 0 22px; }
-      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--terminal); }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
       figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      @media (max-width: 600px) {
+        main { --case-top: 14px; }
+      }
+      @media (min-width: 1400px) {
+        .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <a class="back" href="/#work">&lt; Back to portfolio</a>
-      <article>
-        <header>
-          <div class="prompt">EN case :: web-cluster</div>
+      <nav class="case-nav">
+        <a class="text-action back" href="/#work">Back to portfolio</a>
+      </nav>
+      <article class="window">
+        <div class="titlebar"><span>~/cases/web-cluster</span></div>
+        <header class="window-body case-intro">
           <h1>Web Cluster Operations</h1>
-          <p class="summary">Repeatable operations for a 170+ site web platform.</p>
-          <div class="stack">stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage</div>
+          <p class="summary">Archived project: automated maintenance for a platform hosting 170 landing pages.</p>
+          <div class="stack">Stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage</div>
         </header>
-        <div class="body"><pre><code class="language-text">request path
+        <div class="window-body case-body"><p>The platform hosted 170 landing pages. Moving a site meant repeating the same manual steps: configuring the domain, issuing a certificate, and checking permissions and backups.</p>
+<p>I moved repeatable operations into Bash and Ansible. I also turned the recovery process into a standard set of commands and documented how to run them.</p>
+<p>Routine migrations became faster and more predictable. The same steps could be run from code for the next site.</p>
+<pre><code class="language-text">request path
   -&gt; edge routing / reverse proxy
   -&gt; web platform services
   -&gt; database and storage layer
@@ -74,28 +80,7 @@ operations path
   -&gt; SSL / DNS / migration tasks
   -&gt; permissions and cache maintenance
   -&gt; backup checks and recovery runbooks
-</code></pre>
-<h2>Context</h2>
-<p>The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.</p>
-<h2>Constraints</h2>
-<p>The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.</p>
-<h2>Architecture Summary</h2>
-<p>The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.</p>
-<h2>Actions</h2>
-<ul>
-<li>Built Bash and Ansible workflows for provisioning and routine operations.</li>
-<li>Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.</li>
-<li>Standardized recovery and repeatable setup steps through scripts and runbooks.</li>
-</ul>
-<h2>Results</h2>
-<ul>
-<li>Routine operations became faster and more predictable.</li>
-<li>Manual risk decreased through repeatable scripts and playbooks.</li>
-<li>Recovery and redeploy workflows moved toward hours instead of days.</li>
-<li>New sites, domains, and backups became easier to scale through a standard process.</li>
-</ul>
-<h2>Safety Note</h2>
-<p>This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.</p></div>
+</code></pre></div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -132,10 +117,10 @@ operations path
           const body = document.createElement('div');
           dialog.className = 'mermaid-dialog';
           dialog.setAttribute('aria-label', labels.diagram);
-          bar.className = 'mermaid-dialog-bar';
+          bar.className = 'titlebar mermaid-dialog-bar';
           title.textContent = labels.diagram;
           closeButton.type = 'button';
-          closeButton.className = 'mermaid-close';
+          closeButton.className = 'text-action mermaid-close';
           closeButton.textContent = labels.close;
           body.className = 'mermaid-dialog-body';
           body.tabIndex = 0;

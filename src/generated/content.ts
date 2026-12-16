@@ -5,28 +5,39 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Nikita Chaturov",
-      "role": "DevOps Engineer",
-      "ctaLabel": "Write in Telegram",
-      "secondaryLabel": "View GitHub",
-      "html": "<p>I keep infrastructure understandable: servers, automation, monitoring, backups, networking, and incident troubleshooting.</p>\n<p>I like systems that are reproducible, observable, and documented - playbooks instead of manual steps, alerts instead of guessing, runbooks instead of tribal knowledge.</p>"
+      "role": "Infrastructure Engineer",
+      "ctaLabel": "Message me on Telegram",
+      "secondaryLabel": "View case studies",
+      "html": "<p>I build, launch, and maintain services for businesses.</p>\n<p>I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.</p>"
     },
     "proof": {
-      "title": "Reliability signals",
-      "html": "<ul>\n<li><strong>Recovery</strong> workflows measured in hours, not days</li>\n<li><strong>Monitoring</strong> with Prometheus, Grafana, Loki and blackbox checks</li>\n<li><strong>Automation</strong> for backups, SSL, migrations and routine web ops</li>\n<li><strong>Scale</strong> across 170+ websites, 15+ servers and 4 providers</li>\n</ul>"
+      "title": "Project results",
+      "html": "<ul>\n<li><strong>TypeScript and NestJS service.</strong> I built it and launched it for clients. I test updates in a staging environment before release. If the live service fails its post-release check, the system automatically restores the previous version.</li>\n<li><strong>Web product built with Laravel, Java, and Nuxt.</strong> I set up builds and deployments for three services in development and production. I manage server configuration with Ansible and run the services in containers without root privileges.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Freelance infrastructure tasks",
-      "html": "<p>I take scoped freelance work around Linux troubleshooting, monitoring setup, automation scripts, web infrastructure operations, and infrastructure design.</p>"
+      "title": "Services",
+      "html": "<ul>\n<li><strong>Launch or move a website.</strong> I’ll prepare the server and set up backups.</li>\n<li><strong>New product or internal tool.</strong> I’ll design the interface, build the application, and launch it.</li>\n<li><strong>Website or server outage.</strong> I’ll investigate the cause and help restore service.</li>\n<li><strong>Routine maintenance.</strong> I’ll automate recurring tasks and set up outage alerts.</li>\n</ul>"
     },
     "stack": {
       "title": "Stack",
-      "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning honestly:</strong> Kubernetes in a lab environment. Not positioned as deep production K8s experience yet.</p>"
+      "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning:</strong> Kubernetes in a home lab.</p>"
     },
     "contact": {
-      "title": "Contact",
-      "html": "<p>Best way to reach me: Telegram.</p>\n<p>For hiring context, use LinkedIn, GitHub, Fiverr, Upwork, Kwork, or email.</p>"
+      "title": "Other ways to reach me",
+      "html": "<p>Tell me what you need, what outcome you expect, and when you need it. We’ll discuss the scope and cost.</p>"
     },
     "work": [
+      {
+        "slug": "portal-restore",
+        "title": "CRM Restore After a Lost Server",
+        "priority": "primary",
+        "order": 0,
+        "url": "",
+        "caseUrl": "/en/cases/portal-restore/",
+        "redditUrl": "",
+        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Bitrix24",
+        "html": "<p><strong>Problem:</strong> a client&#39;s self-hosted Bitrix24 server became unavailable after a cyberattack on the hosting provider Beget.</p>\n<p><strong>Action:</strong> nightly database and file backups to a separate server with a weekly restore check, a new Yandex Cloud server as code (Terraform, Ansible), and the restore as a separate service.</p>\n<p><strong>Result:</strong> the client has its own copy of the data of 2 November, the portal was restored on the new server in 34 minutes, and the domain moved on the same day.</p>"
+      },
       {
         "slug": "anti-flood-mitigation",
         "title": "Bot Protection for a Paid API",
@@ -39,26 +50,26 @@ export const siteContent = {
         "html": "<p><strong>Problem:</strong> bots were using up the paid daily limit of a receipt-checking service and creating repeated manual response work.</p>\n<p><strong>Action:</strong> added request/IP correlation, captcha, nginx rate limiting, a request queue, fail2ban escalation, and nftables subnet containment with interval sets, in-kernel meter checks, and dynamic sets with timeouts.</p>\n<p><strong>Result:</strong> abuse stopped, manual blocking decreased, and incident diagnostics became clearer.</p>"
       },
       {
-        "slug": "hestiacp-automation",
-        "title": "Bulk Web Infrastructure Automation",
+        "slug": "call-reporter",
+        "title": "Call Reporter — local transcription and meeting reports",
         "priority": "primary",
         "order": 2,
-        "url": "https://github.com/nikchester/HestiaCP_scripts",
-        "caseUrl": "/en/cases/web-cluster/",
+        "url": "https://github.com/nikchester/call-reporter",
+        "caseUrl": "/en/cases/call-reporter/",
         "redditUrl": "",
-        "stack": "Bash, HestiaCP, WordPress, WP-CLI, SSL, DNS, Yandex Object Storage",
-        "html": "<p><strong>Problem:</strong> operating 170+ hosted websites creates repetitive manual work and recovery risk.</p>\n<p><strong>Action:</strong> built repeatable Bash and Ansible workflows for provisioning, SSL, redirects, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backups.</p>\n<p><strong>Result:</strong> routine operations became faster and more predictable, recovery moved toward hours instead of days, and scaling new sites became safer.</p>"
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p><strong>Problem:</strong> capturing decisions and action items after a meeting can mean replaying the recording.</p>\n<p><strong>Action:</strong> built a Python command-line tool. FFmpeg extracts the audio, Whisper transcribes it locally, and Claude writes a Markdown report.</p>\n<p><strong>Result:</strong> the tool saves both the report and the transcript. You can generate another report from the saved transcript without transcribing the recording again.</p>"
       },
       {
-        "slug": "portal-restore",
-        "title": "CRM Restore After a Lost Server",
+        "slug": "sp-week-planner",
+        "title": "Week Planner — a Super Productivity plugin",
         "priority": "primary",
         "order": 3,
-        "url": "",
-        "caseUrl": "/en/cases/portal-restore/",
+        "url": "https://github.com/nikchester/sp-week-planner",
+        "caseUrl": "/en/cases/sp-week-planner/",
         "redditUrl": "",
-        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Bitrix24",
-        "html": "<p><strong>Problem:</strong> the hosting provider Beget lost a client&#39;s self-hosted Bitrix24 server and said nothing about the data for more than a week.</p>\n<p><strong>Action:</strong> nightly database and file backups to a separate server with a weekly restore check, a new Yandex Cloud server as code (Terraform, Ansible), and the restore as a separate service.</p>\n<p><strong>Result:</strong> the client has its own copy of the data of 2 November, the portal was restored on the new server in 34 minutes, and the domain moved on the same day.</p>"
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p><strong>Problem:</strong> when planning a week, it helps to see both the total workload and the hours assigned to each category.</p>\n<p><strong>Action:</strong> built a plugin that syncs the plan, sets hour limits per category, and provides a kanban board for the current week.</p>\n<p><strong>Result:</strong> users can assign tasks to weeks, see when they exceed a limit, and track work on the board. I covered the core logic with tests.</p>"
       },
       {
         "slug": "paperclip-agent-team",
@@ -105,6 +116,17 @@ export const siteContent = {
         "html": "<p><strong>Problem:</strong> relevant freelance leads can be missed when Kwork email notifications stay buried in Gmail.</p>\n<p><strong>Action:</strong> built a Google Apps Script workflow that reads labeled Gmail messages, parses Kwork order cards, filters by budget and keywords, sends Telegram digests, marks processed messages, and retries Telegram <code>429</code> rate limits.</p>\n<p><strong>Result:</strong> matching leads are delivered to Telegram with enough context for quick triage, while processed emails are tracked safely by Gmail labels.</p>"
       },
       {
+        "slug": "hh-applicant-tool-gui",
+        "title": "HH Auto-Apply (hh-applicant-tool-gui)",
+        "priority": "supporting",
+        "order": 50,
+        "url": "https://github.com/nikchester/hh-applicant-tool-gui",
+        "caseUrl": "/en/cases/hh-applicant-tool-gui/",
+        "redditUrl": "",
+        "stack": "Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-compatible API",
+        "html": "<p><strong>Problem:</strong> applying on hh.ru by hand is slow, and fully automatic replies are risky.</p>\n<p><strong>Action:</strong> built a Windows GUI fork of hh-applicant-tool: an AI writes the cover letter, by default a human confirms every letter, and a one-file installer ships with signed auto-update.</p>\n<p><strong>Result:</strong> a released Windows app with a first-run wizard, free AI providers and tag-driven CI releases.</p>"
+      },
+      {
         "slug": "i3-dotfiles",
         "title": "Linux Desktop / Dotfiles",
         "priority": "supporting",
@@ -114,17 +136,6 @@ export const siteContent = {
         "redditUrl": "",
         "stack": "i3, X11, GNU Stow, Shell, tmux, rofi, polybar, systemd user services",
         "html": "<p><strong>Problem:</strong> a daily Linux workspace should be reproducible instead of living only in local configs.</p>\n<p><strong>Action:</strong> organized an i3/X11 desktop environment with Stow-compatible configs and helper scripts.</p>\n<p><strong>Result:</strong> desktop tooling, terminal workflow, scripts, and user services can be restored and reviewed from git.</p>"
-      },
-      {
-        "slug": "linux-troubleshooting",
-        "title": "Linux Troubleshooting Runbook",
-        "priority": "supporting",
-        "order": 50,
-        "url": "https://github.com/nikchester/pi-linux-troubleshooting",
-        "caseUrl": "",
-        "redditUrl": "",
-        "stack": "Linux, incident response, systemd, networking, DNS, storage, SRE references",
-        "html": "<p><strong>Problem:</strong> incident response gets worse when diagnostics start with risky actions.</p>\n<p><strong>Action:</strong> wrote a structured safety-first troubleshooting skill/runbook for Linux server issues.</p>\n<p><strong>Result:</strong> triage starts with read-only checks and moves toward fixes only after the cause is clearer.</p>"
       },
       {
         "slug": "portfolio-delivery-pipeline",
@@ -142,10 +153,26 @@ export const siteContent = {
       {
         "slug": "bot-protection",
         "title": "Bot protection and a night hosting outage",
-        "summary": "Bots ate the paid daily limit of receipt checks. I closed the service to bots, described the server as code and added monitoring that caught a night hosting outage.",
+        "summary": "I restored access to receipt checks for customers. Later, monitoring caught an overnight outage at the hosting provider.",
         "relatedWorkSlug": "anti-flood-mitigation",
-        "stack": "Docker, Ansible, nginx, fail2ban, nftables, captcha, request queue, Prometheus, Grafana",
-        "html": "<pre><code class=\"language-text\">users and bots\n  -&gt; captcha, limits, queue\n  -&gt; nginx and fail2ban\n  -&gt; nftables\n  -&gt; app in a closed Docker network\n  -&gt; daily limit used by real people only\n</code></pre>\n<h2>Problem</h2>\n<p>The service checks receipts through an external provider. The provider gives a fixed number of checks per day.</p>\n<p>From December 2025, bots used up this limit. Real users got errors until the next day. The server was set up by hand, and there was no test copy.</p>\n<h2>What I did</h2>\n<ul>\n<li>Recorded each request with its source. This showed how the bots worked.</li>\n<li>Added a captcha, a per-user request limit and a queue. They stop bots before the paid check.</li>\n<li>Added automatic blocks for sources that send too many requests.</li>\n<li>Packed the service in Docker. Only the website is open; the database and internal parts are in a closed network.</li>\n<li>Described the server with Ansible roles and in March 2026 built a test environment.</li>\n<li>In February 2026 connected the service to Prometheus and Grafana: an alert when the site is down for more than 5 minutes.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>The bot attacks on the paid limit stopped.</li>\n<li>Real users can check receipts again.</li>\n<li>The server and a test copy can be built from code.</li>\n</ul>\n<h2>Night outage, 2 November 2026</h2>\n<ul>\n<li>02:41 Moscow time the site stopped answering. Short drops of 1-2 minutes came first; they did not trigger an alert.</li>\n<li>02:46 a critical alert reached the team chat.</li>\n<li>09:36-10:00 I checked DNS from three public services, the domain payment, and the server directly from five points in four countries.</li>\n<li>Cause: a full outage at the hosting provider, both its DNS and its servers. Our setup had no error.</li>\n<li>I found a hidden risk: domain, DNS and server at one provider. My plan: move DNS, backups and a reserve server to other providers.</li>\n</ul>\n<h2>More</h2>\n<ul>\n<li><a href=\"/assets/cases/en/01-bot-protection.pdf\">Bot protection case, PDF</a></li>\n<li><a href=\"/assets/cases/en/04-night-outage.pdf\">Night outage case, PDF</a></li>\n</ul>\n<p>I do not publish exact rules, thresholds, addresses or logs.</p>"
+        "stack": "Docker, Ansible, nginx, fail2ban, nftables, Prometheus, Grafana",
+        "html": "<p>The receipt checker bought a fixed number of daily checks from an external provider. Bots used them up, leaving customers with errors until the next day.</p>\n<p>I reviewed the request logs and put a CAPTCHA, rate limits, and a queue in front of the paid check. Customers could check receipts again. I moved the server configuration into Ansible so I could build a test environment from the same code.</p>\n<h2>Overnight outage on 2 November 2026</h2>\n<p>At 02:41 Moscow time, the site stopped responding. Five minutes later, monitoring alerted the team. I checked the domain and tested access from several countries. Both the hosting provider&#39;s DNS and servers were down.</p>\n<p>The domain, DNS, and server depended on one provider. After investigating, I proposed moving DNS, backups, and a standby server to independent providers.</p>"
+      },
+      {
+        "slug": "call-reporter",
+        "title": "Call Reporter — local transcription and meeting reports",
+        "summary": "I built a Python tool that turns a meeting recording into a timestamped transcript and a Markdown report.",
+        "relatedWorkSlug": "call-reporter",
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p>I wrote Call Reporter in Python to pull decisions and tasks out of meeting recordings. FFmpeg extracts the audio, and Whisper transcribes it locally and saves a timestamped transcript.</p>\n<p>Claude receives the transcript and writes a Markdown report with decisions, tasks, open questions, and any deadlines mentioned. The original recording stays on the computer.</p>\n<p>To regenerate the report, the tool reuses the saved transcript. It does not transcribe the audio again.</p>\n<p><a href=\"https://github.com/nikchester/call-reporter\">Call Reporter source code on GitHub</a></p>"
+      },
+      {
+        "slug": "hh-applicant-tool-gui",
+        "title": "HH Auto-Apply, a Windows app for job applications",
+        "summary": "A Windows GUI fork of hh-applicant-tool. An AI writes the cover letter, and by default a person reads and confirms every one before it is sent.",
+        "relatedWorkSlug": "hh-applicant-tool-gui",
+        "stack": "Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-compatible API, ChatMock, Windows",
+        "html": "<pre><code class=\"language-text\">search on hh.ru\n  -&gt; AI writes the letter\n  -&gt; person reads: send, skip, rewrite or edit\n  -&gt; application sent\n  -&gt; captcha is typed by the person\n</code></pre>\n<h2>Problem</h2>\n<p>Applying on hh.ru by hand is slow. Fully automatic replies are risky: HH can block an account for automation, and an unread AI letter can go to an employer.</p>\n<h2>Original and fork</h2>\n<p>The project started on 17.10.2026 as a fork of the console tool <a href=\"https://github.com/s3rgeym/hh-applicant-tool\">s3rgeym/hh-applicant-tool</a>. Vacancy search, the HH API and sending applications were already in the original and remain its author&#39;s work, so the app was not written from scratch. The fork adds the interface, an installer, auto-update and safety rules: the person types the captcha, and nothing is written to the HH blacklist.</p>\n<h2>What I did</h2>\n<ul>\n<li>Built a Windows window &quot;HH Auto-Apply&quot;: setup, resume and search, applications.</li>\n<li>Every letter is shown with its vacancy and the model that wrote it. The person sends it, skips it, asks the AI to rewrite it or edits it.</li>\n<li>Auto-apply without review is a separate collapsed mode: a limit of successful applications, a pause and a separate warning confirmation.</li>\n<li>The captcha is typed by the person in a separate window. The app does not solve or bypass it.</li>\n<li>A first-run wizard in three steps: HH login, AI provider, resume and search.</li>\n<li>AI providers: ChatGPT through a local gateway, any OpenAI-compatible API, or a local model. With free API keys the app picks and switches models itself.</li>\n<li>Keys are stored in Windows Credential Manager, not in files or logs.</li>\n<li>One installer with Python included. Releases are built by CI from a version tag, with a CHANGELOG section. Auto-update checks the release signature.</li>\n<li>Beta versions go out as pre-releases through an opt-in update channel.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>A released Windows app: the latest stable version is 0.6.1, the 0.7.0 beta is in testing.</li>\n<li>Process: tasks in GitHub issues, a branch from <code>dev</code>, a pull request and review by another agent.</li>\n<li>CI on GitHub Actions (<code>windows-latest</code>) runs offline tests. Live search and applications on a real HH profile are checked by hand.</li>\n</ul>\n<h2>How it looks</h2>\n<p>The screenshots are taken on a throwaway profile with a made-up vacancy and resume. The interface is in Russian.</p>\n<figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/main.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"Main window: resume and search block, applications block, start hints\">\n  <figcaption>Main window: resume and search on the left, applications below, preview first.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/review.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"Letter review: vacancy, AI letter, send, skip and rewrite buttons\">\n  <figcaption>Letter review: the vacancy, the letter and the model. Send, skip, rewrite or edit.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/wizard.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"First-run wizard, step 2 of 3: AI provider\">\n  <figcaption>First-run wizard, step \"AI provider\".</figcaption>\n</figure><h2>More</h2>\n<ul>\n<li><a href=\"https://github.com/nikchester/hh-applicant-tool-gui\">Repository on GitHub: nikchester/hh-applicant-tool-gui</a></li>\n<li><a href=\"https://github.com/nikchester/hh-applicant-tool-gui/releases/latest\">Latest release</a></li>\n<li><a href=\"https://github.com/s3rgeym/hh-applicant-tool\">Original: s3rgeym/hh-applicant-tool</a></li>\n</ul>"
       },
       {
         "slug": "minecraft-server",
@@ -153,7 +180,7 @@ export const siteContent = {
         "summary": "Production-like infrastructure for a private Minecraft server.",
         "relatedWorkSlug": "minecraft-server",
         "stack": "Debian, Paper, Ansible, GitHub Actions, restic, rclone, Google Drive, Telegram, Healthchecks.io, AuthMeReloaded, CoreProtect",
-        "html": "<pre class=\"mermaid\">flowchart LR\n    subgraph CICD [CI/CD]\n        GHA[GitHub Actions] --> ANS[Ansible]\n    end\n\n    ANS --> VPS[Debian VPS]\n\n    subgraph Runtime\n        VPS --> SVC[systemd minecraft.service]\n        SVC --> PAPER[Paper server]\n        PAPER --> AUTH[AuthMeReloaded]\n        PAPER --> CP[CoreProtect]\n    end\n\n    subgraph Network\n        VPS --> FW[Firewall - SSH and game port only]\n        FW --> RCON[RCON - localhost only]\n    end\n\n    subgraph Monitoring\n        VPS --> TG[Telegram alerts]\n        VPS --> HC[Healthchecks.io]\n    end\n\n    subgraph \"Backup and recovery\"\n        GHA --> GATE[Pre-deploy backup gate]\n        GATE --> RESTIC[restic snapshot]\n        RESTIC --> RCLONE[rclone]\n        RCLONE --> GDRIVE[Google Drive]\n    end</pre><h2>Context</h2>\n<p>A private Minecraft server for friends still needed real operational discipline: safe deploys, backups that actually restore, and alerts when something breaks, without infrastructure the project didn&#39;t need.</p>\n<h2>Constraints</h2>\n<p>No Docker or Kubernetes, no public RCON, and no secrets, worlds, or backups in Git. A failed pre-deploy backup blocks the deploy. Player identities, whitelist contents, the VPS address, and exact file paths are not part of the public case.</p>\n<h2>Architecture Summary</h2>\n<p>A single Debian VPS runs Paper as a native systemd service, with AuthMeReloaded for login and CoreProtect for rollback logging. Ansible provisions the host; GitHub Actions validates and deploys. Backups run through restic and rclone to Google Drive, with Telegram and Healthchecks.io covering monitoring and alerting.</p>\n<h2>Actions</h2>\n<ul>\n<li>Built Ansible playbooks that provision the VPS and configure the Paper service end to end.</li>\n<li>Built a GitHub Actions pipeline that validates, provisions, and deploys, gated on a successful pre-deploy backup.</li>\n<li>Set up restic and rclone backups, now to Google Drive, and exercised a full restore against a real snapshot.</li>\n<li>Added Telegram and Healthchecks.io alerting, including a direct alert on backup failure.</li>\n<li>Added release management that prunes old releases while protecting the current and previous release.</li>\n</ul>\n<h2>Results</h2>\n<ul>\n<li>The full pipeline, provision, deploy, backup, and verify, runs end to end without manual steps.</li>\n<li>A real restore was tested and confirmed to preserve player accounts and the whitelist.</li>\n<li>Failures reach a person directly instead of failing silently.</li>\n<li>Deploys cannot proceed on a failed backup, removing a class of data-loss risk.</li>\n</ul>\n<h2>More</h2>\n<ul>\n<li><a href=\"https://github.com/nikchester/minecraft-server\">Repository on GitHub: nikchester/minecraft-server</a></li>\n</ul>\n<h2>Safety Note</h2>\n<p>This case intentionally omits the VPS address, player identities and whitelist contents, secret names and values, and exact file paths.</p>"
+        "html": "<p>I set up a Minecraft server for friends. Before each update, the question was whether we could get the world back if something went wrong.</p>\n<p>Ansible configures the server. GitHub Actions deploys an update only after a successful backup. If the backup fails, the deployment stops and Telegram sends an alert.</p>\n<p>I restored the server from a real backup and confirmed that player accounts and the access list were intact. The whole process from provisioning to deployment runs without manual steps.</p>\n<pre class=\"mermaid\">flowchart LR\n    subgraph CICD [CI/CD]\n        GHA[GitHub Actions] --> ANS[Ansible]\n    end\n\n    ANS --> VPS[Debian VPS]\n\n    subgraph Runtime\n        VPS --> SVC[systemd minecraft.service]\n        SVC --> PAPER[Paper server]\n        PAPER --> AUTH[AuthMeReloaded]\n        PAPER --> CP[CoreProtect]\n    end\n\n    subgraph Network\n        VPS --> FW[Firewall - SSH and game port only]\n        FW --> RCON[RCON - localhost only]\n    end\n\n    subgraph Monitoring\n        VPS --> TG[Telegram alerts]\n        VPS --> HC[Healthchecks.io]\n    end\n\n    subgraph \"Backup and recovery\"\n        GHA --> GATE[Pre-deploy backup gate]\n        GATE --> RESTIC[restic snapshot]\n        RESTIC --> RCLONE[rclone]\n        RCLONE --> GDRIVE[Google Drive]\n    end</pre><p><a href=\"https://github.com/nikchester/minecraft-server\">Repository on GitHub: nikchester/minecraft-server</a></p>"
       },
       {
         "slug": "paperclip-agent-team",
@@ -161,23 +188,31 @@ export const siteContent = {
         "summary": "Six agents in Paperclip coordinate work, verify changes, and prepare releases. The owner sets priorities and makes decisions on risky production changes.",
         "relatedWorkSlug": "paperclip-agent-team",
         "stack": "Paperclip, GitHub, GitHub Actions, GitHub CLI, Excalidraw",
-        "html": "<h2>The problem</h2>\n<p>The team could prepare changes, but often waited for the owner to review them, run checks, or merge them. I assigned those responsibilities to distinct agents and defined when the team needs a human decision.</p>\n<h2>Team architecture</h2>\n<p>Paperclip records tasks, agent runs, and decision requests. The Manager assigns work and resolves blockers. The Architect clarifies requirements. The Developer and Engineer implement application and infrastructure changes. QA checks acceptance criteria. The Reviewer examines the diff and publishes a decision in GitHub.</p>\n<p>The team can read private repositories. The Reviewer publishes reviews under a separate GitHub identity so the pull request author and reviewer have distinct identities.</p>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/architecture-en.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/architecture-en.webp\" width=\"2320\" height=\"2525\" loading=\"lazy\" alt=\"Paperclip architecture: the owner, the orchestrator, six agent roles, and separate GitHub access paths\">\n  </a>\n  <figcaption>Team architecture. Select the diagram to open it at full size.</figcaption>\n</figure><h2>From task to release</h2>\n<ol>\n<li>The assignee opens a pull request and runs checks. QA checks requirements, and the Reviewer reviews the change and records approval for a specific commit.</li>\n<li>If a check fails, the assignee fixes the issue. Merging to the main branch requires passing CI checks and approval from the Reviewer.</li>\n<li>Before deployment, the Manager assesses risk and checks the rollback plan. If merging triggers deployment automatically, the team makes the risk decision before merging.</li>\n<li>The team handles routine releases. For a risky change, the owner receives one request with the proposed change, the risk, the rollback plan, and the pull request link.</li>\n</ol>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/pipeline-en.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/pipeline-en.webp\" width=\"2320\" height=\"2511\" loading=\"lazy\" alt=\"Paperclip delivery pipeline: task, pull request, QA, CI, review, fixes, merge, and deployment with a separate decision for risk\">\n  </a>\n  <figcaption>Delivery pipeline from task to deployment. Select the diagram to open it at full size.</figcaption>\n</figure><h2>What I verified</h2>\n<p>On a pilot infrastructure pull request, the Reviewer examined the change and published formal approval. GitHub recorded it under the separate identity on the same commit the Reviewer examined.</p>"
+        "html": "<p>The agents could prepare changes, but work stalled until I ran checks or merged the code. I assigned six agents distinct responsibilities in Paperclip, including implementation, acceptance testing, and code review.</p>\n<p>The team ships routine updates after tests and code review. For a risky change, I get one request explaining what changes, what could go wrong, and how to roll back.</p>\n<p>On a pilot infrastructure change, the reviewer published an approval from a separate GitHub account. GitHub recorded it against the exact commit that was reviewed.</p>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/architecture-en.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/architecture-en.webp\" width=\"2320\" height=\"2525\" loading=\"lazy\" alt=\"Paperclip architecture: the owner, the orchestrator, six agent roles, and separate GitHub access paths\">\n  </a>\n  <figcaption>Team architecture. Select the diagram to open it at full size.</figcaption>\n</figure><figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/pipeline-en.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/pipeline-en.webp\" width=\"2320\" height=\"2511\" loading=\"lazy\" alt=\"Paperclip delivery pipeline: task, pull request, QA, CI, review, fixes, merge, and deployment with a separate decision for risk\">\n  </a>\n  <figcaption>Delivery pipeline from task to deployment. Select the diagram to open it at full size.</figcaption>\n</figure>"
       },
       {
         "slug": "portal-restore",
-        "title": "The hosting lost the CRM server. I restored the portal from a backup.",
-        "summary": "A client's Bitrix24 server was lost at the hosting provider Beget. Nightly backups with a restore check, a new Yandex Cloud server as code, and a portal restore in 34 minutes.",
+        "title": "Restored a CRM after a cyberattack on Beget",
+        "summary": "The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes.",
         "relatedWorkSlug": "portal-restore",
         "stack": "restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox",
-        "html": "<pre><code class=\"language-text\">client server at Beget\n  -&gt; nightly backup of database and files (pull, 01:00)\n  -&gt; backup server outside Beget, restic\n  -&gt; weekly restore check\n  -&gt; new server in Yandex Cloud (Terraform, Ansible)\n  -&gt; restored portal\n</code></pre>\n<h2>Problem</h2>\n<p>The client kept a self-hosted Bitrix24 server at the hosting provider Beget. The full portal worked on this server: CRM, chats with customers, tasks and business processes.</p>\n<p>On 2 November 2026 Beget had a large outage. On 3 November the nightly backup could not connect to the client server. For more than a week Beget says nothing about the data on this server. Most likely, the data is lost.</p>\n<h2>What I did</h2>\n<ul>\n<li>In September 2026 I built a backup system. Every night it pulls the portal database and files to a separate server outside Beget. The client server cannot delete its own backups.</li>\n<li>Once a week the system checks the backup by itself: it loads the database into a temporary MySQL and counts the tables. On 8 November the check confirmed: the backup of 2 November can be restored, the database has 1768 tables.</li>\n<li>On 9 November I wrote the new server as Terraform code and created it in Yandex Cloud in 41 seconds. I raised the cloud quotas in advance.</li>\n<li>I wrote the Bitrix server setup as Ansible code. I found and went around a bug of the official installer on the cloud image.</li>\n<li>During the copy, the network card of the office backup server failed. From a console photo I found the cause and made the fix permanent.</li>\n<li>I ran the restore as a separate service. A VPN or SSH drop does not stop it.</li>\n</ul>\n<h2>Result</h2>\n<ul>\n<li>The backup saved the data: Beget cannot return it for more than a week, but the client has its own copy of 2 November.</li>\n<li>5.4 GB of files and the portal database are on the new server. The restore took 34 minutes.</li>\n<li>The domain moved to the new server on the same day.</li>\n<li>The new server, its setup and the restore are code. A repeat move is a few commands.</li>\n</ul>\n<h2>How it looks</h2>\n<p>These are real screenshots from the work. The client name, addresses and IDs are covered in red.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November\">\n  <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Yandex Cloud console: the new server with the label managed-by terraform\">\n  <figcaption>Yandex Cloud: the new server is created by Terraform, see the label managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Console photo of the office server: Detected Hardware Unit Hang errors\">\n  <figcaption>Console photo of the office backup server: the network card hangs under load (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Terminal: hardware packet offload is off, the speed is 1000 Mb/s\">\n  <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>\n</figure><h2>More</h2>\n<ul>\n<li><a href=\"/assets/cases/en/05-portal-restore.pdf\">Case with real screenshots, PDF</a></li>\n</ul>\n<p>I do not publish the client name, server addresses or private data.</p>"
+        "html": "<p>After a cyberattack on Beget, the client&#39;s server went offline. It held the entire Bitrix24 portal: deals, customer messages, and tasks. The 2 November backup was on a separate server, and a restore check confirmed the database could be recovered.</p>\n<p>I provisioned a new Yandex Cloud server with Terraform and configured it with Ansible. During the transfer, the backup server&#39;s network card failed. I diagnosed the fault from a console photo and restored the connection.</p>\n<p>Restoring the database and 5.4 GB of files took 34 minutes. We moved the domain to the new server the same day.</p>\n<pre><code class=\"language-text\">client server at Beget\n  -&gt; nightly backup of database and files (pull, 01:00)\n  -&gt; backup server outside Beget, restic\n  -&gt; weekly restore check\n  -&gt; new server in Yandex Cloud (Terraform, Ansible)\n  -&gt; restored portal\n</code></pre>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November\">\n  <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Yandex Cloud console: the new server with the label managed-by terraform\">\n  <figcaption>Yandex Cloud: the new server is created by Terraform, see the label managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Console photo of the office server: Detected Hardware Unit Hang errors\">\n  <figcaption>Console photo of the office backup server: the network card hangs under load (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Terminal: hardware packet offload is off, the speed is 1000 Mb/s\">\n  <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>\n</figure>"
+      },
+      {
+        "slug": "sp-week-planner",
+        "title": "Week Planner — a Super Productivity plugin",
+        "summary": "I built a plugin to assign tasks to weeks, compare workload with hour limits, and track progress on a kanban board.",
+        "relatedWorkSlug": "sp-week-planner",
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p>A task list tells me what needs doing. I built Week Planner for Super Productivity to see how much of that work fits into a week.</p>\n<p>I assign tasks to a week and see when the estimated hours exceed a category&#39;s limit.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/en-week-dark.webp\" alt=\"Weekly plan with task categories, estimates, and time limits\" width=\"1400\" height=\"815\">\n  <figcaption>In this example, university tasks add up to 9 hours against an 8-hour limit. The plugin flags the overrun in the weekly plan.</figcaption>\n</figure><p>I track the current week&#39;s tasks on a kanban board. Moving a card to Done also completes the task in Super Productivity.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/en-kanban.webp\" alt=\"Kanban board with To do, In progress, and Done columns\" width=\"1400\" height=\"552\" loading=\"lazy\">\n  <figcaption>The same demo tasks on the kanban board.</figcaption>\n</figure><p>The plan syncs across devices. Tests cover the main task operations.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Week Planner source code on GitHub</a></p>"
       },
       {
         "slug": "web-cluster",
         "title": "Web Cluster Operations",
-        "summary": "Repeatable operations for a 170+ site web platform.",
+        "summary": "Archived project: automated maintenance for a platform hosting 170 landing pages.",
         "relatedWorkSlug": "hestiacp-automation",
         "stack": "Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage",
-        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Context</h2>\n<p>The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.</p>\n<h2>Constraints</h2>\n<p>The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.</p>\n<h2>Architecture Summary</h2>\n<p>The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.</p>\n<h2>Actions</h2>\n<ul>\n<li>Built Bash and Ansible workflows for provisioning and routine operations.</li>\n<li>Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.</li>\n<li>Standardized recovery and repeatable setup steps through scripts and runbooks.</li>\n</ul>\n<h2>Results</h2>\n<ul>\n<li>Routine operations became faster and more predictable.</li>\n<li>Manual risk decreased through repeatable scripts and playbooks.</li>\n<li>Recovery and redeploy workflows moved toward hours instead of days.</li>\n<li>New sites, domains, and backups became easier to scale through a standard process.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.</p>"
+        "html": "<p>The platform hosted 170 landing pages. Moving a site meant repeating the same manual steps: configuring the domain, issuing a certificate, and checking permissions and backups.</p>\n<p>I moved repeatable operations into Bash and Ansible. I also turned the recovery process into a standard set of commands and documented how to run them.</p>\n<p>Routine migrations became faster and more predictable. The same steps could be run from code for the next site.</p>\n<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>"
       }
     ]
   },
@@ -185,28 +220,39 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Никита Чатуров",
-      "role": "DevOps-инженер",
+      "role": "Инженер по инфраструктуре",
       "ctaLabel": "Написать в Telegram",
-      "secondaryLabel": "Открыть GitHub",
-      "html": "<p>Держу инфраструктуру понятной: серверы, автоматизацию, мониторинг, бэкапы, сети и разбор инцидентов.</p>\n<p>Люблю системы, которые можно повторить, наблюдать и передать другому человеку: плейбуки вместо ручных шагов, алерты вместо догадок, runbook вместо знаний в голове.</p>"
+      "secondaryLabel": "Посмотреть кейсы",
+      "html": "<p>Разрабатываю, запускаю и сопровождаю сервисы для бизнеса.</p>\n<p>Настраиваю серверы и мониторинг. Автоматизирую обновления: если новая версия не проходит проверку, система возвращает предыдущую. Проверяю, что сервис можно восстановить из резервной копии.</p>"
     },
     "proof": {
-      "title": "Сигналы надежности",
-      "html": "<ul>\n<li><strong>Восстановление</strong>: часы вместо дней для rebuild/redeploy-процессов</li>\n<li><strong>Мониторинг</strong>: Prometheus, Grafana, Loki и blackbox-проверки</li>\n<li><strong>Автоматизация</strong>: бэкапы, SSL, миграции и routine web ops</li>\n<li><strong>Масштаб</strong>: 170+ сайтов, 15+ серверов и 4 провайдера</li>\n</ul>"
+      "title": "Результаты работы",
+      "html": "<ul>\n<li><strong>Сервис на TypeScript и NestJS.</strong> Разработал его и запустил у клиентов. Перед выпуском проверяю обновления на отдельном стенде. Если рабочая версия не проходит проверку после обновления, система автоматически возвращает предыдущую.</li>\n<li><strong>Веб-продукт на Laravel, Java и Nuxt.</strong> Настроил сборку и выпуск трёх сервисов в среде разработки и на рабочих серверах. Настройки серверов описал в Ansible, а сервисы запускаю в контейнерах без прав администратора.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Фриланс-задачи по инфраструктуре",
-      "html": "<p>Беру фриланс-задачи с понятным объёмом работ по обслуживанию, администрированию и проектированию инфраструктуры: Linux troubleshooting, мониторинг, скрипты автоматизации и web-операции.</p>"
+      "title": "Услуги",
+      "html": "<ul>\n<li><strong>Запуск или перенос сайта.</strong> Подготовлю сервер и настрою резервное копирование.</li>\n<li><strong>Новый продукт или внутренняя система.</strong> Спроектирую интерфейс, разработаю и запущу приложение.</li>\n<li><strong>Сбой на сайте или сервере.</strong> Найду причину и помогу восстановить работу.</li>\n<li><strong>Регулярное обслуживание.</strong> Автоматизирую повторяющиеся операции и настрою уведомления о сбоях.</li>\n</ul>"
     },
     "stack": {
       "title": "Стек",
-      "html": "<p><strong>Сильный production-опыт:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, бэкапы, troubleshooting.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Честно добираю:</strong> Kubernetes в домашней лаборатории. Пока не продаю это как глубокий production K8s.</p>"
+      "html": "<p><strong>Основной опыт на рабочих системах:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE. Настраиваю резервное копирование и разбираю сбои.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Изучаю:</strong> Kubernetes в домашней лаборатории.</p>"
     },
     "contact": {
-      "title": "Контакты",
-      "html": "<p>Самый быстрый способ связи - Telegram.</p>\n<p>Для найма и технического контекста есть LinkedIn, GitHub, Fiverr, Upwork, Kwork и email.</p>"
+      "title": "Другие способы связи",
+      "html": "<p>Опишите задачу, ожидаемый результат и желаемый срок. Обсудим объём работ и стоимость.</p>"
     },
     "work": [
+      {
+        "slug": "portal-restore",
+        "title": "Восстановление CRM после потери сервера",
+        "priority": "primary",
+        "order": 0,
+        "url": "",
+        "caseUrl": "/ru/cases/portal-restore/",
+        "redditUrl": "",
+        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Битрикс24",
+        "html": "<p><strong>Проблема:</strong> после кибератаки на хостинг Beget сервер клиента с Битрикс24 стал недоступен.</p>\n<p><strong>Действие:</strong> настроил ночное копирование базы и файлов на отдельный сервер и еженедельную проверку копий. После сбоя развернул новый сервер в Yandex Cloud и восстановил портал.</p>\n<p><strong>Результат:</strong> у клиента своя копия данных на 2 ноября, портал восстановлен на новом сервере за 34 минуты, домен переключён в тот же день.</p>"
+      },
       {
         "slug": "anti-flood-mitigation",
         "title": "Защита сервиса от ботов",
@@ -215,34 +261,34 @@ export const siteContent = {
         "url": "",
         "caseUrl": "/ru/cases/bot-protection/",
         "redditUrl": "",
-        "stack": "nginx, fail2ban, nftables, captcha, request queue, диагностика инцидентов",
-        "html": "<p><strong>Проблема:</strong> боты съедали платный дневной лимит проверок в сервисе проверки чеков и требовало повторяющихся ручных действий.</p>\n<p><strong>Действие:</strong> добавил корреляцию запросов и IP, captcha, nginx rate limiting, очередь запросов, эскалацию fail2ban и сдерживание подсетей через nftables: interval sets, in-kernel meter и dynamic sets с timeout.</p>\n<p><strong>Результат:</strong> злоупотребления прекратились, ручной блокировки стало меньше, диагностика инцидентов стала понятнее.</p>"
+        "stack": "nginx, fail2ban, nftables, капча, очередь запросов, диагностика инцидентов",
+        "html": "<p><strong>Проблема:</strong> боты исчерпывали платный дневной лимит проверок чеков. Их приходилось блокировать вручную.</p>\n<p><strong>Действие:</strong> связал запросы с IP-адресами и добавил капчу, ограничение частоты запросов и очередь. Настроил автоматические блокировки через fail2ban и nftables.</p>\n<p><strong>Результат:</strong> злоупотребления прекратились, ручной блокировки стало меньше, диагностика инцидентов стала понятнее.</p>"
       },
       {
-        "slug": "hestiacp-automation",
-        "title": "Bulk Web Infrastructure Automation",
+        "slug": "call-reporter",
+        "title": "Call Reporter — локальная расшифровка и отчёты по встречам",
         "priority": "primary",
         "order": 2,
-        "url": "https://github.com/nikchester/HestiaCP_scripts",
-        "caseUrl": "/ru/cases/web-cluster/",
+        "url": "https://github.com/nikchester/call-reporter",
+        "caseUrl": "/ru/cases/call-reporter/",
         "redditUrl": "",
-        "stack": "Bash, HestiaCP, WordPress, WP-CLI, SSL, DNS, Yandex Object Storage",
-        "html": "<p><strong>Проблема:</strong> сопровождение 170+ сайтов быстро превращается в ручную рутину и риск при восстановлении.</p>\n<p><strong>Действие:</strong> собрал повторяемые Bash и Ansible workflows для подготовки, SSL, редиректов, миграций, прав, cache/plugin maintenance, смены PHP backend и бэкапов.</p>\n<p><strong>Результат:</strong> типовые операции стали быстрее и предсказуемее, восстановление приблизилось к часам вместо дней, а подключение новых сайтов стало безопаснее.</p>"
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p><strong>Проблема:</strong> чтобы собрать решения и задачи после встречи, приходится пересматривать запись.</p>\n<p><strong>Действие:</strong> создал утилиту командной строки на Python. FFmpeg извлекает аудио, Whisper распознаёт речь локально, а Claude составляет отчёт в Markdown.</p>\n<p><strong>Результат:</strong> утилита сохраняет отчёт и расшифровку. Из сохранённой расшифровки можно заново собрать отчёт без повторного распознавания.</p>"
       },
       {
-        "slug": "portal-restore",
-        "title": "Восстановление CRM после потери сервера",
+        "slug": "sp-week-planner",
+        "title": "Week Planner — плагин Super Productivity",
         "priority": "primary",
         "order": 3,
-        "url": "",
-        "caseUrl": "/ru/cases/portal-restore/",
+        "url": "https://github.com/nikchester/sp-week-planner",
+        "caseUrl": "/ru/cases/sp-week-planner/",
         "redditUrl": "",
-        "stack": "restic, rsync, Terraform, Ansible, Yandex Cloud, Битрикс24",
-        "html": "<p><strong>Проблема:</strong> хостинг Beget потерял сервер клиента с коробочным Битрикс24 и больше недели молчит о данных.</p>\n<p><strong>Действие:</strong> ночные бэкапы базы и файлов на отдельный сервер с еженедельной проверкой восстановления, новый сервер в Yandex Cloud кодом (Terraform, Ansible), восстановление отдельной службой.</p>\n<p><strong>Результат:</strong> у клиента своя копия данных на 2 ноября, портал восстановлен на новом сервере за 34 минуты, домен переключён в тот же день.</p>"
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p><strong>Проблема:</strong> при планировании на неделю нужно видеть общую нагрузку и понимать, сколько часов уходит на каждую категорию.</p>\n<p><strong>Действие:</strong> разработал плагин с синхронизацией плана, лимитами часов по категориям и канбан-доской текущей недели.</p>\n<p><strong>Результат:</strong> можно распределять задачи по неделям, видеть превышение лимитов и отмечать работу на доске. Ключевую логику покрыл тестами.</p>"
       },
       {
         "slug": "paperclip-agent-team",
-        "title": "Команда AI-агентов для разработки и DevOps",
+        "title": "Команда ИИ-агентов для разработки и DevOps",
         "priority": "primary",
         "order": 6,
         "url": "",
@@ -253,111 +299,135 @@ export const siteContent = {
       },
       {
         "slug": "minecraft-server",
-        "title": "Minecraft Server Infrastructure",
+        "title": "Инфраструктура сервера Minecraft",
         "priority": "primary",
         "order": 50,
         "url": "https://github.com/nikchester/minecraft-server",
         "caseUrl": "/ru/cases/minecraft-server/",
         "redditUrl": "",
         "stack": "Debian, Paper, Ansible, GitHub Actions, restic, rclone, Google Drive, Telegram, Healthchecks.io",
-        "html": "<p><strong>Проблема:</strong> приватному серверу для друзей всё равно нужны безопасные деплои, рабочие бэкапы и реальный алертинг.</p>\n<p><strong>Действие:</strong> собрал Ansible-провижининг, GitHub Actions deploy pipeline с обязательным backup gate перед деплоем, restic/rclone бэкапы в Google Drive и мониторинг через Telegram/Healthchecks.io.</p>\n<p><strong>Результат:</strong> provision, deploy, backup и restore проходят end-to-end, а реальный restore проверен на production.</p>"
+        "html": "<p><strong>Проблема:</strong> сбой при обновлении мог повредить игровой мир. Нужны резервные копии и уведомления о сбоях.</p>\n<p><strong>Действие:</strong> настроил сервер через Ansible. GitHub Actions выпускает обновление только после сохранения резервной копии в Google Drive. Уведомления приходят в Telegram.</p>\n<p><strong>Результат:</strong> настройка, обновление и резервное копирование автоматизированы. На рабочем сервере проверил восстановление из реальной копии.</p>"
       },
       {
         "slug": "monitoring-stack",
-        "title": "Monitoring Stack as Code",
+        "title": "Настройка мониторинга из кода",
         "priority": "primary",
         "order": 50,
         "url": "https://github.com/nikchester/grafana-prometheus-loki-ansible",
         "caseUrl": "",
         "redditUrl": "",
         "stack": "Ansible, Prometheus, Grafana, Loki, Promtail, blackbox_exporter, nginx, nftables",
-        "html": "<p><strong>Проблема:</strong> мониторинг не должен собираться руками на каждом сервере.</p>\n<p><strong>Действие:</strong> сделал Ansible playbooks и роли для distributed monitoring stack: Grafana, Prometheus, Loki, blackbox checks, TLS и firewall rules.</p>\n<p><strong>Результат:</strong> мониторинг можно повторить, проверить и менять через код.</p>"
+        "html": "<p><strong>Проблема:</strong> мониторинг не должен собираться руками на каждом сервере.</p>\n<p><strong>Действие:</strong> описал настройку Grafana, Prometheus и Loki в Ansible. Добавил внешние проверки доступности, TLS и правила сетевого экрана.</p>\n<p><strong>Результат:</strong> мониторинг можно повторить, проверить и менять через код.</p>"
       },
       {
-        "slug": "freelance-brief-intake-automation",
-        "title": "Freelance Email-to-Telegram Monitor",
+        "slug": "hh-applicant-tool-gui",
+        "title": "Автоотклики HH (hh-applicant-tool-gui)",
         "priority": "supporting",
         "order": 50,
-        "url": "https://github.com/nikchester/kwork-jobs-parser",
-        "caseUrl": "",
-        "redditUrl": "https://www.reddit.com/r/RuProgrammers/s/O6DUeSJ1W3",
-        "stack": "Google Apps Script, JavaScript, Gmail API, Telegram Bot API, clasp, parsing, workflow automation",
-        "html": "<p><strong>Проблема:</strong> релевантные фриланс-заказы легко пропустить, когда уведомления Kwork остаются в Gmail.</p>\n<p><strong>Действие:</strong> сделал Google Apps Script workflow, который читает письма с Gmail-меткой, парсит карточки заказов Kwork, фильтрует по бюджету и ключевым словам, отправляет Telegram-дайджесты, помечает обработанные письма и повторяет отправку при Telegram <code>429</code> rate limit.</p>\n<p><strong>Результат:</strong> подходящие заказы приходят в Telegram с контекстом для быстрого triage, а обработанные письма безопасно отслеживаются через Gmail labels.</p>"
+        "url": "https://github.com/nikchester/hh-applicant-tool-gui",
+        "caseUrl": "/ru/cases/hh-applicant-tool-gui/",
+        "redditUrl": "",
+        "stack": "Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-совместимый API",
+        "html": "<p><strong>Проблема:</strong> откликаться на hh.ru вручную долго, а полностью автоматические отклики рискованны.</p>\n<p><strong>Действие:</strong> сделал Windows GUI-форк hh-applicant-tool: AI пишет сопроводительное письмо, по умолчанию человек подтверждает каждое, установщик ставится одним файлом с подписанным автообновлением.</p>\n<p><strong>Результат:</strong> выпущено Windows-приложение с мастером первого запуска, бесплатными AI-провайдерами и релизами по тегу через CI.</p>"
       },
       {
         "slug": "i3-dotfiles",
-        "title": "Linux Desktop / Dotfiles",
+        "title": "Настройки рабочего стола Linux",
         "priority": "supporting",
         "order": 50,
         "url": "https://github.com/nikchester/my-i3-dotfiles",
         "caseUrl": "",
         "redditUrl": "",
-        "stack": "i3, X11, GNU Stow, Shell, tmux, rofi, polybar, systemd user services",
-        "html": "<p><strong>Проблема:</strong> рабочее Linux-окружение не должно жить только в локальных конфигах.</p>\n<p><strong>Действие:</strong> оформил i3/X11 desktop environment в Stow-compatible структуру с helper scripts.</p>\n<p><strong>Результат:</strong> терминал, window manager, scripts и user services можно восстановить и проверить из git.</p>"
-      },
-      {
-        "slug": "linux-troubleshooting",
-        "title": "Linux Troubleshooting Runbook",
-        "priority": "supporting",
-        "order": 50,
-        "url": "https://github.com/nikchester/pi-linux-troubleshooting",
-        "caseUrl": "",
-        "redditUrl": "",
-        "stack": "Linux, incident response, systemd, networking, DNS, storage, SRE references",
-        "html": "<p><strong>Проблема:</strong> разбор инцидента становится хуже, если начинать сразу с рискованных действий.</p>\n<p><strong>Действие:</strong> написал safety-first troubleshooting skill/runbook для проблем Linux-серверов.</p>\n<p><strong>Результат:</strong> диагностика начинается с read-only проверок и переходит к исправлениям только после уточнения причины.</p>"
+        "stack": "i3, X11, GNU Stow, Shell, tmux, rofi, polybar, пользовательские службы systemd",
+        "html": "<p><strong>Проблема:</strong> рабочее Linux-окружение не должно жить только в локальных конфигах.</p>\n<p><strong>Действие:</strong> собрал настройки рабочего стола i3/X11 и вспомогательные скрипты в структуру для GNU Stow.</p>\n<p><strong>Результат:</strong> настройки терминала, оконного менеджера и пользовательских служб можно восстановить из Git.</p>"
       },
       {
         "slug": "portfolio-delivery-pipeline",
-        "title": "Portfolio Delivery Pipeline",
+        "title": "Сборка и публикация портфолио",
         "priority": "supporting",
         "order": 50,
         "url": "https://github.com/nikchester/nikchester.ru",
         "caseUrl": "",
         "redditUrl": "",
         "stack": "Vite, React, TypeScript, Markdown, GitHub Actions, GitHub Pages, Playwright, Lighthouse, Dependabot",
-        "html": "<p><strong>Проблема:</strong> публичное портфолио должно быть не только визуально готовым, но и достаточно надежным, чтобы отправлять его работодателям и техническим контактам.</p>\n<p><strong>Действие:</strong> настроил GitHub Actions для статического bilingual-портфолио: на каждый push и PR в <code>main</code>/<code>dev</code> в контейнере Playwright собирается контент из Markdown и PDF CV, проходят ESLint, проверка типов, валидация production-конфига и ссылок, e2e-тесты Playwright в Chromium, Firefox и WebKit и Lighthouse с порогом 90 по всем четырём категориям. Деплой на GitHub Pages идёт отдельным job только из <code>main</code>; зависимости раз в неделю проверяет Dependabot.</p>\n<p><strong>Результат:</strong> в production попадает только версия, прошедшая все проверки; ветка <code>dev</code> и PR проверяются так же, но не публикуются. Хостинг — GitHub Pages с custom domain, без затрат.</p>"
+        "html": "<p><strong>Проблема:</strong> публичное портфолио должно быть не только визуально готовым, но и достаточно надежным, чтобы отправлять его работодателям и техническим контактам.</p>\n<p><strong>Действие:</strong> настроил сборку двуязычного сайта в GitHub Actions. Изменения проходят проверку кода, настроек и ссылок. Playwright проверяет сайт в трёх браузерах, а Lighthouse — по четырём категориям с порогом 90.</p>\n<p><strong>Результат:</strong> GitHub Pages публикует сайт только из ветки <code>main</code> после проверок. Изменения в <code>dev</code> и запросы на слияние тоже проходят проверки. Сайт работает на собственном домене с бесплатным хостингом.</p>"
+      },
+      {
+        "slug": "freelance-brief-intake-automation",
+        "title": "Уведомления о заявках из почты в Telegram",
+        "priority": "supporting",
+        "order": 50,
+        "url": "https://github.com/nikchester/kwork-jobs-parser",
+        "caseUrl": "",
+        "redditUrl": "https://www.reddit.com/r/RuProgrammers/s/O6DUeSJ1W3",
+        "stack": "Google Apps Script, JavaScript, Gmail API, Telegram Bot API, clasp",
+        "html": "<p><strong>Проблема:</strong> релевантные фриланс-заказы легко пропустить, когда уведомления Kwork остаются в Gmail.</p>\n<p><strong>Действие:</strong> написал скрипт, который читает письма Kwork по метке Gmail, отбирает заказы по бюджету и ключевым словам и отправляет сводку в Telegram. Если Telegram ограничивает частоту запросов, скрипт повторяет отправку.</p>\n<p><strong>Результат:</strong> подходящие заказы приходят в Telegram с деталями для быстрой оценки. Обработанные письма отмечены в Gmail.</p>"
       }
     ],
     "cases": [
       {
         "slug": "bot-protection",
         "title": "Защита сервиса от ботов и ночной сбой хостинга",
-        "summary": "Боты съедали платный лимит проверок чеков. Закрыл сервис от ботов, описал сервер кодом и подключил мониторинг, который поймал ночной сбой хостинга.",
+        "summary": "Вернул пользователям возможность проверять чеки. Позже мониторинг помог обнаружить ночной сбой у хостинг-провайдера.",
         "relatedWorkSlug": "anti-flood-mitigation",
-        "stack": "Docker, Ansible, nginx, fail2ban, nftables, captcha, очередь запросов, Prometheus, Grafana",
-        "html": "<pre><code class=\"language-text\">пользователи и боты\n  -&gt; captcha, лимиты, очередь\n  -&gt; nginx и fail2ban\n  -&gt; nftables\n  -&gt; приложение в закрытой Docker-сети\n  -&gt; дневной лимит только для людей\n</code></pre>\n<h2>Проблема</h2>\n<p>Сервис проверяет чеки через внешнего провайдера. У провайдера фиксированный дневной лимит проверок.</p>\n<p>С декабря 2025 боты начали съедать этот лимит. Настоящие пользователи получали ошибку до следующего дня. Сервер был настроен руками, тестовой копии не было.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>Начал записывать каждый запрос с источником. Так стало видно, как работают боты.</li>\n<li>Добавил captcha, лимит запросов на пользователя и очередь. Они отсекают ботов до платной проверки.</li>\n<li>Добавил автоматическую блокировку источников, которые шлют слишком много запросов.</li>\n<li>Собрал сервис в Docker. Наружу открыт только сайт, база и внутренние части в закрытой сети.</li>\n<li>Описал сервер ролями Ansible и в марте 2026 поднял тестовое окружение.</li>\n<li>В феврале 2026 подключил сервис к Prometheus и Grafana: алерт, если сайт недоступен дольше 5 минут.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Атаки на платный лимит прекратились.</li>\n<li>Люди снова проверяют чеки.</li>\n<li>Сервер и тестовую копию можно собрать из кода.</li>\n</ul>\n<h2>Ночной сбой 2 ноября 2026</h2>\n<ul>\n<li>02:41 МСК сайт перестал отвечать. До этого были короткие провалы по 1-2 минуты, алерт на них не сработал.</li>\n<li>02:46 критический алерт пришёл в чат команды.</li>\n<li>09:36-10:00 я проверил DNS через три публичных сервиса, оплату домена и сервер напрямую из пяти точек в четырёх странах.</li>\n<li>Причина: полный сбой у хостинг-провайдера, лежали и его DNS, и серверы. Ошибки в нашей настройке не было.</li>\n<li>Нашёл скрытый риск: домен, DNS и сервер у одного провайдера. Предложил план: вынести DNS, бэкапы и резервную площадку к другим провайдерам.</li>\n</ul>\n<h2>Подробнее</h2>\n<ul>\n<li><a href=\"/assets/cases/ru/01-bot-protection.pdf\">Кейс про защиту от ботов, PDF</a></li>\n<li><a href=\"/assets/cases/ru/04-night-outage.pdf\">Кейс про ночной сбой, PDF</a></li>\n</ul>\n<p>Точные правила, пороги, адреса и логи я не публикую.</p>"
+        "stack": "Docker, Ansible, nginx, fail2ban, nftables, Prometheus, Grafana",
+        "html": "<p>Сервис проверки чеков покупал у внешнего поставщика ограниченное число проверок в день. Боты исчерпывали этот запас, и пользователи получали ошибку до следующего дня.</p>\n<p>Я изучил журнал запросов и поставил защиту перед платной проверкой: капчу, лимиты и очередь. Пользователи снова смогли проверять чеки. Настройку сервера перенёс в Ansible, чтобы собирать тестовую копию из того же кода.</p>\n<h2>Ночной сбой 2 ноября 2026</h2>\n<p>В 02:41 сайт перестал отвечать. Через пять минут мониторинг прислал уведомление в чат команды. Я проверил домен и доступ к серверу из нескольких стран: у провайдера отказали и DNS, и серверы.</p>\n<p>Домен, DNS и сервер зависели от одного поставщика. После разбора я предложил вынести DNS, резервные копии и запасной сервер на независимые площадки.</p>"
+      },
+      {
+        "slug": "call-reporter",
+        "title": "Call Reporter — локальная расшифровка и отчёты по встречам",
+        "summary": "Создал утилиту на Python, которая превращает запись встречи в расшифровку с метками времени и отчёт в Markdown.",
+        "relatedWorkSlug": "call-reporter",
+        "stack": "Python, FFmpeg, Whisper, Claude",
+        "html": "<p>Чтобы собрать решения и задачи из записи встречи, я написал Call Reporter на Python. FFmpeg извлекает звук из видео, а Whisper расшифровывает речь локально и сохраняет текст с метками времени.</p>\n<p>Claude получает текст и собирает отчёт в Markdown: решения, задачи, открытые вопросы и сроки, если их назвали на встрече. Исходная запись остаётся на компьютере.</p>\n<p>Если отчёт нужно пересобрать, утилита берёт сохранённую расшифровку. Повторно распознавать запись не нужно.</p>\n<p><a href=\"https://github.com/nikchester/call-reporter\">Исходный код Call Reporter на GitHub</a></p>"
+      },
+      {
+        "slug": "hh-applicant-tool-gui",
+        "title": "Автоотклики HH, Windows-приложение для откликов",
+        "summary": "Windows GUI-форк hh-applicant-tool. AI пишет сопроводительное письмо, а человек по умолчанию читает и подтверждает каждое перед отправкой.",
+        "relatedWorkSlug": "hh-applicant-tool-gui",
+        "stack": "Python, Tkinter, PyInstaller, Inno Setup, GitHub Actions, OpenAI-совместимый API, ChatMock, Windows",
+        "html": "<pre><code class=\"language-text\">поиск на hh.ru\n  -&gt; AI пишет письмо\n  -&gt; человек читает: отправить, пропустить, переписать или поправить\n  -&gt; отклик отправлен\n  -&gt; капчу вводит человек\n</code></pre>\n<h2>Проблема</h2>\n<p>Откликаться на hh.ru вручную долго. Полностью автоматические отклики рискованны: HH может заблокировать аккаунт за автоматизацию, а непрочитанное письмо от AI может уйти работодателю.</p>\n<h2>Оригинал и форк</h2>\n<p>Проект начат 17.10.2026 как форк консольного <a href=\"https://github.com/s3rgeym/hh-applicant-tool\">s3rgeym/hh-applicant-tool</a>. Поиск вакансий, работа с API HH и отправка откликов уже были в оригинале и остаются заслугой его автора, поэтому приложение не писалось с нуля. Форк добавляет интерфейс, установщик, автообновление и правила безопасности: капчу вводит человек, а в чёрный список HH ничего не записывается.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>Собрал окно для Windows «Автоотклики HH»: настройка, резюме и поиск, отклики.</li>\n<li>Каждое письмо показывается с вакансией и моделью, которая его написала. Человек отправляет, пропускает, просит AI переписать или правит сам.</li>\n<li>Автоотклики без проверки вынесены в отдельный свёрнутый режим: лимит успешных откликов, пауза и отдельное подтверждение предупреждения.</li>\n<li>Капчу вводит человек в отдельном окне. Приложение её не распознаёт и не обходит.</li>\n<li>Мастер первого запуска из трёх шагов: вход в HH, AI-провайдер, резюме и поиск.</li>\n<li>AI-провайдеры: ChatGPT через локальный шлюз, любой OpenAI-совместимый API или локальная модель. С ключами бесплатных API приложение само выбирает и меняет модели.</li>\n<li>Ключи хранятся в диспетчере учётных данных Windows, не в файлах и не в журнале.</li>\n<li>Один установщик с Python внутри. Релиз по тегу версии собирает CI, с разделом CHANGELOG. Автообновление проверяет подпись релиза.</li>\n<li>Бета-версии выходят как pre-release через канал обновлений, который включается вручную.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Выпущено Windows-приложение: последняя стабильная версия 0.6.1, бета 0.7.0 в тестировании.</li>\n<li>Процесс: задачи в GitHub issues, ветка от <code>dev</code>, pull request и ревью другим агентом.</li>\n<li>CI на GitHub Actions (<code>windows-latest</code>) запускает офлайн-тесты. Живой поиск и отклики на реальном профиле HH проверяются вручную.</li>\n</ul>\n<h2>Как это выглядит</h2>\n<p>Скриншоты сняты на одноразовом профиле с вымышленными вакансией и резюме.</p>\n<figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/main.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"Главное окно: блок «Резюме и поиск», блок «Отклики», подсказки для старта\">\n  <figcaption>Главное окно: слева резюме и поиск, ниже отклики, начинать с предпросмотра.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/review.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"Проверка письма: вакансия, письмо от AI, кнопки «Отправить письмо», «Пропустить», «Переписать»\">\n  <figcaption>Проверка письма: вакансия, письмо и модель. Отправить, пропустить, переписать или поправить.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/hh-applicant-tool-gui/wizard.webp\" width=\"1475\" height=\"1025\" loading=\"lazy\" alt=\"Мастер первого запуска, шаг 2 из 3: AI-провайдер\">\n  <figcaption>Мастер первого запуска, шаг «AI-провайдер».</figcaption>\n</figure><h2>Подробнее</h2>\n<ul>\n<li><a href=\"https://github.com/nikchester/hh-applicant-tool-gui\">Репозиторий на GitHub: nikchester/hh-applicant-tool-gui</a></li>\n<li><a href=\"https://github.com/nikchester/hh-applicant-tool-gui/releases/latest\">Последний релиз</a></li>\n<li><a href=\"https://github.com/s3rgeym/hh-applicant-tool\">Оригинал: s3rgeym/hh-applicant-tool</a></li>\n</ul>"
       },
       {
         "slug": "minecraft-server",
-        "title": "Minecraft Server Infrastructure",
-        "summary": "Production-like инфраструктура для приватного Minecraft-сервера.",
+        "title": "Инфраструктура для сервера Minecraft",
+        "summary": "Настроил обновления и проверил восстановление сервера Minecraft из резервной копии.",
         "relatedWorkSlug": "minecraft-server",
         "stack": "Debian, Paper, Ansible, GitHub Actions, restic, rclone, Google Drive, Telegram, Healthchecks.io, AuthMeReloaded, CoreProtect",
-        "html": "<pre class=\"mermaid\">flowchart LR\n    subgraph CICD [CI/CD]\n        GHA[GitHub Actions] --> ANS[Ansible]\n    end\n\n    ANS --> VPS[Debian VPS]\n\n    subgraph Runtime\n        VPS --> SVC[systemd minecraft.service]\n        SVC --> PAPER[Paper server]\n        PAPER --> AUTH[AuthMeReloaded]\n        PAPER --> CP[CoreProtect]\n    end\n\n    subgraph Network\n        VPS --> FW[Firewall - SSH and game port only]\n        FW --> RCON[RCON - localhost only]\n    end\n\n    subgraph Monitoring\n        VPS --> TG[Telegram alerts]\n        VPS --> HC[Healthchecks.io]\n    end\n\n    subgraph \"Backup and recovery\"\n        GHA --> GATE[Pre-deploy backup gate]\n        GATE --> RESTIC[restic snapshot]\n        RESTIC --> RCLONE[rclone]\n        RCLONE --> GDRIVE[Google Drive]\n    end</pre><h2>Контекст</h2>\n<p>Приватному Minecraft-серверу для друзей всё равно нужна реальная операционная дисциплина: безопасные деплои, бэкапы, которые действительно восстанавливаются, и алерты, когда что-то ломается, без лишней инфраструктуры, которая проекту не нужна.</p>\n<h2>Ограничения</h2>\n<p>Без Docker и Kubernetes, без публичного RCON, без секретов, миров и бэкапов в Git. Упавший pre-deploy backup блокирует деплой. Никнеймы игроков, содержимое whitelist, адрес VPS и точные пути к файлам не входят в публичный кейс.</p>\n<h2>Архитектура</h2>\n<p>Один Debian VPS запускает Paper как нативный systemd-сервис, с AuthMeReloaded для логина и CoreProtect для rollback-логирования. Ansible провижинит хост; GitHub Actions валидирует и деплоит. Бэкапы идут через restic и rclone в Google Drive, а Telegram и Healthchecks.io закрывают мониторинг и алертинг.</p>\n<h2>Действия</h2>\n<ul>\n<li>Собрал Ansible playbooks, которые провижинят VPS и настраивают Paper-сервис end-to-end.</li>\n<li>Собрал GitHub Actions pipeline, который валидирует, провижинит и деплоит, с гейтом на успешный pre-deploy backup.</li>\n<li>Настроил restic и rclone бэкапы (сейчас в Google Drive) и прогнал полный restore на реальном снапшоте.</li>\n<li>Добавил алертинг через Telegram и Healthchecks.io, включая прямой алерт при падении бэкапа.</li>\n<li>Добавил release management, который чистит старые релизы, защищая текущий и предыдущий.</li>\n</ul>\n<h2>Результаты</h2>\n<ul>\n<li>Весь pipeline — provision, deploy, backup, verify — проходит end-to-end без ручных шагов.</li>\n<li>Реальный restore проверен и подтвердил сохранность аккаунтов игроков и whitelist.</li>\n<li>Сбои доходят до человека напрямую, а не теряются молча.</li>\n<li>Деплой не может пройти при упавшем бэкапе — это убирает целый класс риска потери данных.</li>\n</ul>\n<h2>Подробнее</h2>\n<ul>\n<li><a href=\"https://github.com/nikchester/minecraft-server\">Репозиторий на GitHub: nikchester/minecraft-server</a></li>\n</ul>\n<h2>Safety Note</h2>\n<p>Кейс намеренно не раскрывает адрес VPS, никнеймы игроков и содержимое whitelist, имена и значения секретов, а также точные пути к файлам.</p>"
+        "html": "<p>Я настроил Minecraft-сервер для друзей. Главный вопрос перед обновлением: сможем ли мы вернуть мир, если что-то пойдёт не так?</p>\n<p>Ansible настраивает сервер, а GitHub Actions выпускает обновление только после успешной резервной копии. Если копия не создаётся, обновление останавливается, и в Telegram приходит уведомление.</p>\n<p>Я восстановил сервер из реальной копии и проверил, что учётные записи игроков и список доступа сохранились. Весь цикл от настройки до выпуска проходит без ручных шагов.</p>\n<pre class=\"mermaid\">flowchart LR\n    subgraph CICD [Выпуск обновлений]\n        GHA[GitHub Actions] --> ANS[Ansible]\n    end\n\n    ANS --> VPS[Виртуальный сервер Debian]\n\n    subgraph Runtime [Игровой сервер]\n        VPS --> SVC[systemd minecraft.service]\n        SVC --> PAPER[Сервер Paper]\n        PAPER --> AUTH[AuthMeReloaded]\n        PAPER --> CP[CoreProtect]\n    end\n\n    subgraph Network [Сеть]\n        VPS --> FW[Сетевой экран — только SSH и игровой порт]\n        FW --> RCON[RCON — только с самого сервера]\n    end\n\n    subgraph Monitoring [Мониторинг]\n        VPS --> TG[Уведомления в Telegram]\n        VPS --> HC[Healthchecks.io]\n    end\n\n    subgraph Backup [Резервное копирование и восстановление]\n        GHA --> GATE[Проверка копии перед обновлением]\n        GATE --> RESTIC[Снимок restic]\n        RESTIC --> RCLONE[rclone]\n        RCLONE --> GDRIVE[Google Drive]\n    end</pre><p><a href=\"https://github.com/nikchester/minecraft-server\">Репозиторий на GitHub: nikchester/minecraft-server</a></p>"
       },
       {
         "slug": "paperclip-agent-team",
-        "title": "Команда AI-агентов для разработки и DevOps",
+        "title": "Команда ИИ-агентов для разработки и DevOps",
         "summary": "Шесть агентов в Paperclip ведут задачи, проверяют изменения и готовят релизы. Владелец задаёт приоритеты и принимает решения по рискованным изменениям в проде.",
         "relatedWorkSlug": "paperclip-agent-team",
         "stack": "Paperclip, GitHub, GitHub Actions, GitHub CLI, Excalidraw",
-        "html": "<h2>Задача</h2>\n<p>Команда могла подготовить изменение, но часто ждала владельца ради ревью, запуска проверок или слияния. Я разделил эти обязанности между агентами и определил, когда команде действительно нужно решение человека.</p>\n<h2>Архитектура команды</h2>\n<p>Paperclip хранит задачи, запуски и запросы на решения. Manager распределяет работу и снимает блокировки. Architect уточняет требования. Developer и Engineer готовят изменения в приложении и инфраструктуре. QA проверяет критерии приёмки. Reviewer проверяет diff и публикует решение в GitHub.</p>\n<p>У команды есть доступ на чтение приватных репозиториев. Reviewer публикует ревью под отдельной учётной записью GitHub, чтобы автор pull request и проверяющий действовали от разных имён.</p>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/architecture-ru.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/architecture-ru.webp\" width=\"2320\" height=\"2525\" loading=\"lazy\" alt=\"Архитектура Paperclip: владелец, оркестратор, шесть ролей и разделение доступа к GitHub\">\n  </a>\n  <figcaption>Архитектура команды. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>\n</figure><h2>Пайплайн от задачи до выкладки</h2>\n<ol>\n<li>Исполнитель открывает pull request и запускает проверки. QA проверяет требования, а Reviewer проверяет изменение и привязывает одобрение к конкретному коммиту.</li>\n<li>Если проверка выявила проблему, исполнитель исправляет её. Для слияния в основную ветку нужны успешные проверки CI и одобрение Reviewer.</li>\n<li>Перед выкладкой Manager оценивает риск и проверяет план отката. Если слияние автоматически запускает выкладку, команда принимает решение о риске до слияния.</li>\n<li>Обычный релиз команда проводит сама. Для рискованного изменения владелец получает один запрос: что меняется, в чём риск, как откатиться и где посмотреть pull request.</li>\n</ol>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/pipeline-ru.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/pipeline-ru.webp\" width=\"2320\" height=\"2511\" loading=\"lazy\" alt=\"Пайплайн Paperclip: задача, pull request, QA и CI, ревью, исправления, слияние и выкладка с отдельным решением для риска\">\n  </a>\n  <figcaption>Путь изменения от задачи до выкладки. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>\n</figure><h2>Что подтвердил</h2>\n<p>На пилотном pull request по инфраструктуре Reviewer проверил изменение и опубликовал формальное одобрение. GitHub зарегистрировал его от отдельной учётной записи на том же коммите, который прошёл ревью.</p>"
+        "html": "<p>Агенты готовили изменения, но работа останавливалась, пока я не запускал проверки или не объединял код. Я разделил обязанности между шестью агентами в Paperclip: одни готовят изменение, другие проверяют требования и код.</p>\n<p>Обычное обновление команда выпускает после тестов и проверки кода. Если изменение рискованное, я получаю один запрос: что меняется, чем это грозит и как вернуть предыдущую версию.</p>\n<p>На пробном изменении инфраструктуры проверяющий опубликовал одобрение в GitHub с отдельной учётной записи. GitHub сохранил его для той версии кода, которую проверили.</p>\n<figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/architecture-ru.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/architecture-ru.webp\" width=\"2320\" height=\"2525\" loading=\"lazy\" alt=\"Архитектура Paperclip: владелец, оркестратор, шесть ролей и разделение доступа к GitHub\">\n  </a>\n  <figcaption>Архитектура команды. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>\n</figure><figure>\n  <a href=\"/assets/cases/img/paperclip-agent-team/pipeline-ru.webp\">\n    <img src=\"/assets/cases/img/paperclip-agent-team/pipeline-ru.webp\" width=\"2320\" height=\"2511\" loading=\"lazy\" alt=\"Пайплайн Paperclip: задача, pull request, QA и CI, ревью, исправления, слияние и выкладка с отдельным решением для риска\">\n  </a>\n  <figcaption>Путь изменения от задачи до выкладки. Нажмите на схему, чтобы открыть её в полном размере.</figcaption>\n</figure>"
       },
       {
         "slug": "portal-restore",
-        "title": "Хостинг потерял сервер с CRM, портал вернули из бэкапа",
-        "summary": "Сервер клиента с Битрикс24 пропал у Beget. Ночные бэкапы с проверкой восстановления, новый сервер в Yandex Cloud кодом и восстановление портала за 34 минуты.",
+        "title": "Восстановил CRM после кибератаки на Beget",
+        "summary": "После кибератаки сервер с Битрикс24 стал недоступен. Я развернул новый сервер в Yandex Cloud и восстановил портал из резервной копии за 34 минуты.",
         "relatedWorkSlug": "portal-restore",
         "stack": "restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Битрикс24, Proxmox",
-        "html": "<pre><code class=\"language-text\">сервер клиента у Beget\n  -&gt; ночной бэкап базы и файлов (pull, 01:00)\n  -&gt; сервер бэкапов вне Beget, restic\n  -&gt; проверка восстановления раз в неделю\n  -&gt; новый сервер в Yandex Cloud (Terraform, Ansible)\n  -&gt; восстановленный портал\n</code></pre>\n<h2>Проблема</h2>\n<p>Клиент держал сервер с коробочным Битрикс24 у хостинг-провайдера Beget. На этом сервере работал весь портал: CRM, переписка с клиентами, задачи и бизнес-процессы.</p>\n<p>2 ноября 2026 у Beget был крупный сбой. 3 ноября ночной бэкап не смог подключиться к серверу клиента. Больше недели Beget не сообщает, что с данными на этом сервере. Скорее всего, их больше нет.</p>\n<h2>Что сделал</h2>\n<ul>\n<li>В сентябре 2026 построил систему бэкапов. Каждую ночь она сама забирает базу и файлы портала на отдельный сервер вне Beget. Клиентский сервер не может удалить свои бэкапы.</li>\n<li>Раз в неделю система сама проверяет бэкап: загружает базу во временный MySQL и считает таблицы. 8 ноября проверка подтвердила: бэкап от 2 ноября восстанавливается, в базе 1768 таблиц.</li>\n<li>9 ноября описал новый сервер кодом в Terraform и создал его в Yandex Cloud за 41 секунду. Квоты облака поднял заранее.</li>\n<li>Установку окружения Битрикс описал в Ansible. Нашёл и обошёл ошибку официального установщика на облачном образе.</li>\n<li>Во время копирования отказала сетевая карта офисного сервера бэкапов. По фото с консоли нашёл причину и закрепил исправление.</li>\n<li>Запустил восстановление отдельной службой. Обрыв VPN или SSH его не останавливает.</li>\n</ul>\n<h2>Результат</h2>\n<ul>\n<li>Бэкап спас данные: Beget больше недели не может их вернуть, а у клиента есть своя копия на 2 ноября.</li>\n<li>5,4 ГБ файлов и база портала перенесены на новый сервер. Восстановление заняло 34 минуты.</li>\n<li>Домен переключили на новый сервер в тот же день.</li>\n<li>Новый сервер, окружение и восстановление описаны кодом. Повторить переезд - несколько команд.</li>\n</ul>\n<h2>Как это выглядит</h2>\n<p>Это настоящие скриншоты из работы. Имя клиента, адреса и идентификаторы закрыты красным.</p>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Вывод сервера бэкапов: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября\">\n  <figcaption>Сервер бэкапов: последние снимки 2 ноября, ошибка подключения к серверу клиента 3 ноября и еженедельная проверка 8 ноября - OK, 1768 таблиц.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Консоль Yandex Cloud: новый сервер с меткой managed-by terraform\">\n  <figcaption>Yandex Cloud: новый сервер создан Terraform, это видно по метке managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Фото консоли офисного сервера: ошибки Detected Hardware Unit Hang\">\n  <figcaption>Фото с консоли офисного сервера бэкапов: сетевая карта зависает под нагрузкой (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Терминал: аппаратная разбивка пакетов выключена, скорость 1000 Мбит/с\">\n  <figcaption>Исправление закреплено: аппаратная разбивка пакетов выключена, скорость снова 1000 Мбит/с, новых сбоев нет.</figcaption>\n</figure><h2>Подробнее</h2>\n<ul>\n<li><a href=\"/assets/cases/ru/05-portal-restore.pdf\">Кейс с настоящими скриншотами, PDF</a></li>\n</ul>\n<p>Имя клиента, адреса серверов и закрытые данные я не публикую.</p>"
+        "html": "<p>После кибератаки на Beget сервер клиента пропал из сети. На нём был весь Битрикс24: сделки, переписка с клиентами и задачи. Копия от 2 ноября осталась на отдельном сервере, а проверка подтвердила, что база восстанавливается.</p>\n<p>Я поднял новый сервер в Yandex Cloud через Terraform и настроил его через Ansible. Во время переноса отказала сетевая карта сервера с копиями. Я нашёл причину по фото консоли и восстановил связь.</p>\n<p>Восстановление базы и 5,4 ГБ файлов заняло 34 минуты. В тот же день домен переключили на новый сервер.</p>\n<pre><code class=\"language-text\">сервер клиента у Beget\n  -&gt; ночная копия базы и файлов в 01:00\n  -&gt; отдельный сервер с копиями вне Beget (restic)\n  -&gt; проверка восстановления раз в неделю\n  -&gt; новый сервер в Yandex Cloud (Terraform, Ansible)\n  -&gt; восстановленный портал\n</code></pre>\n<figure>\n  <img src=\"/assets/cases/img/portal-restore/backups-verify.webp\" width=\"1600\" height=\"649\" loading=\"lazy\" alt=\"Журнал резервного копирования: последние снимки, ошибка подключения 3 ноября и успешная проверка 8 ноября\">\n  <figcaption>Последняя копия от 2 ноября. После ошибки подключения 3 ноября проверка 8 ноября подтвердила восстановление всех 1768 таблиц.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/yandex-cloud-vm.webp\" width=\"1430\" height=\"355\" loading=\"lazy\" alt=\"Консоль Yandex Cloud: новый сервер с меткой managed-by terraform\">\n  <figcaption>Yandex Cloud: новый сервер создан Terraform, это видно по метке managed-by: terraform.</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-hang-photo.webp\" width=\"760\" height=\"367\" loading=\"lazy\" alt=\"Фото консоли офисного сервера: ошибки Detected Hardware Unit Hang\">\n  <figcaption>Фото с консоли офисного сервера бэкапов: сетевая карта зависает под нагрузкой (Detected Hardware Unit Hang).</figcaption>\n</figure><figure>\n  <img src=\"/assets/cases/img/portal-restore/nic-fix.webp\" width=\"1600\" height=\"569\" loading=\"lazy\" alt=\"Терминал: аппаратная разбивка пакетов выключена, скорость 1000 Мбит/с\">\n  <figcaption>Исправление закреплено: аппаратная разбивка пакетов выключена, скорость снова 1000 Мбит/с, новых сбоев нет.</figcaption>\n</figure>"
+      },
+      {
+        "slug": "sp-week-planner",
+        "title": "Week Planner — плагин Super Productivity",
+        "summary": "Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске.",
+        "relatedWorkSlug": "sp-week-planner",
+        "stack": "JavaScript, HTML, Super Productivity Plugin API",
+        "html": "<p>Список задач показывает, что нужно сделать. Чтобы увидеть, сколько работы помещается в неделю, я написал Week Planner для Super Productivity.</p>\n<p>Переношу задачи из общего списка в нужную неделю и вижу, где оценка часов превышает лимит категории.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/ru-week-dark.webp\" alt=\"План недели с категориями, оценками задач и лимитами времени\" width=\"1400\" height=\"815\">\n  <figcaption>Пример: на учёбу запланировано 9 часов при лимите 8. Плагин показывает превышение в плане недели.</figcaption>\n</figure><p>На канбан-доске слежу за задачами текущей недели. Когда переношу карточку в «Готово», плагин завершает задачу и в Super Productivity.</p>\n<figure>\n  <img src=\"/assets/cases/week-planner/ru-kanban.webp\" alt=\"Канбан-доска с колонками «Сделать», «В работе» и «Готово»\" width=\"1400\" height=\"552\" loading=\"lazy\">\n  <figcaption>Те же демонстрационные задачи на канбан-доске.</figcaption>\n</figure><p>План синхронизируется между устройствами. Основные операции с задачами проверяют тесты.</p>\n<p><a href=\"https://github.com/nikchester/sp-week-planner\">Исходный код Week Planner на GitHub</a></p>"
       },
       {
         "slug": "web-cluster",
-        "title": "Web Cluster Operations",
-        "summary": "Повторяемые операции для web-платформы на 170+ сайтов.",
+        "title": "Обслуживание кластера на 170 лендингов",
+        "summary": "Архивный проект: автоматизация обслуживания платформы на 170 лендингов.",
         "relatedWorkSlug": "hestiacp-automation",
         "stack": "Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage",
-        "html": "<pre><code class=\"language-text\">request path\n  -&gt; edge routing / reverse proxy\n  -&gt; web platform services\n  -&gt; database and storage layer\n  -&gt; backup and restore workflow\n\noperations path\n  -&gt; scripted provisioning\n  -&gt; SSL / DNS / migration tasks\n  -&gt; permissions and cache maintenance\n  -&gt; backup checks and recovery runbooks\n</code></pre>\n<h2>Контекст</h2>\n<p>Платформа обслуживает 170+ сайтов, где ручные изменения быстро становятся медленными, непоследовательными и рискованными.</p>\n<h2>Ограничения</h2>\n<p>Публичный кейс не раскрывает карту провайдеров, топологию, IP-адреса, приватные hostnames, клиентов или операционные логи.</p>\n<h2>Архитектура</h2>\n<p>Публично безопасное описание: стандартный web operations stack на Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS и бэкапах в Object Storage.</p>\n<h2>Действия</h2>\n<ul>\n<li>Собрал Bash и Ansible workflows для подготовки и типовых операций.</li>\n<li>Автоматизировал SSL, DNS/domain setup, миграции, права, cache/plugin maintenance, смену PHP backend и backup workflows.</li>\n<li>Стандартизировал восстановление и повторяемую подготовку через scripts и runbooks.</li>\n</ul>\n<h2>Результаты</h2>\n<ul>\n<li>Типовые операции стали быстрее и предсказуемее.</li>\n<li>Риск ручных ошибок снизился за счет повторяемых scripts и playbooks.</li>\n<li>Recovery и redeploy workflows приблизились к часам вместо дней.</li>\n<li>Новые сайты, домены и бэкапы стало проще масштабировать по стандартному процессу.</li>\n</ul>\n<h2>Safety Note</h2>\n<p>Кейс намеренно не раскрывает приватную схему инфраструктуры, точную карту провайдеров, IP, hostnames, данные клиентов, allowlists, credentials и логи.</p>"
+        "html": "<p>На платформе работали 170 лендингов. При переносе сайтов одни и те же шаги повторялись вручную: настроить домен, выпустить сертификат, проверить права и резервную копию.</p>\n<p>Я перенёс повторяемые операции в Bash и Ansible. Для восстановления собрал единый порядок действий и оформил его как команды и инструкцию.</p>\n<p>Типовые переносы стали быстрее и предсказуемее. Если один и тот же шаг нужен другому сайту, его можно повторить из кода.</p>\n<pre><code class=\"language-text\">Путь запроса\n  -&gt; обратный прокси\n  -&gt; сервисы платформы\n  -&gt; база данных и хранилище\n  -&gt; резервное копирование и восстановление\n\nОбслуживание платформы\n  -&gt; автоматическая настройка серверов\n  -&gt; сертификаты, DNS и перенос сайтов\n  -&gt; права доступа и кеш\n  -&gt; проверка копий и инструкции по восстановлению\n</code></pre>"
       }
     ]
   }

@@ -1,5 +1,5 @@
 ---
-title: Команда AI-агентов для разработки и DevOps
+title: Команда ИИ-агентов для разработки и DevOps
 priority: primary
 order: 6
 caseUrl: /ru/cases/paperclip-agent-team/

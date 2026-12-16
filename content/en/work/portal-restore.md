@@ -1,12 +1,12 @@
 ---
 title: CRM Restore After a Lost Server
 priority: primary
-order: 3
+order: 0
 caseUrl: /en/cases/portal-restore/
 stack: restic, rsync, Terraform, Ansible, Yandex Cloud, Bitrix24
 ---
 
-**Problem:** the hosting provider Beget lost a client's self-hosted Bitrix24 server and said nothing about the data for more than a week.
+**Problem:** a client's self-hosted Bitrix24 server became unavailable after a cyberattack on the hosting provider Beget.
 
 **Action:** nightly database and file backups to a separate server with a weekly restore check, a new Yandex Cloud server as code (Terraform, Ansible), and the restore as a separate service.
 

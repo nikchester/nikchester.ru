@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске." />
+    <meta name="theme-color" content="#050807" />
+    <link rel="canonical" href="https://nikchester.ru/ru/cases/sp-week-planner/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/site-theme.css" />
+    <link rel="stylesheet" href="/assets/case-fonts/fonts.css" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Week Planner — плагин Super Productivity" />
+    <meta property="og:description" content="Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске." />
+    <meta property="og:url" content="https://nikchester.ru/ru/cases/sp-week-planner/" />
+    <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
+    <title>Week Planner — плагин Super Productivity - Nikita Chaturov</title>
+    <style>
+      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
+      .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
+      h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
+      .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
+      .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
+      .case-body > :first-child { margin-top: 0; }
+      .case-body > :last-child { margin-bottom: 0; }
+      h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
+      pre, code { font-family: var(--mono); }
+      pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
+      pre.mermaid { background: var(--bg); border: 1px solid var(--line); overflow-x: auto; padding: 16px; }
+      pre.mermaid svg, .mermaid-dialog-body svg { display: block; margin: 0 auto; max-width: none; height: auto; }
+      pre.mermaid:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .mermaid-tools, .mermaid-dialog-bar { gap: 8px; }
+      .mermaid-tools { border: 1px solid var(--line); min-height: 50px; }
+      .mermaid-tools { margin-top: 18px; }
+      .mermaid-tools + pre.mermaid { border-top: 0; margin-top: 0; }
+      .mermaid-dialog { background: var(--panel); border: 1px solid var(--line); color: var(--text); height: calc(100vh - 24px); height: calc(100dvh - 24px); max-height: none; max-width: none; padding: 0; width: calc(100vw - 24px); }
+      .mermaid-dialog[open] { display: flex; flex-direction: column; }
+      .mermaid-dialog::backdrop { background: rgba(0,0,0,.75); }
+      .mermaid-dialog-bar { border-width: 0 0 1px; }
+      .mermaid-dialog-body { background: var(--bg); flex: 1; overflow: auto; padding: 16px; }
+      html:has(.mermaid-dialog[open]) { overflow: hidden; }
+      .case-nav { position: sticky; top: calc(var(--case-top) - 8px); z-index: 10; background: var(--bg); padding: 8px 0; margin: -8px 0 4px; box-shadow: 0 -20px var(--bg); }
+      .badge { color: var(--amber); font-family: var(--mono); font-size: .78rem; }
+      figure { margin: 18px 0 22px; }
+      figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg); }
+      figcaption { color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 8px; }
+      @media (max-width: 600px) {
+        main { --case-top: 14px; }
+      }
+      @media (min-width: 1400px) {
+        .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="case-nav">
+        <a class="text-action back" href="/#work">Назад к портфолио</a>
+      </nav>
+      <article class="window">
+        <div class="titlebar"><span>~/cases/sp-week-planner</span></div>
+        <header class="window-body case-intro">
+          <h1>Week Planner — плагин Super Productivity</h1>
+          <p class="summary">Разработал плагин, чтобы распределять задачи по неделям, сверять нагрузку с лимитами и вести работу на канбан-доске.</p>
+          <div class="stack">Технологии: JavaScript, HTML, Super Productivity Plugin API</div>
+        </header>
+        <div class="window-body case-body"><p>Список задач показывает, что нужно сделать. Чтобы увидеть, сколько работы помещается в неделю, я написал Week Planner для Super Productivity.</p>
+<p>Переношу задачи из общего списка в нужную неделю и вижу, где оценка часов превышает лимит категории.</p>
+<figure>
+  <img src="/assets/cases/week-planner/ru-week-dark.webp" alt="План недели с категориями, оценками задач и лимитами времени" width="1400" height="815">
+  <figcaption>Пример: на учёбу запланировано 9 часов при лимите 8. Плагин показывает превышение в плане недели.</figcaption>
+</figure><p>На канбан-доске слежу за задачами текущей недели. Когда переношу карточку в «Готово», плагин завершает задачу и в Super Productivity.</p>
+<figure>
+  <img src="/assets/cases/week-planner/ru-kanban.webp" alt="Канбан-доска с колонками «Сделать», «В работе» и «Готово»" width="1400" height="552" loading="lazy">
+  <figcaption>Те же демонстрационные задачи на канбан-доске.</figcaption>
+</figure><p>План синхронизируется между устройствами. Основные операции с задачами проверяют тесты.</p>
+<p><a href="https://github.com/nikchester/sp-week-planner">Исходный код Week Planner на GitHub</a></p></div>
+      </article>
+      <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+        const labels = {"diagram":"Схема","close":"Закрыть"};
+        const diagrams = [...document.querySelectorAll('pre.mermaid')];
+        // Natural size (14px text) instead of shrinking to the column; compact spacing keeps the width down.
+        mermaid.initialize({
+          startOnLoad: false,
+          flowchart: { useMaxWidth: false, htmlLabels: true, nodeSpacing: 15, rankSpacing: 25, wrappingWidth: 120, padding: 8 },
+          theme: 'base',
+          themeVariables: {
+            fontFamily: '"JetBrains Mono", Consolas, monospace',
+            fontSize: '14px',
+            background: '#05070b',
+            primaryColor: '#131720',
+            primaryTextColor: '#e6edf3',
+            primaryBorderColor: '#2a3342',
+            lineColor: '#4ade80',
+            secondaryColor: '#131720',
+            tertiaryColor: '#131720',
+            clusterBkg: '#0b0e13',
+            clusterBorder: '#2a3342',
+            edgeLabelBackground: '#05070b',
+          },
+        });
+        if (diagrams.length > 0) {
+          await mermaid.run({ nodes: diagrams });
+
+          // Fullscreen view: the rendered svg moves into a modal dialog and back on close.
+          const dialog = document.createElement('dialog');
+          const bar = document.createElement('div');
+          const title = document.createElement('span');
+          const closeButton = document.createElement('button');
+          const body = document.createElement('div');
+          dialog.className = 'mermaid-dialog';
+          dialog.setAttribute('aria-label', labels.diagram);
+          bar.className = 'titlebar mermaid-dialog-bar';
+          title.textContent = labels.diagram;
+          closeButton.type = 'button';
+          closeButton.className = 'text-action mermaid-close';
+          closeButton.textContent = labels.close;
+          body.className = 'mermaid-dialog-body';
+          body.tabIndex = 0;
+          bar.append(title, closeButton);
+          dialog.append(bar, body);
+          document.body.append(dialog);
+
+          let active = null;
+          closeButton.addEventListener('click', () => dialog.close());
+          dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+          dialog.addEventListener('close', () => {
+            if (!active) return;
+            active.pre.append(active.svg);
+            active.pre.style.minHeight = '';
+            active.button.focus();
+            active = null;
+          });
+
+          for (const pre of diagrams) {
+            const svg = pre.querySelector('svg');
+            const tools = pre.previousElementSibling;
+            const button = tools && tools.classList.contains('mermaid-tools') ? tools.querySelector('.mermaid-expand') : null;
+            if (!svg || !button) continue;
+            pre.tabIndex = 0;
+            pre.setAttribute('role', 'region');
+            pre.setAttribute('aria-label', labels.diagram);
+            button.addEventListener('click', () => {
+              pre.style.minHeight = pre.offsetHeight + 'px';
+              body.append(svg);
+              active = { pre, svg, button };
+              dialog.showModal();
+            });
+            button.hidden = false;
+          }
+        }
+      </script>
+    </main>
+  </body>
+</html>

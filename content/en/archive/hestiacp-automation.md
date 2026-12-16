@@ -7,7 +7,7 @@ caseUrl: /en/cases/web-cluster/
 stack: Bash, HestiaCP, WordPress, WP-CLI, SSL, DNS, Yandex Object Storage
 ---
 
-**Problem:** operating 170+ hosted websites creates repetitive manual work and recovery risk.
+**Problem:** maintaining 170 landing pages by hand took time and made recovery harder.
 
 **Action:** built repeatable Bash and Ansible workflows for provisioning, SSL, redirects, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backups.
 

@@ -24,7 +24,7 @@ for (const { locale, timezoneId } of [
     test('picks Russian on the first visit and shows the hint', async ({ page }) => {
       await page.goto('/');
       await expectRussian(page);
-      await expect(page.locator('.titlebar-controls .lang-hint')).toHaveText(ruHint);
+      await expect(page.getByRole('group', { name: 'Язык' }).getByRole('note')).toHaveText(ruHint);
     });
   });
 }
@@ -67,7 +67,7 @@ test.describe('auto language in Russia', () => {
     await page.goto('/');
     await expectRussian(page);
 
-    await page.getByRole('button', { name: 'EN' }).click();
+    await page.getByRole('button', { name: 'English' }).click();
     await expectEnglish(page);
     await expect(page.locator('.lang-hint')).toHaveCount(0);
 
@@ -80,7 +80,7 @@ test.describe('auto language in Russia', () => {
     await page.goto('/');
     await expect(page.locator('.lang-hint')).toHaveText(ruHint);
 
-    await page.getByRole('button', { name: 'RU' }).click();
+    await page.getByRole('button', { name: 'Русский' }).click();
     await expectRussian(page);
     await expect(page.locator('.lang-hint')).toHaveCount(0);
 
@@ -94,6 +94,7 @@ test.describe('auto language in Russia', () => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
       await expect(page.locator('.lang-hint')).toBeVisible();
+      await expect(page.getByRole('group', { name: 'Язык' }).getByRole('button', { name: 'Русский', pressed: true })).toBeVisible();
       const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
       expect(hasOverflow).toBe(false);
     });
@@ -107,7 +108,7 @@ test.describe('auto language outside Russia', () => {
     await page.goto('/');
     await expectEnglish(page);
 
-    await page.getByRole('button', { name: 'RU' }).click();
+    await page.getByRole('button', { name: 'Русский' }).click();
     await expectRussian(page);
 
     await page.reload();

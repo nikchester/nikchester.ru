@@ -1,9 +1,15 @@
 ---
 title: Web Cluster Operations
-summary: Repeatable operations for a 170+ site web platform.
+summary: "Archived project: automated maintenance for a platform hosting 170 landing pages."
 relatedWorkSlug: hestiacp-automation
 stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, Bash, Ansible, WP-CLI, Object Storage
 ---
+
+The platform hosted 170 landing pages. Moving a site meant repeating the same manual steps: configuring the domain, issuing a certificate, and checking permissions and backups.
+
+I moved repeatable operations into Bash and Ansible. I also turned the recovery process into a standard set of commands and documented how to run them.
+
+Routine migrations became faster and more predictable. The same steps could be run from code for the next site.
 
 ```text
 request path
@@ -18,32 +24,3 @@ operations path
   -> permissions and cache maintenance
   -> backup checks and recovery runbooks
 ```
-
-## Context
-
-The platform supports 170+ websites where manual changes quickly become slow, inconsistent, and risky.
-
-## Constraints
-
-The public case does not expose provider mapping, topology, IP addresses, private hostnames, customer names, or operational logs.
-
-## Architecture Summary
-
-The public architecture is a standard web operations stack: Nginx/HAProxy, HestiaCP, WordPress/PHP-FPM, MySQL/MariaDB, DNS, and backups to Object Storage.
-
-## Actions
-
-- Built Bash and Ansible workflows for provisioning and routine operations.
-- Automated SSL, DNS/domain setup, migrations, permissions, cache/plugin maintenance, PHP backend changes, and backup workflows.
-- Standardized recovery and repeatable setup steps through scripts and runbooks.
-
-## Results
-
-- Routine operations became faster and more predictable.
-- Manual risk decreased through repeatable scripts and playbooks.
-- Recovery and redeploy workflows moved toward hours instead of days.
-- New sites, domains, and backups became easier to scale through a standard process.
-
-## Safety Note
-
-This case intentionally omits private infrastructure layout, exact provider setup, IPs, hostnames, customer data, allowlists, credentials, and logs.

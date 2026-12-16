@@ -14,78 +14,70 @@ Citizenship: Russia. No work permit required in Armenia (EAEU).
 
 ## Summary
 
-System Administrator with experience in Linux infrastructure automation, CI/CD, and service operations. Since January 2024, I have independently managed the company's infrastructure. Seeking a DevOps role focused on Linux, automation, and deployment.
+DevOps Engineer. Built a full DevOps pipeline for an internal production service: GitLab CI/CD with tests, dev - staging - prod releases, automatic rollback, and monitoring. Manage infrastructure as code with Terraform on Proxmox VE and Ansible roles. Cut Yandex Cloud costs by 42%.
 
-Work with Ansible, Terraform, Docker, GitLab CI/CD, Prometheus, Grafana, and Loki. Automate recurring operations, maintain development and production environments, and investigate incidents. Maintain diagrams, operating procedures, and runbooks.
+Since January 2024, I have run all infrastructure of a digital agency and its client projects; since January 2026, as a DevOps Engineer. I work with developers and contractors. Seeking a DevOps role focused on Linux, CI/CD, Infrastructure as Code, monitoring and observability, and incident response.
 
 ## Core Skills
 
-- Automation and CI/CD: Ansible, Terraform, Bash, Python, Git, GitLab, GitLab CI/CD.
-- Containers and web services: Docker, Docker Compose, Nginx, HAProxy, Traefik, TLS/SSL.
-- Monitoring and logs: Prometheus, Grafana, Loki, Promtail, Zabbix, metrics exporters, and alerting.
-- Servers and networking: Linux, Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS, Bind9.
-- Data and backups: MySQL/MariaDB, PostgreSQL, Redis, Yandex Object Storage, and restore testing.
-- Security and documentation: SSH keys, nftables/iptables, fail2ban, Wiki.js, diagrams, and troubleshooting procedures.
+- Automation, IaC, and CI/CD: Ansible, Terraform, Bash, Python, TypeScript, Git, GitLab CI/CD.
+- Containers and web services: Docker, Docker Compose, Kubernetes (K3s, lab), Nginx, HAProxy, Traefik, TLS/SSL, Bitrix, WordPress.
+- Monitoring, observability, and logging: Prometheus, Grafana, Alertmanager, Loki, Promtail, Zabbix, metrics exporters.
+- Servers and networking: Linux, Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS.
+- Data and backups: MySQL/MariaDB, PostgreSQL, Redis, MinIO, Object Storage, and restore testing.
+- Security and documentation: SSH keys, nftables/iptables, fail2ban, Wiki.js, diagrams, and runbooks.
 
 ## Work Experience
 
 ### Wclik, Kazan
 
-System Administrator | January 2024 - Present
+DevOps Engineer (since 2026), System Administrator (2024-2025) | January 2024 - Present
 
-Responsible for the company's entire infrastructure. I administer Proxmox VE daily. I manage around 15 servers and VMs across four providers and infrastructure for 170+ websites.
+Wclik is a digital agency: digital marketing and lead generation, web development, landing pages, and internal SaaS products. System Administrator since January 2024, DevOps Engineer since January 2026. Run all infrastructure of the company and its client projects: around 15 servers and VMs across four providers and a Proxmox VE cluster. Work with internal product developers and contractors.
 
-#### CI/CD and Service Deployment
+#### Internal Products: Development and Full DevOps Ownership
 
-- Administer GitLab and maintain build and deployment pipelines for frontend and Java services in development and production environments.
-- Use Docker and Docker Compose for image builds, network isolation, and non-root execution. Configured access controls and protected GitLab CI/CD variables.
-- Built infrastructure for a receipt-checking service from scratch: Docker, Nginx, GitLab CI/CD, Ansible deployment, monitoring, and logs.
+- Developed a TypeScript service (NestJS, PostgreSQL, Redis, MinIO) and built its entire DevOps pipeline. The service runs in production for clients.
+- GitLab CI/CD: linting, unit and integration tests, migration compatibility checks, and Docker images tagged by commit SHA.
+- Releases flow dev - staging - prod. The deployment script runs smoke checks, takes a backup, checks health, and rolls back to the previous image. Failures and rollbacks trigger an Alertmanager alert.
+- Provision staging VMs on Proxmox VE with Terraform and configure servers with Ansible roles. Prometheus, Grafana, and Alertmanager send alerts to Telegram; backups are verified by restore.
+- I also own the second product (Laravel, Java, Nuxt, MySQL): CI/CD for three services, dev and prod, Ansible, and non-root containers.
 
-#### Terraform and Proxmox VE
+#### Reliability and Incidents
 
-- Provision Proxmox VE VMs from cloud-init templates and LXC containers with Terraform. Moved repeated configuration into shared modules.
-- Terraform creates the resources; Ansible roles then install and configure services.
+- A landing-page web server failed under load. Brought up a second server, restored the sites from backup, rebuilt the first server, and set up daily backup replication between them.
+- Investigated external API limit exhaustion incidents. Added request_id and IP logging, rate limiting, a request queue, SmartCaptcha, fail2ban, and nftables flood protection. The incidents stopped.
+- Configured alerts for availability, HTTP status codes, certificate expiry, load, and backup failures. Revised thresholds and templates to reduce noise; maintain runbooks.
 
-#### Automation for a 170+ Website Platform
+#### Infrastructure and Costs
 
-- Wrote idempotent Ansible playbooks and roles to deploy HestiaCP, Nginx, PHP-FPM, fail2ban, and metrics exporters.
-- Automated domain, DNS zone, and database creation, website migration, bulk SSL certificate issuance, and reCAPTCHA setup.
-- Tuned MariaDB for the platform's workload. Configured Yandex Object Storage backups, retention policies, and backup failure alerts.
-- Test backups by restoring them in a test environment. Server deployment and routine operations are defined in playbooks and scripts.
+- Cut Yandex Cloud costs by 42%. Built a 2-node Proxmox VE cluster with mirrored RAID and moved part of the services to it. Switched non-critical VMs to preemptible, backups to cold storage, and lowered guaranteed vCPU share to 20-50%.
+- Upgraded the cluster nodes from Proxmox VE 8 to 9 without data loss. Closed the web interface to the internet and fixed OOM-killer issues with the GitLab VM.
+- Moved GitLab, WireGuard VPN, Wiki.js, Vaultwarden, GLPI, and monitoring to the cluster. Provision VMs and LXC containers with Terraform modules.
+- Removed secrets from GitLab repositories, moved server access to SSH keys, and set up MikroTik brute-force protection and IP allowlists.
 
-#### Monitoring and Incident Investigation
+#### Client Projects
 
-- Deployed Prometheus, Grafana, Loki, Promtail, and node, nginx, and blackbox exporters. Configured alerts for availability, HTTP status codes, certificate expiry, load, and backup failures.
-- Revised alert thresholds, schedules, and templates to reduce noise.
-- Investigated external API limit exhaustion incidents in a receipt-checking service. Added request_id and IP logging, SmartCaptcha, rate limiting, a request queue, and fail2ban.
-- The observed API limit exhaustion incidents stopped after these changes. Documented troubleshooting and incident handling in a runbook.
+- 3 Bitrix projects: servers, environments, updates, Object Storage backups, migrations, and performance tuning.
+- Client web applications on Python, Laravel, Java, Node.js, and WordPress: hosting, deployment through GitLab CI/CD, and monitoring.
+- 170+ landing pages: Ansible roles for HestiaCP, Nginx, and PHP-FPM; automated domains, DNS, databases, site migration, and SSL issuance. MariaDB tuning.
 
-#### Proxmox VE and Service Migrations
+#### Team and Operations
 
-- Deployed an office Proxmox VE server. Migrated GitLab, WireGuard VPN, Wiki.js, Vaultwarden, GLPI, and monitoring from cloud infrastructure.
-- Configured subdomains, reverse proxies, and backups for the migrated services.
-- Separately migrated Bitrix24 to a VDS with RAID1 NVMe storage and FreePBX between Yandex Cloud, Aeza, and Beget.
-- Prepared backups and a test environment before migrations. Completed the migrations without data loss.
+- Conducted a technical interview and onboarded a new employee. Assign tasks to contractors and review their work.
+- Maintain runbooks, diagrams, and Wiki.js so another engineer can take over. Administer MikroTik, a backup internet link, VPN, DNS, and FreePBX.
 
-#### Team and Contractors
+## Side Projects
 
-- Conducted a technical interview and onboarded a new employee. Created a responsibility map for delegation.
-- Work with developers and external contractors. Assign tasks to contractors and review their work and documentation.
-- Maintain runbooks, diagrams, and the Wiki.js knowledge base so another engineer can take over the work.
+K3s lab on Oracle Cloud: the VM and network are defined in Terraform, an idempotent Ansible playbook installs K3s and verifies the binary's SHA-256, and the API is closed to the internet and reachable through an SSH tunnel. Single-node learning cluster, no production workload. CI: terraform validate and ansible-lint. https://github.com/nikchester/k3s-oci-lab
 
-#### Ongoing Operations
-
-Administer MikroTik routing, a backup internet connection, WireGuard/OpenVPN, DNS, proxies, and database access. Write Bash and Python utility scripts.
+Other public repositories: Prometheus, Grafana, and Loki monitoring deployed with Ansible - https://github.com/nikchester/grafana-prometheus-loki-ansible, a server with Ansible, GitHub Actions, restic backups, and monitoring - https://github.com/nikchester/minecraft-server, HestiaCP scripts - https://github.com/nikchester/HestiaCP_scripts.
 
 ## Education
 
 Kazan National Research Technical University named after A. N. Tupolev - KAI. Information Systems and Technologies. Part-time studies in progress; expected graduation in 2028.
 
 KTK KNITU. Applied Informatics, Programmer Technician. Completed secondary vocational education in 2023.
-
-## Home Lab
-
-Separate from employment: self-hosted service testing, basic Kubernetes study, and an Ollama deployment in my home lab. No production Kubernetes experience claimed.
 
 ## Languages
 

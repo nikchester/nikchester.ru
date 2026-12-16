@@ -1,11 +1,11 @@
 ---
 eyebrow: ''
 name: Nikita Chaturov
-role: DevOps Engineer
-ctaLabel: Write in Telegram
-secondaryLabel: View GitHub
+role: Infrastructure Engineer
+ctaLabel: Message me on Telegram
+secondaryLabel: View case studies
 ---
 
-I keep infrastructure understandable: servers, automation, monitoring, backups, networking, and incident troubleshooting.
+I build, launch, and maintain services for businesses.
 
-I like systems that are reproducible, observable, and documented - playbooks instead of manual steps, alerts instead of guessing, runbooks instead of tribal knowledge.
+I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.

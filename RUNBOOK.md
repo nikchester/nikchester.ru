@@ -150,4 +150,7 @@ Do not commit:
 - private screenshots/reference captures
 - generated test reports
 
-Generated CV PDFs may change after `npm run build` because `cv:build` runs in `prebuild`. Commit them only when CV content changes intentionally.
+The public CVs are the full Russian and English PDF exports from `../job-search/exports/`.
+When the CVs change, copy `Nikita_Chaturov_DevOps_RU.pdf` and `Nikita_Chaturov_DevOps_EN.pdf` to
+`public/assets/cv/nikita-chaturov-cv.ru.pdf` and `public/assets/cv/nikita-chaturov-cv.en.pdf`, respectively.
+The site build uses these checked-in files and does not regenerate them.

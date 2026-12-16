@@ -2,8 +2,8 @@
 title: Стек
 ---
 
-**Сильный production-опыт:** Linux, Debian/Ubuntu, Docker, Docker Compose, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, бэкапы, troubleshooting.
+**Основной опыт на рабочих системах:** Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE. Настраиваю резервное копирование и разбираю сбои.
 
 **Регулярная работа:** GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.
 
-**Честно добираю:** Kubernetes в домашней лаборатории. Пока не продаю это как глубокий production K8s.
+**Изучаю:** Kubernetes в домашней лаборатории.
