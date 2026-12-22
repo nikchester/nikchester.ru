@@ -16,15 +16,15 @@
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>Restored a CRM after a cyberattack on Beget - Nikita Chaturov</title>
     <style>
-      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      main { --case-width: 760px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
       article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
       .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
       h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
       .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
       .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
-      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
-      .case-body > :first-child { margin-top: 0; }
-      .case-body > :last-child { margin-bottom: 0; }
+      .case-body { overflow-wrap: anywhere; }
+      :is(.case-body, .case-narrative) > :first-child { margin-top: 0; }
+      :is(.case-body, .case-evidence) > :last-child { margin-bottom: 0; }
       h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
       pre, code { font-family: var(--mono); }
       pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
@@ -52,6 +52,11 @@
       @media (min-width: 1400px) {
         .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
       }
+      @media (min-width: 1600px) {
+        main:has(.case-evidence) { --case-width: 1200px; }
+        .case-body:has(> .case-evidence) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+        .case-evidence > :first-child { margin-top: 0; }
+      }
     </style>
   </head>
   <body>
@@ -66,7 +71,7 @@
           <p class="summary">The Bitrix24 server went offline after the cyberattack. I set up a new server in Yandex Cloud and restored the portal from backup in 34 minutes.</p>
           <div class="stack">Stack: restic, rsync, systemd, Percona Server, Terraform, Ansible, Yandex Cloud, Bitrix24, Proxmox</div>
         </header>
-        <div class="window-body case-body"><p>After a cyberattack on Beget, the client&#39;s server went offline. It held the entire Bitrix24 portal: deals, customer messages, and tasks. The 2 November backup was on a separate server, and a restore check confirmed the database could be recovered.</p>
+        <div class="window-body case-body"><div class="case-narrative"><p>After a cyberattack on Beget, the client&#39;s server went offline. It held the entire Bitrix24 portal: deals, customer messages, and tasks. The 2 November backup was on a separate server, and a restore check confirmed the database could be recovered.</p>
 <p>I provisioned a new Yandex Cloud server with Terraform and configured it with Ansible. During the transfer, the backup server&#39;s network card failed. I diagnosed the fault from a console photo and restored the connection.</p>
 <p>Restoring the database and 5.4 GB of files took 34 minutes. We moved the domain to the new server the same day.</p>
 <pre><code class="language-text">client server at Beget
@@ -76,7 +81,8 @@
   -&gt; new server in Yandex Cloud (Terraform, Ansible)
   -&gt; restored portal
 </code></pre>
-<figure>
+</div>
+<div class="case-evidence"><figure>
   <img src="/assets/cases/img/portal-restore/backups-verify.webp" width="1600" height="649" loading="lazy" alt="Backup server output: last snapshots, the connection failure on 3 November and the successful check on 8 November">
   <figcaption>Backup server: last snapshots of 2 November, the failed connection to the client server on 3 November and the weekly check on 8 November - OK, 1768 tables. The log is in Russian.</figcaption>
 </figure><figure>
@@ -88,7 +94,7 @@
 </figure><figure>
   <img src="/assets/cases/img/portal-restore/nic-fix.webp" width="1600" height="569" loading="lazy" alt="Terminal: hardware packet offload is off, the speed is 1000 Mb/s">
   <figcaption>The fix is permanent: hardware packet offload is off, the speed is 1000 Mb/s again, no new failures.</figcaption>
-</figure></div>
+</figure></div></div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';

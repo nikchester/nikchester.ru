@@ -171,6 +171,12 @@ function renderCasePage(lang, caseItem) {
   const diagramTools = `<div class="titlebar mermaid-tools"><span>${escapeHtml(diagramLabels.diagram)}</span>`
     + `<button type="button" class="text-action mermaid-expand" aria-haspopup="dialog" hidden>${escapeHtml(diagramLabels.expand)}</button></div>`;
   const bodyHtml = caseItem.html.replaceAll('<pre class="mermaid">', () => `${diagramTools}<pre class="mermaid">`);
+  // Keep figures that occur within the narrative in their original reading order.
+  const trailingFigures = bodyHtml.match(/(?:<figure\b[^>]*>(?:(?!<\/figure>)[\s\S])*<\/figure>\s*)+$/u);
+  const caseContent = trailingFigures
+    ? `<div class="case-narrative">${bodyHtml.slice(0, trailingFigures.index)}</div>\n`
+      + `<div class="case-evidence">${trailingFigures[0]}</div>`
+    : bodyHtml;
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -190,15 +196,15 @@ function renderCasePage(lang, caseItem) {
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>${title} - Nikita Chaturov</title>
     <style>
-      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      main { --case-width: 760px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
       article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
       .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
       h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
       .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
       .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
-      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
-      .case-body > :first-child { margin-top: 0; }
-      .case-body > :last-child { margin-bottom: 0; }
+      .case-body { overflow-wrap: anywhere; }
+      :is(.case-body, .case-narrative) > :first-child { margin-top: 0; }
+      :is(.case-body, .case-evidence) > :last-child { margin-bottom: 0; }
       h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
       pre, code { font-family: var(--mono); }
       pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
@@ -226,6 +232,11 @@ function renderCasePage(lang, caseItem) {
       @media (min-width: 1400px) {
         .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
       }
+      @media (min-width: 1600px) {
+        main:has(.case-evidence) { --case-width: 1200px; }
+        .case-body:has(> .case-evidence) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+        .case-evidence > :first-child { margin-top: 0; }
+      }
     </style>
   </head>
   <body>
@@ -240,7 +251,7 @@ function renderCasePage(lang, caseItem) {
           <p class="summary">${summary}</p>
           <div class="stack">${stackLabel}: ${stack}</div>
         </header>
-        <div class="window-body case-body">${bodyHtml}</div>
+        <div class="window-body case-body">${caseContent}</div>
       </article>
       <script type="module">
         import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
@@ -355,6 +366,7 @@ for (const lang of langs) {
   const hero = await readMarkdown(path.join(root, 'content', lang, 'hero.md'));
   const proof = await readMarkdown(path.join(root, 'content', lang, 'proof.md'));
   const freelance = await readMarkdown(path.join(root, 'content', lang, 'freelance.md'));
+  const approach = await readMarkdown(path.join(root, 'content', lang, 'approach.md'));
   const stack = await readMarkdown(path.join(root, 'content', lang, 'stack.md'));
   const contact = await readMarkdown(path.join(root, 'content', lang, 'contact.md'));
   const work = await readWork(lang);
@@ -365,6 +377,7 @@ for (const lang of langs) {
     hero: { ...hero.meta, html: hero.html },
     proof: { ...proof.meta, html: proof.html },
     freelance: { ...freelance.meta, html: freelance.html },
+    approach: { ...approach.meta, html: approach.html },
     stack: { ...stack.meta, html: stack.html },
     contact: { ...contact.meta, html: contact.html },
     work,

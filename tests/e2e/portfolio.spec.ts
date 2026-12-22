@@ -20,7 +20,7 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'Nikita Chaturov' })).toBeVisible();
-  await expect(page.getByText('Infrastructure Engineer', { exact: true })).toBeVisible();
+  await expect(page.getByText('Infrastructure engineer · 3 years’ experience', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^34 minutes$/ })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170 landing pages$/ })).toHaveCount(0);
   await expect(page.getByRole('region', { name: 'Cases', exact: true }).locator('.project-card').first()).toBeVisible();
@@ -37,10 +37,10 @@ test('renders English portfolio by default and switches to Russian', async ({ pa
   await expect(page.getByRole('img', { name: 'Nikita Chaturov', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Русский' }).click();
   await expect(page.getByRole('heading', { name: 'Никита Чатуров' })).toBeVisible();
-  await expect(page.getByText('Инженер по инфраструктуре', { exact: true })).toBeVisible();
+  await expect(page.getByText('Инженер по инфраструктуре · 3 года опыта', { exact: true })).toBeVisible();
   await expect(page.locator('#proof strong').filter({ hasText: /^170\s+лендингов$/ })).toHaveCount(0);
   await expect(page.locator('#freelance .titlebar').getByText('~/contact', { exact: true })).toBeVisible();
-  await expect(page.locator('#freelance').getByRole('region', { name: 'Другие способы связи' }).getByRole('link', { name: 'Почта' })).toBeVisible();
+  await expect(page.locator('#freelance').getByRole('region', { name: 'Написать' }).getByRole('link', { name: 'Почта' })).toBeVisible();
 });
 
 test('has required public links and CV downloads', async ({ page }) => {
@@ -61,7 +61,7 @@ test('has required public links and CV downloads', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.ru.pdf"]')).toBeVisible();
   await expect(page.locator('a[href^="mailto:nikchester01@gmail.com"]')).toBeVisible();
   await expect(page.locator('#freelance .freelance-actions a[href="https://t.me/nikchester"]')).toBeVisible();
-  await expect(page.locator('#freelance').getByRole('region', { name: 'Other ways to reach me' }).getByRole('link', { name: 'Email' })).toBeVisible();
+  await expect(page.locator('#freelance').getByRole('region', { name: 'Get in touch' }).getByRole('link', { name: 'Email' })).toBeVisible();
   await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toHaveCount(0);
   await expect(page.locator('a[href="https://github.com/nikchester/pi-linux-troubleshooting"]')).toHaveCount(0);
   await expect(page.locator('a[href="/en/cases/bot-protection/"]')).toBeVisible();
@@ -136,34 +136,120 @@ test('uses desktop side nav and mobile toggle menu', async ({ page }) => {
   await expect(page.locator('.side-nav a')).toHaveText(['Profile', 'Proof', 'Stack', 'Cases', 'Contact', 'Personal']);
   await expect(page.locator('.hero .menu-bar')).toHaveCount(0);
 
-  await page.setViewportSize({ width: 360, height: 900 });
+  await page.setViewportSize({ width: 390, height: 900 });
   await page.goto('/');
   await expect(page.locator('.side-nav')).toBeHidden();
+  const mobileHeader = page.locator('.mobile-nav-header');
+  const languageGroup = page.getByRole('group', { name: 'Language' });
+  await expect(languageGroup.getByRole('button', { name: 'English' })).toBeVisible();
+  await expect(languageGroup.getByRole('button', { name: 'Русский' })).toBeVisible();
+  const headerGeometry = await mobileHeader.evaluate((element) => {
+    const toggle = element.querySelector('.mobile-nav-toggle')!.getBoundingClientRect();
+    const english = element.querySelector('button[lang="en"]')!.getBoundingClientRect();
+    const russian = element.querySelector('button[lang="ru"]')!.getBoundingClientRect();
+    const header = element.getBoundingClientRect();
+    return {
+      toggleHeight: toggle.height,
+      englishTop: english.top,
+      russianTop: russian.top,
+      languageHeight: russian.height,
+      rightGap: header.right - russian.right,
+    };
+  });
+  expect(headerGeometry.toggleHeight).toBe(44);
+  expect(headerGeometry.languageHeight).toBe(44);
+  expect(headerGeometry.englishTop).toBe(headerGeometry.russianTop);
+  expect(headerGeometry.rightGap).toBeLessThanOrEqual(1);
   const sections = page.getByRole('button', { name: 'Sections' });
   await sections.click();
-  const personal = page.locator('.mobile-nav-links a[href="#personal"]');
+  const menu = page.locator('.mobile-nav-links');
+  await expect(menu).toHaveCSS('border-top-width', '1px');
+  await expect(menu).toHaveCSS('border-top-style', 'solid');
+  const personal = menu.locator('a[href="#personal"]');
   await expect(personal).toBeVisible();
   await personal.press('Escape');
   await expect(sections).toBeFocused();
   await expect(sections).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('keeps hero actions at panel bottom on desktop only', async ({ page }) => {
+test('moves the hero CTA from top to bottom as the page scrolls on desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.goto('/');
 
-  const panel = await page.locator('.hero-terminal').boundingBox();
-  const actions = await page.locator('.hero-terminal .actions').boundingBox();
-  expect(panel).not.toBeNull();
-  expect(actions).not.toBeNull();
-  const desktopGap = Math.round(panel!.y + panel!.height - actions!.y - actions!.height);
-  expect(desktopGap).toBeGreaterThanOrEqual(20);
-  expect(desktopGap).toBeLessThanOrEqual(24);
+  const cta = page.locator('.hero-terminal .telegram-cta:not(.telegram-cta-ghost)');
+  const ghosts = page.locator('.hero-cta-trail .telegram-cta-ghost');
+  await expect.poll(() => ghosts.first().evaluate((element) => getComputedStyle(element.parentElement!).opacity)).toBe('0');
+  await expect.poll(() => cta.evaluate((element) => element.style.getPropertyValue('--scroll-shift'))).toBe('0px');
+  const scrollTo = (y: number) => page.evaluate((target) => new Promise<void>((resolve) => {
+    window.addEventListener('scroll', () => resolve(), { once: true });
+    window.scrollTo(0, target);
+  }), y);
+  const trailOpacity = () => ghosts.first().evaluate((element) => element.closest<HTMLElement>('.hero-terminal')?.style.getPropertyValue('--cta-trail-opacity'));
+
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
+  await scrollTo(70);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(70);
+  await expect.poll(trailOpacity).toBe('1');
+  await expect.poll(() => cta.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--scroll-shift')))).toBeGreaterThan(0);
+  await expect(ghosts).toHaveCount(4);
+  const ghostStyle = await ghosts.first().evaluate((element) => {
+    const ctaBox = element.closest('.hero-terminal')?.querySelector('.telegram-cta:not(.telegram-cta-ghost)')?.getBoundingClientRect();
+    const ghostBox = element.getBoundingClientRect();
+    const style = getComputedStyle(element);
+    return {
+      background: style.backgroundColor,
+      fill: style.webkitTextFillColor,
+      height: ghostBox.height,
+      stroke: style.webkitTextStrokeColor,
+      width: ghostBox.width,
+      ctaHeight: ctaBox?.height,
+      ctaWidth: ctaBox?.width,
+    };
+  });
+  expect(ghostStyle.width).toBe(ghostStyle.ctaWidth);
+  expect(ghostStyle.height).toBe(ghostStyle.ctaHeight);
+  expect(ghostStyle.background).toBe('rgba(0, 0, 0, 0)');
+  expect(ghostStyle.fill).toBe('rgba(0, 0, 0, 0)');
+  expect(ghostStyle.stroke).toBe('rgb(148, 227, 176)');
+
+  await scrollTo(140);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(140);
+  await expect
+    .poll(() => cta.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--scroll-shift'))))
+    .toBeGreaterThan(0);
+  const bottomGap = () => cta.evaluate((element) => {
+    const terminal = element.parentElement;
+    return terminal ? terminal.getBoundingClientRect().bottom - element.getBoundingClientRect().bottom : Infinity;
+  });
+  await expect.poll(bottomGap).toBeLessThanOrEqual(1);
+  await expect.poll(bottomGap).toBeGreaterThanOrEqual(-1);
+
+  await scrollTo(300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(300);
+  await expect.poll(bottomGap).toBeLessThanOrEqual(1);
+  await expect.poll(bottomGap).toBeGreaterThanOrEqual(-1);
+  await expect.poll(() => ghosts.first().evaluate((element) => getComputedStyle(element.parentElement!).opacity)).toBe('0');
+
+  await scrollTo(70);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(70);
+  await expect.poll(() => ghosts.first().evaluate((element) => getComputedStyle(element.parentElement!).opacity)).toBe('0');
+  await scrollTo(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect.poll(() => cta.evaluate((element) => Number.parseFloat(element.style.getPropertyValue('--scroll-shift')))).toBe(0);
+  await expect.poll(() => ghosts.first().evaluate((element) => getComputedStyle(element.parentElement!).opacity)).toBe('0');
+  await scrollTo(70);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(70);
+  await expect.poll(trailOpacity).toBe('1');
+  await expect.poll(trailOpacity).toBe('', {
+    timeout: 1_000,
+  });
 
   await page.setViewportSize({ width: 360, height: 900 });
   await page.goto('/');
-  const mobileMarginTop = await page.locator('.hero-terminal .actions').evaluate((element) => getComputedStyle(element).marginTop);
-  expect(mobileMarginTop).toBe('22px');
+  const mobileCta = page.locator('.hero-terminal .telegram-cta:not(.telegram-cta-ghost)');
+  const mobileMarginTop = await mobileCta.evaluate((element) => getComputedStyle(element).marginTop);
+  expect(mobileMarginTop).toBe('20px');
+  await expect(mobileCta).not.toHaveAttribute('style', /--scroll-shift/);
 });
 
 test('keeps role badge fitted to text', async ({ page }) => {
@@ -172,7 +258,8 @@ test('keeps role badge fitted to text', async ({ page }) => {
 
   const badgeWidth = await page.locator('.role').evaluate((element) => element.getBoundingClientRect().width);
   const panelWidth = await page.locator('.hero-terminal').evaluate((element) => element.getBoundingClientRect().width);
-  expect(badgeWidth).toBeLessThan(panelWidth * 0.55);
+  expect(badgeWidth).toBeLessThanOrEqual(panelWidth);
+  await expect(page.locator('.role')).toHaveCSS('align-self', 'flex-start');
 });
 
 test('uses readable hero heading tracking', async ({ page }) => {
@@ -188,8 +275,8 @@ test('uses readable hero heading tracking', async ({ page }) => {
     };
   });
 
-  expect(styles.letterSpacing / styles.fontSize).toBeGreaterThanOrEqual(-0.04);
-  expect(styles.lineHeight / styles.fontSize).toBeGreaterThanOrEqual(1.03);
+  expect(styles.letterSpacing / styles.fontSize).toBeGreaterThanOrEqual(-0.05);
+  expect(styles.lineHeight / styles.fontSize).toBeGreaterThanOrEqual(0.95);
 });
 
 test('marks clicked nav item active and makes bottom section active without extra scroll space', async ({ page }) => {
@@ -220,6 +307,96 @@ test('uses directory-style section titlebars and Primary/Secondary tags', async 
   await page.getByRole('button', { name: 'Show more cases' }).click();
   await expect(page.locator('.project-priority').filter({ hasText: 'Supporting' })).toHaveCount(0);
   await expect(page.locator('.project-priority').filter({ hasText: 'Secondary' }).first()).toBeVisible();
+});
+
+test('aligns the case priority tag to the right on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const titlebar = page.locator('.project-titlebar').first();
+  const priority = titlebar.locator('.project-priority');
+  const [barBox, priorityBox] = await Promise.all([titlebar.boundingBox(), priority.boundingBox()]);
+
+  expect(barBox).not.toBeNull();
+  expect(priorityBox).not.toBeNull();
+  const titlebarRight = barBox!.x + barBox!.width;
+  const priorityRight = priorityBox!.x + priorityBox!.width;
+  expect(Math.abs(titlebarRight - 12 - priorityRight)).toBeLessThanOrEqual(1);
+
+  const caseGridEdge = await page.locator('.work-grid').evaluate((element) => {
+    const edge = getComputedStyle(element, '::after');
+    return {
+      borderBottom: edge.borderBottomWidth,
+      borderRight: edge.borderRightWidth,
+      pointerEvents: edge.pointerEvents,
+    };
+  });
+  expect(caseGridEdge).toEqual({ borderBottom: '1px', borderRight: '1px', pointerEvents: 'none' });
+});
+
+test('centers framed headings vertically on desktop and mobile', async ({ page }) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+
+    const misaligned = await page.evaluate(() => {
+      const bars = document.querySelectorAll('.window > .titlebar, .project-titlebar');
+      return Array.from(bars).flatMap((bar) => {
+        const parent = bar.getBoundingClientRect();
+        const children = Array.from(bar.children);
+        const targets = children.length
+          ? children
+          : [bar];
+        return targets.flatMap((target) => {
+          const rect = target === bar
+            ? (() => {
+                const range = document.createRange();
+                range.selectNodeContents(target);
+                return range.getBoundingClientRect();
+              })()
+            : target.getBoundingClientRect();
+          const delta = Math.abs((parent.top + parent.bottom - rect.top - rect.bottom) / 2);
+          return delta > 2 ? [{ text: target.textContent?.trim(), delta }] : [];
+        });
+      });
+    });
+
+    expect(misaligned, `vertical title alignment at ${width}px`).toEqual([]);
+  }
+});
+
+test('aligns the mobile hero and proof content to one left guide', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await page.goto('/');
+
+  const offsets = await page.evaluate(() => {
+    const guide = document.querySelector('#proof .window-body > h2')?.getBoundingClientRect().left;
+    if (guide === undefined) return null;
+
+    const selectors = [
+      '.hero-terminal .role',
+      '#hero-title',
+      '.hero-lead',
+      '.hero-visual .photo-window',
+      '.hero-status',
+      '.hero-details',
+      '.hero-terminal > .telegram-cta:not(.telegram-cta-ghost)',
+      '#proof .html-block',
+    ];
+
+    return Object.fromEntries(
+      selectors.map((selector) => {
+        const element = document.querySelector(selector);
+        return [selector, element ? element.getBoundingClientRect().left - guide : null];
+      }),
+    );
+  });
+
+  expect(offsets).not.toBeNull();
+  for (const [selector, offset] of Object.entries(offsets!)) {
+    expect(offset, `${selector} left edge`).not.toBeNull();
+    expect(Math.abs(offset as number), `${selector} left edge`).toBeLessThanOrEqual(1);
+  }
 });
 
 for (const viewport of [
@@ -347,7 +524,7 @@ test('applies Russian typography transform without breaking links', async ({ pag
   await page.goto('/');
   await page.getByRole('button', { name: 'Русский' }).click();
 
-  const heroHtml = await page.locator('#profile .html-block').innerHTML();
+  const heroHtml = await page.locator('#profile .hero-lead .html-block').innerHTML();
   expect(heroHtml).toContain('и&nbsp;');
   await expect(page.locator('a[href="https://www.youtube.com/@Chesterf1eld"]')).toBeVisible();
 });

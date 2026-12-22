@@ -32,6 +32,7 @@ export type PageContent = {
   };
   proof: { title: string; html: string };
   freelance: { title: string; html: string };
+  approach: { title: string; html: string };
   stack: { title: string; html: string };
   contact: { title: string; html: string };
   work: readonly WorkItem[];

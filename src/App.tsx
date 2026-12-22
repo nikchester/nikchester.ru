@@ -186,15 +186,15 @@ function HeroStatus({ lang }: { lang: Language }) {
 
   return (
     <div className="hero-status">
-      <span aria-hidden="true">•</span>{' '}
-      <span>{lang === 'ru' ? 'Живу в Армении' : 'I live in Armenia'}</span>{' '}
-      <span aria-hidden="true">·</span>{' '}
-      <span className="hero-local-time">
-        {lang === 'ru' ? 'У меня сейчас' : 'My local time:'}{' '}
-        <time dateTime={new Date(time).toISOString()}>{armeniaTime[lang].format(time)}</time>
-      </span>{' '}
-      <span aria-hidden="true">·</span>{' '}
-      <span>{lang === 'ru' ? 'Отвечаю в течение суток' : 'I reply within 24 hours'}</span>
+      <span className="hero-status-line">
+        <span>{lang === 'ru' ? 'Живу в Армении' : 'I live in Armenia'}</span>
+        <span aria-hidden="true">·</span>
+        <span className="hero-local-time">
+          {lang === 'ru' ? 'У меня сейчас' : 'My local time:'}{' '}
+          <time dateTime={new Date(time).toISOString()}>{armeniaTime[lang].format(time)}</time>
+        </span>
+      </span>
+      <span className="hero-status-line">{lang === 'ru' ? 'Отвечаю в течение суток' : 'I reply within 24 hours'}</span>
     </div>
   );
 }
@@ -202,11 +202,19 @@ function HeroStatus({ lang }: { lang: Language }) {
 function TelegramCta({ lang, label, descriptionId }: { lang: Language; label: string; descriptionId?: string }) {
   return (
     <a className="telegram-cta" href={siteConfig.telegramUrl} aria-label={label} aria-describedby={descriptionId}>
+      <TelegramCtaContent lang={lang} />
+    </a>
+  );
+}
+
+function TelegramCtaContent({ lang }: { lang: Language }) {
+  return (
+    <>
       {lang === 'ru' ? 'Написать' : 'Message me'}
       <svg viewBox="0 0 48 24" fill="none" aria-hidden="true">
         <path d="M2 12h42m-10-9 10 9-10 9" stroke="currentColor" strokeWidth="2.5" />
       </svg>
-    </a>
+    </>
   );
 }
 
@@ -219,33 +227,139 @@ function Hero({
 }) {
   const text = labels[lang];
   const [showAnsi, setShowAnsi] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const heroTemplate = document.createElement('template');
+  heroTemplate.innerHTML = content.hero.html;
+  const paragraphs = Array.from(heroTemplate.content.children);
+  const leadHtml = paragraphs[0]?.outerHTML ?? '';
+  const detailsHtml = paragraphs.slice(1).map((paragraph) => paragraph.outerHTML).join('');
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const terminal = hero?.querySelector<HTMLElement>('.hero-terminal');
+    const cta = terminal?.querySelector<HTMLElement>('.telegram-cta:not(.telegram-cta-ghost)');
+    if (!hero || !terminal || !cta) return;
+
+    const desktop = window.matchMedia('(min-width: 781px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const trailProperties = ['--cta-trail-1', '--cta-trail-2', '--cta-trail-3', '--cta-trail-4'];
+    let frame = 0;
+    let trailHideTimer = 0;
+
+    const hideTrail = () => {
+      window.clearTimeout(trailHideTimer);
+      trailHideTimer = 0;
+      terminal.style.removeProperty('--cta-trail-opacity');
+    };
+
+    const updatePosition = () => {
+      frame = 0;
+      if (!desktop.matches || reducedMotion.matches) {
+        cta.style.removeProperty('--scroll-shift');
+        trailProperties.forEach((property) => terminal.style.removeProperty(property));
+        hideTrail();
+        return;
+      }
+
+      const scrollY = window.scrollY;
+      const currentShift = Number.parseFloat(cta.style.getPropertyValue('--scroll-shift')) || 0;
+      const availableTravel = Math.max(
+        0,
+        terminal.getBoundingClientRect().bottom - cta.getBoundingClientRect().bottom + currentShift,
+      );
+      const scrollRange = 140;
+      const progress = Math.min(1, Math.max(0, scrollY / scrollRange));
+      const origin = cta.offsetTop;
+      trailProperties.forEach((property, index) => {
+        const step = (index + 1) / (trailProperties.length + 1);
+        terminal.style.setProperty(property, `${origin + availableTravel * step}px`);
+      });
+      cta.style.setProperty('--scroll-shift', `${availableTravel * progress}px`);
+    };
+
+    const schedulePosition = () => {
+      if (!frame) frame = window.requestAnimationFrame(updatePosition);
+    };
+    const resizeObserver = new ResizeObserver(schedulePosition);
+    resizeObserver.observe(terminal);
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const currentShift = Number.parseFloat(cta.style.getPropertyValue('--scroll-shift')) || 0;
+      const availableTravel = Math.max(
+        0,
+        terminal.getBoundingClientRect().bottom - cta.getBoundingClientRect().bottom + currentShift,
+      );
+      const nextProgress = Math.min(1, Math.max(0, scrollY / 140));
+      const nextShift = availableTravel * nextProgress;
+
+      if (desktop.matches && !reducedMotion.matches && nextShift > currentShift + 0.5) {
+        terminal.style.setProperty('--cta-trail-opacity', '1');
+        window.clearTimeout(trailHideTimer);
+        trailHideTimer = window.setTimeout(hideTrail, 300);
+      } else {
+        hideTrail();
+      }
+
+      schedulePosition();
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', schedulePosition);
+    desktop.addEventListener('change', schedulePosition);
+    reducedMotion.addEventListener('change', schedulePosition);
+    void document.fonts.ready.then(schedulePosition);
+    schedulePosition();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', schedulePosition);
+      desktop.removeEventListener('change', schedulePosition);
+      reducedMotion.removeEventListener('change', schedulePosition);
+      resizeObserver.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+      hideTrail();
+      cta.style.removeProperty('--scroll-shift');
+      trailProperties.forEach((property) => terminal.style.removeProperty(property));
+    };
+  }, []);
 
   return (
-    <section id="profile" className="hero window" aria-labelledby="hero-title">
-      <TitleBar title="nikchester@portfolio:~" lang={lang}>
-        <HeroStatus lang={lang} />
-      </TitleBar>
+    <section id="profile" ref={heroRef} className="hero window" aria-labelledby="hero-title">
+      <TitleBar title="nikchester@portfolio:~" lang={lang} />
       <div className="hero-grid window-body">
         <div className="hero-terminal">
-          <h1 id="hero-title">{protectEnglishHeading(content.hero.name, lang)}</h1>
           <p className="role">{content.hero.role}</p>
-          <HtmlBlock html={content.hero.html} />
-          <div className="actions">
-            <TelegramCta lang={lang} label={content.hero.ctaLabel} />
-            <a className="text-action" href="#work">{content.hero.secondaryLabel}</a>
+          <h1 id="hero-title">{protectEnglishHeading(content.hero.name, lang)}</h1>
+          <div className="hero-lead"><HtmlBlock html={leadHtml} /></div>
+          <div className="hero-details"><HtmlBlock html={detailsHtml} /></div>
+          <div className="hero-cta-trail" aria-hidden="true">
+            {['--cta-trail-1', '--cta-trail-2', '--cta-trail-3', '--cta-trail-4'].map((position) => (
+              <span
+                className="telegram-cta telegram-cta-ghost"
+                key={position}
+                style={{ top: `var(${position})` }}
+              >
+                <TelegramCtaContent lang={lang} />
+              </span>
+            ))}
           </div>
+          <TelegramCta lang={lang} label={content.hero.ctaLabel} />
         </div>
-        <button
-          type="button"
-          className={`photo-window ${showAnsi ? 'show-ansi' : ''}`}
-          onClick={() => setShowAnsi((value) => !value)}
-          aria-pressed={showAnsi}
-        >
-          <span className="photo-stack">
-            <img className="photo-original" src={siteConfig.photo} alt={text.photoAlt} width={480} height={480} />
-            <img className="photo-ansi" src={siteConfig.ansiPhoto} alt="" aria-hidden="true" width={480} height={480} />
-          </span>
-        </button>
+        <div className="hero-visual">
+          <button
+            type="button"
+            className={`photo-window ${showAnsi ? 'show-ansi' : ''}`}
+            onClick={() => setShowAnsi((value) => !value)}
+            aria-pressed={showAnsi}
+          >
+            <span className="photo-stack">
+              <img className="photo-original" src={siteConfig.photo} alt={text.photoAlt} width={480} height={640} />
+              <img className="photo-ansi" src={siteConfig.ansiPhoto} alt="" aria-hidden="true" width={480} height={640} />
+            </span>
+          </button>
+          <HeroStatus lang={lang} />
+        </div>
       </div>
     </section>
   );
@@ -340,9 +454,17 @@ function FreelancePanel({ content, lang }: { content: PageContent; lang: Languag
   const text = labels[lang];
 
   return (
-    <Window title={text.freelance} lang={lang} id="freelance" className="freelance-window terminal-window" pathName="contact">
-      <h2>{content.freelance.title}</h2>
-      <HtmlBlock html={content.freelance.html} />
+    <Window title={text.freelance} lang={lang} id="freelance" className="freelance-window" pathName="contact">
+      <div className="contact-columns">
+        <section className="contact-copy" aria-labelledby="contact-help-title">
+          <h2 id="contact-help-title">{content.freelance.title}</h2>
+          <HtmlBlock html={content.freelance.html} />
+        </section>
+        <section className="contact-copy" aria-labelledby="contact-approach-title">
+          <h2 id="contact-approach-title">{content.approach.title}</h2>
+          <HtmlBlock html={content.approach.html} />
+        </section>
+      </div>
       <div className="freelance-actions">
         <TelegramCta lang={lang} label={text.contactViaTelegram} descriptionId="freelance-prompt" />
         <div id="freelance-prompt" className="freelance-prompt">
@@ -568,7 +690,15 @@ function SideNav({ lang }: { lang: Language }) {
   );
 }
 
-function MobileNav({ lang }: { lang: Language }) {
+function MobileNav({
+  lang,
+  auto,
+  setLang,
+}: {
+  lang: Language;
+  auto: boolean;
+  setLang: (lang: Language) => void;
+}) {
   const text = labels[lang];
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -581,7 +711,27 @@ function MobileNav({ lang }: { lang: Language }) {
         toggle.current?.focus();
       }
     }}>
-      <button ref={toggle} className="text-action" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>{text.sections}</button>
+      <div className="mobile-nav-header">
+        <button
+          ref={toggle}
+          className="mobile-nav-toggle"
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            {open
+              ? <path d="m3 3 10 10M13 3 3 13" />
+              : <path d="M2 4h12M2 8h12M2 12h12" />}
+          </svg>
+          <span>{text.sections}</span>
+        </button>
+        <div className="mobile-language-options" role="group" aria-label={text.language}>
+          <button type="button" lang="en" aria-label="English" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+          <button type="button" lang="ru" aria-label="Русский" aria-pressed={lang === 'ru'} onClick={() => setLang('ru')}>Русский</button>
+        </div>
+      </div>
+      {auto ? <span className="lang-hint mobile-lang-hint" role="note">{text.langAuto}</span> : null}
       {open ? (
         <div className="mobile-nav-links">
           {navItems.map(([id, key]) => (
@@ -670,6 +820,7 @@ function installAnalytics() {
 
 export function App() {
   const [{ lang, auto }, setLanguageChoice] = useState(detectLanguage);
+  const [compactNavigation, setCompactNavigation] = useState(() => window.matchMedia('(max-width: 1179px)').matches);
   const content = siteContent[lang] as PageContent;
   const text = labels[lang];
 
@@ -680,17 +831,23 @@ export function App() {
 
   useEffect(() => updateHead(lang), [lang]);
   useEffect(() => installAnalytics(), []);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 1179px)');
+    const updateNavigationMode = () => setCompactNavigation(query.matches);
+    query.addEventListener('change', updateNavigationMode);
+    return () => query.removeEventListener('change', updateNavigationMode);
+  }, []);
 
   return (
     <main className="desktop-shell">
       <div className="page-navigation">
         <SideNav lang={lang} />
-        <MobileNav lang={lang} />
-        <LanguageSwitch lang={lang} auto={auto} setLang={setLang} />
+        <MobileNav lang={lang} auto={auto && compactNavigation} setLang={setLang} />
+        <LanguageSwitch lang={lang} auto={auto && !compactNavigation} setLang={setLang} />
       </div>
       <Hero content={content} lang={lang} />
       <div className="window-row evidence-row">
-        <Window title={content.proof.title} lang={lang} id="proof" className="proof-window terminal-window log-window" status={text.terminalReady}>
+        <Window title={content.proof.title} lang={lang} id="proof" className="proof-window log-window" status={text.terminalReady}>
           <h2>{content.proof.title}</h2>
           <HtmlBlock html={content.proof.html} />
         </Window>
