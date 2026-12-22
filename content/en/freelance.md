@@ -1,8 +1,7 @@
 ---
-title: Services
+title: How I can help
 ---
 
-- **Launch or move a website.** I’ll prepare the server and set up backups.
-- **New product or internal tool.** I’ll design the interface, build the application, and launch it.
-- **Website or server outage.** I’ll investigate the cause and help restore service.
-- **Routine maintenance.** I’ll automate recurring tasks and set up outage alerts.
+I build and launch digital products, set up infrastructure, and automate business operations. I take on new projects and help with existing ones.
+
+If you have an idea or a task but are not sure how to make it happen, let’s discuss it.

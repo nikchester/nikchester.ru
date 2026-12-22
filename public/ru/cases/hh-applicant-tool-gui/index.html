@@ -16,15 +16,15 @@
     <meta property="og:image" content="https://nikchester.ru/og-image.svg" />
     <title>Автоотклики HH, Windows-приложение для откликов - Nikita Chaturov</title>
     <style>
-      main { --case-width: 920px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
+      main { --case-width: 760px; --case-top: 28px; width: min(var(--case-width), calc(100% - 28px)); margin: 0 auto; padding: var(--case-top) 0 14px; }
       article > .titlebar { background: var(--active-chrome); overflow-wrap: anywhere; }
       .case-intro { background: var(--bg); border-bottom: 1px solid var(--line); }
       h1 { font-size: clamp(1.85rem, 4.2vw, 3rem); line-height: 1.1; letter-spacing: -.035em; margin: 0 0 12px; overflow-wrap: anywhere; text-wrap: balance; }
       .summary { color: var(--muted); font-size: 1.05rem; max-width: 68ch; margin: 0; }
       .stack { color: var(--amber); font-family: var(--mono); font-size: .82rem; margin: 14px 0 0; overflow-wrap: anywhere; }
-      .case-body { max-width: 82ch; overflow-wrap: anywhere; }
-      .case-body > :first-child { margin-top: 0; }
-      .case-body > :last-child { margin-bottom: 0; }
+      .case-body { overflow-wrap: anywhere; }
+      :is(.case-body, .case-narrative) > :first-child { margin-top: 0; }
+      :is(.case-body, .case-evidence) > :last-child { margin-bottom: 0; }
       h2 { font-size: clamp(1.18rem, 2vw, 1.45rem); line-height: 1.2; margin: 26px 0 10px; }
       pre, code { font-family: var(--mono); }
       pre:not(.mermaid) { background: var(--bg); border: 1px solid var(--line); color: var(--text); overflow-x: auto; padding: 16px; }
@@ -51,6 +51,11 @@
       }
       @media (min-width: 1400px) {
         .case-nav { position: fixed; top: var(--case-top); right: calc(50% + var(--case-width) / 2 + 24px); background: transparent; padding: 0; margin: 0; box-shadow: none; }
+      }
+      @media (min-width: 1600px) {
+        main:has(.case-evidence) { --case-width: 1200px; }
+        .case-body:has(> .case-evidence) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+        .case-evidence > :first-child { margin-top: 0; }
       }
     </style>
   </head>

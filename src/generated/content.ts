@@ -5,26 +5,30 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Nikita Chaturov",
-      "role": "Infrastructure Engineer",
+      "role": "Infrastructure engineer · 3 years’ experience",
       "ctaLabel": "Message me on Telegram",
       "secondaryLabel": "View case studies",
-      "html": "<p>I build, launch, and maintain services for businesses.</p>\n<p>I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.</p>"
+      "html": "<p>I launch services, resolve outages, and reduce server costs.</p>\n<p>Since 2024, I have been responsible for infrastructure at an agency and for its clients. I take on new kinds of work, too. I manage projects from the initial idea through launch and ongoing support. I choose technologies to fit the budget and growth plans.</p>"
     },
     "proof": {
       "title": "Project results",
       "html": "<ul>\n<li><strong>TypeScript and NestJS service.</strong> I built it and launched it for clients. I test updates in a staging environment before release. If the live service fails its post-release check, the system automatically restores the previous version.</li>\n<li><strong>Web product built with Laravel, Java, and Nuxt.</strong> I set up builds and deployments for three services in development and production. I manage server configuration with Ansible and run the services in containers without root privileges.</li>\n<li><strong>42% lower</strong> Yandex Cloud costs. I moved some services to a cluster I built and switched backups to cheaper storage.</li>\n<li><strong>34 minutes</strong> to <a href=\"/en/cases/portal-restore/\">restore a CRM</a> from backup on a new server after a cyberattack on Beget.</li>\n<li><strong>Six AI agents</strong> on a <a href=\"/en/cases/paperclip-agent-team/\">Paperclip team</a> manage tasks, review code, and ship routine updates. I defined their roles and approve risky changes myself.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Services",
-      "html": "<ul>\n<li><strong>Launch or move a website.</strong> I’ll prepare the server and set up backups.</li>\n<li><strong>New product or internal tool.</strong> I’ll design the interface, build the application, and launch it.</li>\n<li><strong>Website or server outage.</strong> I’ll investigate the cause and help restore service.</li>\n<li><strong>Routine maintenance.</strong> I’ll automate recurring tasks and set up outage alerts.</li>\n</ul>"
+      "title": "How I can help",
+      "html": "<p>I build and launch digital products, set up infrastructure, and automate business operations. I take on new projects and help with existing ones.</p>\n<p>If you have an idea or a task but are not sure how to make it happen, let’s discuss it.</p>"
+    },
+    "approach": {
+      "title": "How I work",
+      "html": "<p>I prefer to discuss a project on a call instead of sending long messages.</p>\n<p>If I need to record the call, I’ll tell you in advance. After the call, I’ll send a short summary of what we discussed and agreed.</p>\n<p>I agree on key decisions with you. You can follow progress on a shared Kanban board.</p>"
     },
     "stack": {
       "title": "Stack",
       "html": "<p><strong>Strong production experience:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE, backups, troubleshooting.</p>\n<p><strong>Regular work:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Learning:</strong> Kubernetes in a home lab.</p>"
     },
     "contact": {
-      "title": "Other ways to reach me",
-      "html": "<p>Tell me what you need, what outcome you expect, and when you need it. We’ll discuss the scope and cost.</p>"
+      "title": "Get in touch",
+      "html": "<p>Tell me about your project. We’ll discuss what needs to be done, how long it will take, and what it will cost.</p>"
     },
     "work": [
       {
@@ -220,26 +224,30 @@ export const siteContent = {
     "hero": {
       "eyebrow": "",
       "name": "Никита Чатуров",
-      "role": "Инженер по инфраструктуре",
+      "role": "Инженер по инфраструктуре · 3 года опыта",
       "ctaLabel": "Написать в Telegram",
       "secondaryLabel": "Посмотреть кейсы",
-      "html": "<p>Разрабатываю, запускаю и сопровождаю сервисы для бизнеса.</p>\n<p>Настраиваю серверы и мониторинг. Автоматизирую обновления: если новая версия не проходит проверку, система возвращает предыдущую. Проверяю, что сервис можно восстановить из резервной копии.</p>"
+      "html": "<p>Запускаю сервисы, устраняю сбои и снижаю расходы на серверы.</p>\n<p>С 2024 года отвечаю за инфраструктуру агентства и его клиентов. Берусь и за новые для себя задачи. Самостоятельно веду проекты от замысла до запуска и сопровождения. Выбираю технологии с учётом бюджета и планов развития.</p>"
     },
     "proof": {
       "title": "Результаты работы",
       "html": "<ul>\n<li><strong>Сервис на TypeScript и NestJS.</strong> Разработал его и запустил у клиентов. Перед выпуском проверяю обновления на отдельном стенде. Если рабочая версия не проходит проверку после обновления, система автоматически возвращает предыдущую.</li>\n<li><strong>Веб-продукт на Laravel, Java и Nuxt.</strong> Настроил сборку и выпуск трёх сервисов в среде разработки и на рабочих серверах. Настройки серверов описал в Ansible, а сервисы запускаю в контейнерах без прав администратора.</li>\n<li><strong>На 42%</strong> снизил расходы в Yandex Cloud. Перенёс часть сервисов на кластер, который собрал сам. Резервные копии перевёл в более дешёвое хранилище.</li>\n<li>За <strong>34 минуты</strong> <a href=\"/ru/cases/portal-restore/\">восстановил CRM</a> из резервной копии на новом сервере после кибератаки на Beget.</li>\n<li><strong>Шесть ИИ-агентов</strong> в <a href=\"/ru/cases/paperclip-agent-team/\">команде Paperclip</a> ведут задачи, проверяют код и выпускают обычные обновления. Я распределил роли и сам согласую рискованные изменения.</li>\n</ul>"
     },
     "freelance": {
-      "title": "Услуги",
-      "html": "<ul>\n<li><strong>Запуск или перенос сайта.</strong> Подготовлю сервер и настрою резервное копирование.</li>\n<li><strong>Новый продукт или внутренняя система.</strong> Спроектирую интерфейс, разработаю и запущу приложение.</li>\n<li><strong>Сбой на сайте или сервере.</strong> Найду причину и помогу восстановить работу.</li>\n<li><strong>Регулярное обслуживание.</strong> Автоматизирую повторяющиеся операции и настрою уведомления о сбоях.</li>\n</ul>"
+      "title": "С чем помогу",
+      "html": "<p>Разрабатываю и запускаю цифровые продукты, выстраиваю инфраструктуру и автоматизирую работу бизнеса. Берусь за новые проекты и подключаюсь к существующим.</p>\n<p>Если у вас есть идея или задача, но пока непонятно, как её реализовать, — давайте обсудим.</p>"
+    },
+    "approach": {
+      "title": "Как я работаю",
+      "html": "<p>Вместо долгой переписки предпочитаю созвониться и обсудить проект.</p>\n<p>Если нужно записать созвон, заранее предупреждаю вас об этом. После созвона составляю короткий отчёт: что обсудили и о чём договорились.</p>\n<p>Ключевые решения согласую с вами. На общей канбан-доске виден ход работы.</p>"
     },
     "stack": {
       "title": "Стек",
       "html": "<p><strong>Основной опыт на рабочих системах:</strong> Linux, Debian/Ubuntu, Docker, Docker Compose, Terraform, Ansible, Bash, Nginx, Prometheus, Grafana, Proxmox VE. Настраиваю резервное копирование и разбираю сбои.</p>\n<p><strong>Регулярная работа:</strong> GitLab CI/CD, Loki, Zabbix, HAProxy, PostgreSQL, MySQL/MariaDB, DNS, WireGuard, MikroTik, Yandex Cloud, Python.</p>\n<p><strong>Изучаю:</strong> Kubernetes в домашней лаборатории.</p>"
     },
     "contact": {
-      "title": "Другие способы связи",
-      "html": "<p>Опишите задачу, ожидаемый результат и желаемый срок. Обсудим объём работ и стоимость.</p>"
+      "title": "Написать",
+      "html": "<p>Расскажите о вашем проекте. Обсудим, что нужно сделать, сколько это займёт и сколько будет стоить.</p>"
     },
     "work": [
       {

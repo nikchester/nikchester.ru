@@ -1,11 +1,11 @@
 ---
 eyebrow: ''
 name: Nikita Chaturov
-role: Infrastructure Engineer
+role: Infrastructure engineer · 3 years’ experience
 ctaLabel: Message me on Telegram
 secondaryLabel: View case studies
 ---
 
-I build, launch, and maintain services for businesses.
+I launch services, resolve outages, and reduce server costs.
 
-I set up servers and monitoring. I automate releases so the system rolls back if a new version fails its checks. I test that services can be restored from backups.
+Since 2024, I have been responsible for infrastructure at an agency and for its clients. I take on new kinds of work, too. I manage projects from the initial idea through launch and ongoing support. I choose technologies to fit the budget and growth plans.

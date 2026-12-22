@@ -1,5 +1,5 @@
 ---
-title: Other ways to reach me
+title: Get in touch
 ---
 
-Tell me what you need, what outcome you expect, and when you need it. We’ll discuss the scope and cost.
+Tell me about your project. We’ll discuss what needs to be done, how long it will take, and what it will cost.
