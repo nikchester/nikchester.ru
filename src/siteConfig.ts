@@ -2,7 +2,7 @@ export const siteConfig = {
   siteUrl: 'https://nikchester.ru',
   name: 'Nikita Chaturov',
   description: 'I build, launch, and maintain services for businesses. I set up monitoring and automatic rollbacks, and test recovery from backups.',
-  telegramUrl: 'https://t.me/nikchester',
+  telegramUrl: 'https://t.me/nikchester1',
   githubUrl: 'https://github.com/nikchester',
   linkedinUrl: 'https://www.linkedin.com/in/nikita-chaturov-8625a5281/',
   kworkUrl: 'https://kwork.ru/user/nikchester',

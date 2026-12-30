@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const publicLinks = [
-  'https://t.me/nikchester',
+  'https://t.me/nikchester1',
   'https://github.com/nikchester',
   'https://www.linkedin.com/in/nikita-chaturov-8625a5281/',
   'https://www.fiverr.com/s/DmQQ6gA',
@@ -60,7 +60,7 @@ test('has required public links and CV downloads', async ({ page }) => {
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.en.pdf"]')).toBeVisible();
   await expect(page.locator('a[href="/assets/cv/nikita-chaturov-cv.ru.pdf"]')).toBeVisible();
   await expect(page.locator('a[href^="mailto:nikchester01@gmail.com"]')).toBeVisible();
-  await expect(page.locator('#freelance .freelance-actions a[href="https://t.me/nikchester"]')).toBeVisible();
+  await expect(page.locator('#freelance .freelance-actions a[href="https://t.me/nikchester1"]')).toBeVisible();
   await expect(page.locator('#freelance').getByRole('region', { name: 'Get in touch' }).getByRole('link', { name: 'Email' })).toBeVisible();
   await expect(page.locator('a[href="/en/cases/web-cluster/"]')).toHaveCount(0);
   await expect(page.locator('a[href="https://github.com/nikchester/pi-linux-troubleshooting"]')).toHaveCount(0);
@@ -74,6 +74,20 @@ const marketplaceLinks = [
 ];
 
 for (const lang of ['EN', 'RU']) {
+  test(`uses the work Telegram in ${lang}`, async ({ page }) => {
+    await page.goto('/');
+    if (lang === 'RU') await page.locator('html').getByRole('button', { name: 'Русский' }).click();
+
+    const telegram = 'https://t.me/nikchester1';
+    const buttons = page.locator('a.telegram-cta');
+    await expect(buttons).toHaveCount(2);
+    for (const button of await buttons.all()) {
+      await expect(button).toHaveAttribute('href', telegram);
+    }
+    const metadata = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}');
+    expect(metadata.sameAs.filter((url: string) => url.startsWith('https://t.me/'))).toEqual([telegram]);
+  });
+
   test(`shows Fiverr, Upwork and Kwork in ${lang}`, async ({ page }) => {
     await page.goto('/');
     if (lang === 'RU') await page.getByRole('button', { name: 'Русский' }).click();

@@ -3,7 +3,7 @@ name: Nikita Chaturov
 title: DevOps Engineer
 location: Gyumri, Armenia
 email: nikchester01@gmail.com
-telegram: https://t.me/nikchester
+telegram: https://t.me/nikchester1
 github: https://github.com/nikchester
 linkedin: https://www.linkedin.com/in/nikita-chaturov-8625a5281/
 ---
@@ -16,24 +16,27 @@ Citizenship: Russia. No work permit required in Armenia (EAEU).
 
 DevOps Engineer. Built a full DevOps pipeline for an internal production service: GitLab CI/CD with tests, dev - staging - prod releases, automatic rollback, and monitoring. Manage infrastructure as code with Terraform on Proxmox VE and Ansible roles. Cut Yandex Cloud costs by 42%.
 
-Since January 2024, I have run all infrastructure of a digital agency and its client projects; since January 2026, as a DevOps Engineer. I work with developers and contractors. Seeking a DevOps role focused on Linux, CI/CD, Infrastructure as Code, monitoring and observability, and incident response.
+Since January 2024, I have run all infrastructure of a B2B company and its client projects; since January 2026, as a DevOps Engineer. I work with developers and contractors. Seeking a remote DevOps or SRE role focused on Linux, CI/CD, Infrastructure as Code, monitoring and observability, and incident response.
 
 ## Core Skills
 
-- Automation, IaC, and CI/CD: Ansible, Terraform, Bash, Python, TypeScript, Git, GitLab CI/CD.
+- Automation and CI/CD: Ansible, Terraform, Bash, Python, TypeScript, Git, GitLab CI/CD.
 - Containers and web services: Docker, Docker Compose, Kubernetes (K3s, lab), Nginx, HAProxy, Traefik, TLS/SSL, Bitrix, WordPress.
-- Monitoring, observability, and logging: Prometheus, Grafana, Alertmanager, Loki, Promtail, Zabbix, metrics exporters.
-- Servers and networking: Linux, Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS.
-- Data and backups: MySQL/MariaDB, PostgreSQL, Redis, MinIO, Object Storage, and restore testing.
-- Security and documentation: SSH keys, nftables/iptables, fail2ban, Wiki.js, diagrams, and runbooks.
+- Monitoring and alerting: Prometheus, Grafana, Alertmanager, Loki, Promtail, Zabbix, metrics exporters.
+- Linux and infrastructure: Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS.
+- Data, security, and operations: MySQL/MariaDB, PostgreSQL, Redis, MinIO, Object Storage, restore testing, SSH, nftables/iptables, fail2ban, Wiki.js, runbooks.
 
 ## Work Experience
 
 ### Wclik, Kazan
 
-DevOps Engineer (since 2026), System Administrator (2024-2025) | January 2024 - Present
+*B2B company: business process automation in Bitrix24 CRM, in-house AI products, business telephony, and digital marketing.*
 
-Wclik is a digital agency: digital marketing and lead generation, web development, landing pages, and internal SaaS products. System Administrator since January 2024, DevOps Engineer since January 2026. Run all infrastructure of the company and its client projects: around 15 servers and VMs across four providers and a Proxmox VE cluster. Work with internal product developers and contractors.
+**DevOps Engineer** | January 2026 - Present
+
+**System Administrator** | January 2024 - December 2025
+
+Run all infrastructure of the company and its client projects: around 15 servers and VMs across four providers and a Proxmox VE cluster. Work with internal product developers and contractors.
 
 #### Internal Products: Development and Full DevOps Ownership
 
@@ -67,15 +70,27 @@ Wclik is a digital agency: digital marketing and lead generation, web developmen
 - Conducted a technical interview and onboarded a new employee. Assign tasks to contractors and review their work.
 - Maintain runbooks, diagrams, and Wiki.js so another engineer can take over. Administer MikroTik, a backup internet link, VPN, DNS, and FreePBX.
 
-## Side Projects
+## Selected GitHub Projects
 
-K3s lab on Oracle Cloud: the VM and network are defined in Terraform, an idempotent Ansible playbook installs K3s and verifies the binary's SHA-256, and the API is closed to the internet and reachable through an SSH tunnel. Single-node learning cluster, no production workload. CI: terraform validate and ansible-lint. https://github.com/nikchester/k3s-oci-lab
+### Call Reporter - local transcription and meeting reports
 
-Other public repositories: Prometheus, Grafana, and Loki monitoring deployed with Ansible - https://github.com/nikchester/grafana-prometheus-loki-ansible, a server with Ansible, GitHub Actions, restic backups, and monitoring - https://github.com/nikchester/minecraft-server, HestiaCP scripts - https://github.com/nikchester/HestiaCP_scripts.
+Built a Python CLI that extracts audio with FFmpeg, transcribes it locally with Whisper, and uses Claude to create Markdown reports. Cached transcripts can generate new reports without repeating transcription. [GitHub: call-reporter](https://github.com/nikchester/call-reporter)
+
+### Week Planner - Super Productivity plugin
+
+Built a weekly planning plugin with synced data, category hour limits, and a kanban board. Added tests for key behavior. [GitHub: sp-week-planner](https://github.com/nikchester/sp-week-planner)
+
+### Portfolio website and CI/CD
+
+Built a React and TypeScript site. GitHub Actions builds and deploys it to GitHub Pages, then checks types, lint, Playwright, and Lighthouse. [GitHub: nikchester.ru](https://github.com/nikchester/nikchester.ru)
+
+### K3s on Oracle Cloud
+
+Single-node learning lab: Terraform provisions the VM and network; Ansible installs K3s and verifies its SHA-256. CI checks the configuration, and SSH tunneling protects API access. [GitHub: k3s-oci-lab](https://github.com/nikchester/k3s-oci-lab)
 
 ## Education
 
-Kazan National Research Technical University named after A. N. Tupolev - KAI. Information Systems and Technologies. Part-time studies in progress; expected graduation in 2028.
+Kazan National Research Technical University named after A. N. Tupolev - KAI. Information Systems and Technologies. Bachelor's degree in progress (part-time); expected graduation in 2028.
 
 KTK KNITU. Applied Informatics, Programmer Technician. Completed secondary vocational education in 2023.
 
