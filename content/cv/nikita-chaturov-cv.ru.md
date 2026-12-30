@@ -3,7 +3,7 @@ name: Никита Чатуров
 title: DevOps-инженер
 location: г. Гюмри, Армения
 email: nikchester01@gmail.com
-telegram: https://t.me/nikchester
+telegram: https://t.me/nikchester1
 github: https://github.com/nikchester
 linkedin: https://www.linkedin.com/in/nikita-chaturov-8625a5281/
 ---
@@ -16,24 +16,27 @@ linkedin: https://www.linkedin.com/in/nikita-chaturov-8625a5281/
 
 DevOps-инженер. Построил полный DevOps-контур для внутреннего сервиса в продакшене: GitLab CI/CD с тестами, dev - staging - prod, автооткат и мониторинг. Описал инфраструктуру кодом: Terraform на Proxmox VE и Ansible-роли. Снизил расходы в Yandex Cloud на 42%.
 
-С января 2024 года веду всю инфраструктуру digital-агентства и клиентских проектов, с января 2026 года - в должности DevOps-инженера. Работаю с разработчиками и подрядчиками. Ищу DevOps-роль с упором на Linux, CI/CD, IaC и мониторинг.
+С января 2024 года веду всю инфраструктуру B2B-компании и клиентских проектов, с января 2026 года - в должности DevOps-инженера. Работаю с разработчиками и подрядчиками. Ищу удалённую работу DevOps- или SRE-инженером: Linux, CI/CD, IaC и мониторинг.
 
 ## Основные навыки
 
-- Автоматизация, IaC и CI/CD: Ansible, Terraform, Bash, Python, TypeScript, Git, GitLab CI/CD.
+- Автоматизация и CI/CD: Ansible, Terraform, Bash, Python, TypeScript, Git, GitLab CI/CD.
 - Контейнеры и веб-сервисы: Docker, Docker Compose, Kubernetes (K3s, учебный стенд), Nginx, HAProxy, Traefik, TLS/SSL, Bitrix, WordPress.
-- Мониторинг, логирование и алертинг: Prometheus, Grafana, Alertmanager, Loki, Promtail, Zabbix, экспортеры метрик.
-- Серверы и сети: Linux, Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS.
-- Данные и резервное копирование: MySQL/MariaDB, PostgreSQL, Redis, MinIO, Object Storage, проверка восстановления.
-- Безопасность и документация: SSH-ключи, nftables/iptables, fail2ban, Wiki.js, схемы и runbook.
+- Мониторинг и алертинг: Prometheus, Grafana, Alertmanager, Loki, Promtail, Zabbix, экспортеры метрик.
+- Linux и инфраструктура: Debian, Ubuntu, Proxmox VE, Yandex Cloud, MikroTik, WireGuard, OpenVPN, DNS.
+- Данные, безопасность и эксплуатация: MySQL/MariaDB, PostgreSQL, Redis, MinIO, Object Storage, восстановление из бэкапов, SSH, nftables/iptables, fail2ban, Wiki.js, runbook.
 
 ## Опыт работы
 
 ### Wclik, Казань
 
-DevOps-инженер (с 2026), системный администратор (2024-2025) | январь 2024 - настоящее время
+*B2B-компания: автоматизация бизнес-процессов в Bitrix24 CRM, собственные AI-продукты, телефония и digital-маркетинг.*
 
-Wclik - digital-агентство: цифровой маркетинг и привлечение лидов, веб-разработка, лендинги и внутренние SaaS-продукты. С января 2024 года системный администратор, с января 2026 года DevOps-инженер. Веду всю инфраструктуру компании и клиентских проектов: около 15 серверов и ВМ у четырёх провайдеров и кластер Proxmox VE. Работаю с разработчиками внутренних продуктов и подрядчиками.
+**DevOps-инженер** | январь 2026 - настоящее время
+
+**Системный администратор** | январь 2024 - декабрь 2025
+
+Веду всю инфраструктуру компании и клиентских проектов: около 15 серверов и ВМ у четырёх провайдеров и кластер Proxmox VE. Работаю с разработчиками внутренних продуктов и подрядчиками.
 
 #### Внутренние продукты: разработка и полный цикл DevOps
 
@@ -67,15 +70,27 @@ Wclik - digital-агентство: цифровой маркетинг и пр�
 - Провёл техническое интервью и онбординг нового сотрудника. Ставлю задачи подрядчикам и проверяю их работу.
 - Веду runbook, схемы и Wiki.js, чтобы работу мог подхватить другой инженер. Администрирую MikroTik, резервный канал, VPN, DNS и FreePBX.
 
-## Проекты вне работы
+## Избранные проекты на GitHub
 
-K3s-стенд в Oracle Cloud: ВМ и сеть описаны в Terraform, K3s ставит идемпотентный Ansible-плейбук с проверкой SHA-256 бинарника, API закрыт снаружи и доступен через SSH-туннель. Учебный кластер на одном узле, без продакшен-нагрузки. CI: terraform validate и ansible-lint. https://github.com/nikchester/k3s-oci-lab
+### Call Reporter - локальная расшифровка и отчёты по встречам
 
-Другие публичные репозитории: мониторинг на Prometheus, Grafana и Loki через Ansible - https://github.com/nikchester/grafana-prometheus-loki-ansible, сервер с Ansible, GitHub Actions, restic и мониторингом - https://github.com/nikchester/minecraft-server, скрипты для HestiaCP - https://github.com/nikchester/HestiaCP_scripts.
+Создал CLI на Python: FFmpeg извлекает аудио, Whisper распознаёт речь локально, Claude формирует Markdown-отчёт. Сохранённую расшифровку можно использовать повторно. [GitHub: call-reporter](https://github.com/nikchester/call-reporter)
+
+### Week Planner - плагин Super Productivity
+
+Разработал плагин недельного планирования с синхронизацией данных, лимитами часов по категориям и канбан-доской. Ключевая логика покрыта тестами. [GitHub: sp-week-planner](https://github.com/nikchester/sp-week-planner)
+
+### Сайт-портфолио и CI/CD
+
+Разработал сайт на React и TypeScript. GitHub Actions собирает и публикует его в GitHub Pages, проверяет типы, линтер, Playwright и Lighthouse. [GitHub: nikchester.ru](https://github.com/nikchester/nikchester.ru)
+
+### K3s в Oracle Cloud
+
+Учебный одноузловой стенд: Terraform для ВМ и сети, Ansible для установки с проверкой SHA-256, CI и доступ к API через SSH-туннель. [GitHub: k3s-oci-lab](https://github.com/nikchester/k3s-oci-lab)
 
 ## Образование
 
-КНИТУ-КАИ, ИВТКЦ - Информационные системы и технологии. Заочное обучение продолжается, ожидаемое окончание в 2028 году.
+КНИТУ-КАИ, ИВТКЦ - Информационные системы и технологии. Неоконченное высшее (бакалавриат): учусь заочно, ожидаемое окончание в 2028 году.
 
 КТК КНИТУ - Прикладная информатика, техник-программист. Среднее профессиональное образование, окончил в 2023 году.
 
